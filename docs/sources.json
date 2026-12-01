@@ -1,0 +1,2494 @@
+{
+  "catalogVersion": 2,
+  "generatedAt": "2026-11-30T04:11:44.065Z",
+  "listName": "Compromisee's Sources",
+  "sources": [
+    {
+      "id": "to.akazascans",
+      "name": "Akaza Scans",
+      "version": 1,
+      "website": "https://akazascans.org",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "akazascans",
+      "variantId": "to.akazascans",
+      "sourceId": "akazascans",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.amangaplanet",
+      "name": "Amanga Planet",
+      "version": 1,
+      "website": "https://www.amangaplanet.com.tr",
+      "languages": [
+        "tr"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "amangaplanet",
+      "variantId": "to.amangaplanet",
+      "sourceId": "amangaplanet",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.apollcomics",
+      "name": "ApollComics",
+      "version": 1,
+      "website": "https://apollcomics.es",
+      "languages": [
+        "es"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "apollcomics",
+      "variantId": "to.apollcomics",
+      "sourceId": "apollcomics",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.arenascans",
+      "name": "Arena Scans",
+      "version": 1,
+      "website": "https://arenascan.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "arenascans",
+      "variantId": "to.arenascans",
+      "sourceId": "arenascans",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.asialotus",
+      "name": "Asia Lotus",
+      "version": 1,
+      "website": "https://asialotuss.com",
+      "languages": [
+        "es"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "asialotus",
+      "variantId": "to.asialotus",
+      "sourceId": "asialotus",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.asterscans",
+      "name": "Aster Scans",
+      "version": 1,
+      "website": "https://asterscans.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "asterscans",
+      "variantId": "to.asterscans",
+      "sourceId": "asterscans",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.asurascans",
+      "name": "Asura Scans",
+      "version": 1,
+      "website": "https://asurascans.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "thumbnail": "asurascans.png",
+      "path": "asurascans",
+      "variantId": "to.asurascans",
+      "sourceId": "asurascans",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.athreascans",
+      "name": "Athrea Scans",
+      "version": 1,
+      "website": "https://athreascans.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "athreascans",
+      "variantId": "to.athreascans",
+      "sourceId": "athreascans",
+      "environment": "jsc"
+    },
+    {
+      "id": "en.ldez.atsumaru",
+      "name": "Atsumaru",
+      "version": 1.6,
+      "website": "https://atsu.moe",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "thumbnail": "atsumaru.jxl",
+      "path": "atsumaru",
+      "variantId": "en.ldez.atsumaru",
+      "sourceId": "atsumaru",
+      "environment": "jsc"
+    },
+    {
+      "id": "en.ldez.atsumaru.novels",
+      "name": "Atsumaru (Novels)",
+      "version": 1.3,
+      "website": "https://atsu.moe",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "thumbnail": "atsumaru-novels.jxl",
+      "path": "atsumaru-novels",
+      "variantId": "en.ldez.atsumaru.novels",
+      "sourceId": "atsumaru-novels",
+      "environment": "jsc",
+      "capabilities": [
+        "novels"
+      ]
+    },
+    {
+      "id": "to.baetoon",
+      "name": "BaeToon",
+      "version": 1,
+      "website": "https://baetoon.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "baetoon",
+      "variantId": "to.baetoon",
+      "sourceId": "baetoon",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.barmanga",
+      "name": "BarManga",
+      "version": 1,
+      "website": "https://archiviumbar.com",
+      "languages": [
+        "es"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "barmanga",
+      "variantId": "to.barmanga",
+      "sourceId": "barmanga",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.battleinfivesecondsaftermeeting",
+      "name": "Battle In 5 Seconds After Meeting",
+      "version": 1,
+      "website": "https://www.deatte5.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "battleinfivesecondsaftermeeting",
+      "variantId": "to.battleinfivesecondsaftermeeting",
+      "sourceId": "battleinfivesecondsaftermeeting",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.borutoexplorer",
+      "name": "Boruto Explorer",
+      "version": 1,
+      "website": "https://leitor.borutoexplorer.com.br",
+      "languages": [
+        "pt-BR"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "borutoexplorer",
+      "variantId": "to.borutoexplorer",
+      "sourceId": "borutoexplorer",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.bunmanga",
+      "name": "Bun Manga",
+      "version": 1,
+      "website": "https://bunmanga.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "bunmanga",
+      "variantId": "to.bunmanga",
+      "sourceId": "bunmanga",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.bymichiscan",
+      "name": "Bymichi Scan",
+      "version": 1,
+      "website": "https://bymichiby.com",
+      "languages": [
+        "es"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "bymichiscan",
+      "variantId": "to.bymichiscan",
+      "sourceId": "bymichiscan",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.cat300",
+      "name": "Cat300",
+      "version": 1,
+      "website": "https://cat-300.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "cat300",
+      "variantId": "to.cat300",
+      "sourceId": "cat300",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.cerberusseries",
+      "name": "Cerberus Series",
+      "version": 1,
+      "website": "https://legionscans.com/wp",
+      "languages": [
+        "es"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "cerberusseries",
+      "variantId": "to.cerberusseries",
+      "sourceId": "cerberusseries",
+      "environment": "jsc"
+    },
+    {
+      "id": "en.ldez.chikari",
+      "name": "Chikari",
+      "version": 1.2,
+      "website": "https://chikari.moe",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "thumbnail": "chikari.jxl",
+      "path": "chikari",
+      "variantId": "en.ldez.chikari",
+      "sourceId": "chikari",
+      "environment": "jsc"
+    },
+    {
+      "id": "en.ldez.chikari.novels",
+      "name": "Chikari (Novels)",
+      "version": 1.1,
+      "website": "https://chikari.moe",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "thumbnail": "chikari.jxl",
+      "path": "chikari-novels",
+      "variantId": "en.ldez.chikari.novels",
+      "sourceId": "chikari-novels",
+      "environment": "jsc",
+      "capabilities": [
+        "novels"
+      ]
+    },
+    {
+      "id": "to.comix",
+      "name": "ComiX",
+      "version": 1,
+      "website": "https://comix.to",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "thumbnail": "comix.png",
+      "minSupportedAppVersion": "7.0.0",
+      "path": "comix",
+      "variantId": "to.comix",
+      "sourceId": "comix",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.dojingnet",
+      "name": "Dojing.net",
+      "version": 1,
+      "website": "https://dojing.net",
+      "languages": [
+        "id"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "dojingnet",
+      "variantId": "to.dojingnet",
+      "sourceId": "dojingnet",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.doodmanga",
+      "name": "Doodmanga",
+      "version": 1,
+      "website": "https://www.doodmanga.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "doodmanga",
+      "variantId": "to.doodmanga",
+      "sourceId": "doodmanga",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.doujin69",
+      "name": "Doujin69",
+      "version": 1,
+      "website": "https://doujin69.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "doujin69",
+      "variantId": "to.doujin69",
+      "sourceId": "doujin69",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.doujinmoon",
+      "name": "Doujin Moon",
+      "version": 1,
+      "website": "https://doujinmoon.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "doujinmoon",
+      "variantId": "to.doujinmoon",
+      "sourceId": "doujinmoon",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.doujinza",
+      "name": "DoujinZa",
+      "version": 1,
+      "website": "https://doujinza.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "doujinza",
+      "variantId": "to.doujinza",
+      "sourceId": "doujinza",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.dynasty",
+      "name": "Dynasty Reader",
+      "version": 1,
+      "website": "https://dynasty-scans.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "dynasty",
+      "variantId": "to.dynasty",
+      "sourceId": "dynasty",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.ecchidoujin",
+      "name": "Ecchi-Doujin",
+      "version": 1,
+      "website": "https://ecchi-doujin.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "ecchidoujin",
+      "variantId": "to.ecchidoujin",
+      "sourceId": "ecchidoujin",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.elftoon",
+      "name": "ElfToon",
+      "version": 1,
+      "website": "https://elftoon.net",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "elftoon",
+      "variantId": "to.elftoon",
+      "sourceId": "elftoon",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.erosscans",
+      "name": "Scythe Scans",
+      "version": 1,
+      "website": "https://scythescans.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "erosscans",
+      "variantId": "to.erosscans",
+      "sourceId": "erosscans",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.evascans",
+      "name": "Eva Scans",
+      "version": 1,
+      "website": "https://evascans.net",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "evascans",
+      "variantId": "to.evascans",
+      "sourceId": "evascans",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.finmanga",
+      "name": "Fin Manga",
+      "version": 1,
+      "website": "https://www.fin-manga.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "finmanga",
+      "variantId": "to.finmanga",
+      "sourceId": "finmanga",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.flamecomics",
+      "name": "Flame Comics",
+      "version": 1,
+      "website": "https://flamecomics.xyz",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "thumbnail": "flamecomics.png",
+      "path": "flamecomics",
+      "variantId": "to.flamecomics",
+      "sourceId": "flamecomics",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.flashmanga",
+      "name": "Flash-Manga",
+      "version": 1,
+      "website": "https://www.flash-manga.net",
+      "languages": [
+        "th"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "flashmanga",
+      "variantId": "to.flashmanga",
+      "sourceId": "flashmanga",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.frierenonline",
+      "name": "Frieren Online",
+      "version": 1,
+      "website": "https://www.frieren.online",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "frierenonline",
+      "variantId": "to.frierenonline",
+      "sourceId": "frierenonline",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.ghosthentai",
+      "name": "GhosToon",
+      "version": 1,
+      "website": "https://ghostoon.com",
+      "languages": [
+        "tr"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "ghosthentai",
+      "variantId": "to.ghosthentai",
+      "sourceId": "ghosthentai",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.goddoujin",
+      "name": "God-Doujin",
+      "version": 1,
+      "website": "https://god-doujin.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "goddoujin",
+      "variantId": "to.goddoujin",
+      "sourceId": "goddoujin",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.godhman",
+      "name": "GodhMan",
+      "version": 1,
+      "website": "https://www.godhman.net",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "godhman",
+      "variantId": "to.godhman",
+      "sourceId": "godhman",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.gomanga",
+      "name": "Go Manga",
+      "version": 1,
+      "website": "https://www.go-manga.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "gomanga",
+      "variantId": "to.gomanga",
+      "sourceId": "gomanga",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.gourmetscans",
+      "name": "Gourmet Scans",
+      "version": 1,
+      "website": "https://gourmetsupremacy.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "gourmetscans",
+      "variantId": "to.gourmetscans",
+      "sourceId": "gourmetscans",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.grabberzone",
+      "name": "Grabber Zone",
+      "version": 1,
+      "website": "https://grabber.zone",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "grabberzone",
+      "variantId": "to.grabberzone",
+      "sourceId": "grabberzone",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.hentai1io",
+      "name": "Hentai1.io",
+      "version": 1,
+      "website": "https://hentai1.io",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "hentai1io",
+      "variantId": "to.hentai1io",
+      "sourceId": "hentai1io",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.hentaidesi",
+      "name": "Hentai Desi",
+      "version": 1,
+      "website": "https://hentaidesi.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "hentaidesi",
+      "variantId": "to.hentaidesi",
+      "sourceId": "hentaidesi",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.hentaixdickgirl",
+      "name": "HentaiXDickgirl",
+      "version": 1,
+      "website": "https://hentaixdickgirl.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "hentaixdickgirl",
+      "variantId": "to.hentaixdickgirl",
+      "sourceId": "hentaixdickgirl",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.hm2d",
+      "name": "HM2D",
+      "version": 1,
+      "website": "https://doujindistrict.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "hm2d",
+      "variantId": "to.hm2d",
+      "sourceId": "hm2d",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.hotcabaretscan",
+      "name": "Hot Cabaret Scan",
+      "version": 1,
+      "website": "https://hotcabaretscan.com",
+      "languages": [
+        "pt-BR"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "hotcabaretscan",
+      "variantId": "to.hotcabaretscan",
+      "sourceId": "hotcabaretscan",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.inumanga",
+      "name": "Inu Manga",
+      "version": 1,
+      "website": "https://www.inu-manga.net",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "inumanga",
+      "variantId": "to.inumanga",
+      "sourceId": "inumanga",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.izanamiscans",
+      "name": "Izanami Scans",
+      "version": 1,
+      "website": "https://izanamiscans.my.id",
+      "languages": [
+        "id"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "izanamiscans",
+      "variantId": "to.izanamiscans",
+      "sourceId": "izanamiscans",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.kagane",
+      "name": "Kagane",
+      "version": 1,
+      "website": "https://kagane.si",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "thumbnail": "kagane.png",
+      "minSupportedAppVersion": "7.0.0",
+      "path": "kagane",
+      "variantId": "to.kagane",
+      "sourceId": "kagane",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.kanzenin",
+      "name": "Kanzenin",
+      "version": 1,
+      "website": "https://kanzenin.info",
+      "languages": [
+        "id"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "kanzenin",
+      "variantId": "to.kanzenin",
+      "sourceId": "kanzenin",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.kingofshojo",
+      "name": "King of Shojo",
+      "version": 1,
+      "website": "https://kingofshojo.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "kingofshojo",
+      "variantId": "to.kingofshojo",
+      "sourceId": "kingofshojo",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.kmansin09",
+      "name": "Kmansin09",
+      "version": 1,
+      "website": "https://kmansin09.top",
+      "languages": [
+        "ja"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "kmansin09",
+      "variantId": "to.kmansin09",
+      "sourceId": "kmansin09",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.kombatch",
+      "name": "Kombatch",
+      "version": 1,
+      "website": "https://kombatch.cc",
+      "languages": [
+        "id"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "kombatch",
+      "variantId": "to.kombatch",
+      "sourceId": "kombatch",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.komikdewasa",
+      "name": "Komik Dewasa",
+      "version": 1,
+      "website": "https://komikdewasa.mom",
+      "languages": [
+        "id"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "komikdewasa",
+      "variantId": "to.komikdewasa",
+      "sourceId": "komikdewasa",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.komikindo",
+      "name": "Komikindo",
+      "version": 1,
+      "website": "https://komikindo.click",
+      "languages": [
+        "id"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "komikindo",
+      "variantId": "to.komikindo",
+      "sourceId": "komikindo",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.komikmu",
+      "name": "Komikmu",
+      "version": 1,
+      "website": "https://komikmu.top",
+      "languages": [
+        "id"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "komikmu",
+      "variantId": "to.komikmu",
+      "sourceId": "komikmu",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.komikstation",
+      "name": "Komik Station",
+      "version": 1,
+      "website": "https://komikstation.org",
+      "languages": [
+        "id"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "komikstation",
+      "variantId": "to.komikstation",
+      "sourceId": "komikstation",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.komiktap",
+      "name": "Komiktap",
+      "version": 1,
+      "website": "https://komiktap.info",
+      "languages": [
+        "id"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "komiktap",
+      "variantId": "to.komiktap",
+      "sourceId": "komiktap",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.koreliscans",
+      "name": "Koreli Scans",
+      "version": 1,
+      "website": "https://www.nabicix.com",
+      "languages": [
+        "tr"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "koreliscans",
+      "variantId": "to.koreliscans",
+      "sourceId": "koreliscans",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.kumapoi",
+      "name": "KumaPoi",
+      "version": 1,
+      "website": "https://kumapoi.info",
+      "languages": [
+        "id"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "kumapoi",
+      "variantId": "to.kumapoi",
+      "sourceId": "kumapoi",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.kuroimanga",
+      "name": "Kuroi Manga",
+      "version": 1,
+      "website": "https://www.kuroimanga.site",
+      "languages": [
+        "tr"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "kuroimanga",
+      "variantId": "to.kuroimanga",
+      "sourceId": "kuroimanga",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.lagoonscans",
+      "name": "Lagoon Scans",
+      "version": 1,
+      "website": "https://lagoonscans.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "lagoonscans",
+      "variantId": "to.lagoonscans",
+      "sourceId": "lagoonscans",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.lelmanga",
+      "name": "Lelmanga",
+      "version": 1,
+      "website": "https://www.lelmanga.com",
+      "languages": [
+        "fr"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "lelmanga",
+      "variantId": "to.lelmanga",
+      "sourceId": "lelmanga",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.lianscans",
+      "name": "LianScans",
+      "version": 1,
+      "website": "https://www.lianscans.com",
+      "languages": [
+        "id"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "lianscans",
+      "variantId": "to.lianscans",
+      "sourceId": "lianscans",
+      "environment": "jsc"
+    },
+    {
+      "id": "en.ldez.lnori",
+      "name": "LNORI",
+      "version": 1,
+      "website": "https://lnori.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "thumbnail": "lnori.jxl",
+      "path": "lnori",
+      "variantId": "en.ldez.lnori",
+      "sourceId": "lnori",
+      "environment": "jsc",
+      "capabilities": [
+        "novels"
+      ]
+    },
+    {
+      "id": "en.ldez.lunarx.novels",
+      "name": "Lunar (Novels)",
+      "version": 1.1,
+      "website": "https://lunarx.to/novel",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "thumbnail": "lunarx.jxl",
+      "path": "lunarx",
+      "variantId": "en.ldez.lunarx.novels",
+      "sourceId": "lunarx",
+      "environment": "jsc",
+      "capabilities": [
+        "novels"
+      ]
+    },
+    {
+      "id": "org.madaradex",
+      "name": "MadaraDex",
+      "version": 1,
+      "website": "https://madaradex.org",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "thumbnail": "madaradex.png",
+      "minSupportedAppVersion": "7.0.0",
+      "path": "madaradex",
+      "variantId": "org.madaradex",
+      "sourceId": "madaradex",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.madarascans",
+      "name": "Madara Scans",
+      "version": 1,
+      "website": "https://madarascans.net",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "madarascans",
+      "variantId": "to.madarascans",
+      "sourceId": "madarascans",
+      "environment": "jsc"
+    },
+    {
+      "id": "en.ldez.madokami",
+      "name": "Madokami",
+      "version": 1,
+      "website": "https://manga.madokami.al",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "thumbnail": "madokami.jxl",
+      "path": "madokami",
+      "variantId": "en.ldez.madokami",
+      "sourceId": "madokami",
+      "environment": "jsc",
+      "capabilities": [
+        "signIn"
+      ]
+    },
+    {
+      "id": "to.mangadass",
+      "name": "MangaDass",
+      "version": 1,
+      "website": "https://mangadass.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "mangadass",
+      "variantId": "to.mangadass",
+      "sourceId": "mangadass",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.mangadex",
+      "name": "MangaDex",
+      "version": 1,
+      "website": "https://mangadex.org",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "mangadex",
+      "variantId": "to.mangadex",
+      "sourceId": "mangadex",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.mangadistrict",
+      "name": "Manga District",
+      "version": 1,
+      "website": "https://mangadistrict.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "mangadistrict",
+      "variantId": "to.mangadistrict",
+      "sourceId": "mangadistrict",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.mangaeclipse",
+      "name": "Manga Eclipse",
+      "version": 1,
+      "website": "https://mangaeclipse.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "mangaeclipse",
+      "variantId": "to.mangaeclipse",
+      "sourceId": "mangaeclipse",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.mangahot",
+      "name": "MangaHot",
+      "version": 1,
+      "website": "https://mangahot.org",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "mangahot",
+      "variantId": "to.mangahot",
+      "sourceId": "mangahot",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.mangakatana",
+      "name": "MangaKatana",
+      "version": 1,
+      "website": "https://mangakatana.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "thumbnail": "mangakatana.png",
+      "path": "mangakatana",
+      "variantId": "to.mangakatana",
+      "sourceId": "mangakatana",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.mangakimi",
+      "name": "MangaKimi",
+      "version": 1,
+      "website": "https://www.mangakimi.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "mangakimi",
+      "variantId": "to.mangakimi",
+      "sourceId": "mangakimi",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.mangalc",
+      "name": "Manga-Lc",
+      "version": 1,
+      "website": "https://manga-lc.net",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "mangalc",
+      "variantId": "to.mangalc",
+      "sourceId": "mangalc",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.mangalionz",
+      "name": "MangaLionz",
+      "version": 1,
+      "website": "https://manga-lionz.org",
+      "languages": [
+        "ar"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "mangalionz",
+      "variantId": "to.mangalionz",
+      "sourceId": "mangalionz",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.mangamaniacs",
+      "name": "MangaManiacs",
+      "version": 1,
+      "website": "https://mangamaniacs.org",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "mangamaniacs",
+      "variantId": "to.mangamaniacs",
+      "sourceId": "mangamaniacs",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.manganeko",
+      "name": "Manga-Neko",
+      "version": 1,
+      "website": "https://manga-neko.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "manganeko",
+      "variantId": "to.manganeko",
+      "sourceId": "manganeko",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.mangapill",
+      "name": "MangaPill",
+      "version": 1,
+      "website": "https://mangapill.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 0,
+      "thumbnail": "mangapill.png",
+      "path": "mangapill",
+      "variantId": "to.mangapill",
+      "sourceId": "mangapill",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.mangareadorg",
+      "name": "MangaRead.org",
+      "version": 1,
+      "website": "https://www.mangaread.org",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "mangareadorg",
+      "variantId": "to.mangareadorg",
+      "sourceId": "mangareadorg",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.mangareadz",
+      "name": "Manga Read Z",
+      "version": 1,
+      "website": "https://www.mangareadz.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "mangareadz",
+      "variantId": "to.mangareadz",
+      "sourceId": "mangareadz",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.mangastarz",
+      "name": "Manga Starz",
+      "version": 1,
+      "website": "https://starzmanga.com",
+      "languages": [
+        "ar"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "mangastarz",
+      "variantId": "to.mangastarz",
+      "sourceId": "mangastarz",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.mangastep",
+      "name": "Mangastep",
+      "version": 1,
+      "website": "https://mangastep.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "mangastep",
+      "variantId": "to.mangastep",
+      "sourceId": "mangastep",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.mangasusu",
+      "name": "Mangasusu",
+      "version": 1,
+      "website": "https://mangasusuku.com",
+      "languages": [
+        "id"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "mangasusu",
+      "variantId": "to.mangasusu",
+      "sourceId": "mangasusu",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.mangatilkisi",
+      "name": "MangaTilkisi",
+      "version": 1,
+      "website": "https://www.tilkiscans.com",
+      "languages": [
+        "tr"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "mangatilkisi",
+      "variantId": "to.mangatilkisi",
+      "sourceId": "mangatilkisi",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.mangatrend",
+      "name": "Manga Trend",
+      "version": 1,
+      "website": "https://mangatrend.org",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "mangatrend",
+      "variantId": "to.mangatrend",
+      "sourceId": "mangatrend",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.mangatv",
+      "name": "Manga TV",
+      "version": 1,
+      "website": "https://mangatv.net",
+      "languages": [
+        "es"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "mangatv",
+      "variantId": "to.mangatv",
+      "sourceId": "mangatv",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.mangawow",
+      "name": "MangaWOW",
+      "version": 1,
+      "website": "https://mangawow.org",
+      "languages": [
+        "tr"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "mangawow",
+      "variantId": "to.mangawow",
+      "sourceId": "mangawow",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.manhuabug",
+      "name": "ManhuaBug",
+      "version": 1,
+      "website": "https://www.manhuabug.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "manhuabug",
+      "variantId": "to.manhuabug",
+      "sourceId": "manhuabug",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.manhuahot",
+      "name": "ManhuaHot",
+      "version": 1,
+      "website": "https://manhuahot.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "manhuahot",
+      "variantId": "to.manhuahot",
+      "sourceId": "manhuahot",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.manhuaplus",
+      "name": "Manhua Plus",
+      "version": 1,
+      "website": "https://manhuaplus.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "manhuaplus",
+      "variantId": "to.manhuaplus",
+      "sourceId": "manhuaplus",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.manhuathai",
+      "name": "ManhuaThai",
+      "version": 1,
+      "website": "https://www.manhuathai.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "manhuathai",
+      "variantId": "to.manhuathai",
+      "sourceId": "manhuathai",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.manhwa18",
+      "name": "Manhwa18",
+      "version": 1,
+      "website": "https://manhwa18.cc",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "manhwa18",
+      "variantId": "to.manhwa18",
+      "sourceId": "manhwa18",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.manhwabreakup",
+      "name": "ManhwaBreakup",
+      "version": 1,
+      "website": "https://www.manhwabreakup.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "manhwabreakup",
+      "variantId": "to.manhwabreakup",
+      "sourceId": "manhwabreakup",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.manhwabuddy",
+      "name": "ManhwaBuddy",
+      "version": 1,
+      "website": "https://manhwabuddy.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "manhwabuddy",
+      "variantId": "to.manhwabuddy",
+      "sourceId": "manhwabuddy",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.manhwahubto",
+      "name": "ManhwaHub.to",
+      "version": 1,
+      "website": "https://manhwahub.to",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "manhwahubto",
+      "variantId": "to.manhwahubto",
+      "sourceId": "manhwahubto",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.manhwalistid",
+      "name": "Manhwa List",
+      "version": 1,
+      "website": "https://m1.manhwalist.my.id",
+      "languages": [
+        "id"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "manhwalistid",
+      "variantId": "to.manhwalistid",
+      "sourceId": "manhwalistid",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.manhwalistorg",
+      "name": "IsekaiKomik",
+      "version": 1,
+      "website": "https://ch1.isekaikomik.site",
+      "languages": [
+        "id"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "manhwalistorg",
+      "variantId": "to.manhwalistorg",
+      "sourceId": "manhwalistorg",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.manhwaread",
+      "name": "ManhwaRead",
+      "version": 1,
+      "website": "https://manhwaread.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "thumbnail": "manhwaread.png",
+      "path": "manhwaread",
+      "variantId": "to.manhwaread",
+      "sourceId": "manhwaread",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.manhwatop",
+      "name": "ManhwaTop",
+      "version": 1,
+      "website": "https://manhwatop.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "manhwatop",
+      "variantId": "to.manhwatop",
+      "sourceId": "manhwatop",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.mihentai",
+      "name": "Mihentai",
+      "version": 1,
+      "website": "https://mihentai.net",
+      "languages": [
+        "id"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "mihentai",
+      "variantId": "to.mihentai",
+      "sourceId": "mihentai",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.moondaisyscans",
+      "name": "Moon Daisy Scans",
+      "version": 1,
+      "website": "https://moondaisyscans.pro",
+      "languages": [
+        "tr"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "moondaisyscans",
+      "variantId": "to.moondaisyscans",
+      "sourceId": "moondaisyscans",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.mundomanhwa",
+      "name": "Mundo Manhwa",
+      "version": 1,
+      "website": "https://mundomanhwa.com",
+      "languages": [
+        "es"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "mundomanhwa",
+      "variantId": "to.mundomanhwa",
+      "sourceId": "mundomanhwa",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.natomanga",
+      "name": "Natomanga",
+      "version": 1,
+      "website": "https://www.natomanga.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "natomanga",
+      "variantId": "to.natomanga",
+      "sourceId": "natomanga",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.nekoscans",
+      "name": "NekoScans",
+      "version": 1,
+      "website": "https://nekoproject.org",
+      "languages": [
+        "es"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "nekoscans",
+      "variantId": "to.nekoscans",
+      "sourceId": "nekoscans",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.ngomik",
+      "name": "Ngomik (unoriginal)",
+      "version": 1,
+      "website": "https://02.ngomik.cc",
+      "languages": [
+        "id"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "ngomik",
+      "variantId": "to.ngomik",
+      "sourceId": "ngomik",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.noromax",
+      "name": "Noromax",
+      "version": 1,
+      "website": "https://noromax02.my.id",
+      "languages": [
+        "id"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "noromax",
+      "variantId": "to.noromax",
+      "sourceId": "noromax",
+      "environment": "jsc"
+    },
+    {
+      "id": "en.ldez.novelarchive",
+      "name": "Novel Archive",
+      "version": 1.1,
+      "website": "https://novelarchive.cc",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "thumbnail": "novelarchive.jxl",
+      "path": "novelarchive",
+      "variantId": "en.ldez.novelarchive",
+      "sourceId": "novelarchive",
+      "environment": "jsc",
+      "capabilities": [
+        "novels"
+      ]
+    },
+    {
+      "id": "en.ldez.novelbuddy",
+      "name": "NovelBuddy",
+      "version": 1,
+      "website": "https://novelbuddy.me",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "thumbnail": "novelbuddy.jxl",
+      "path": "novelbuddy",
+      "variantId": "en.ldez.novelbuddy",
+      "sourceId": "novelbuddy",
+      "environment": "jsc",
+      "capabilities": [
+        "novels"
+      ]
+    },
+    {
+      "id": "en.ldez.novelfire",
+      "name": "NovelFire",
+      "version": 1.1,
+      "website": "https://novelfire.net",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "thumbnail": "novelfire.jxl",
+      "path": "novelfire",
+      "variantId": "en.ldez.novelfire",
+      "sourceId": "novelfire",
+      "environment": "jsc",
+      "capabilities": [
+        "novels"
+      ]
+    },
+    {
+      "id": "to.ntrmanga",
+      "name": "NTR-Manga",
+      "version": 1,
+      "website": "https://www.ntr-manga.net",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "ntrmanga",
+      "variantId": "to.ntrmanga",
+      "sourceId": "ntrmanga",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.omegascans",
+      "name": "Omega Scans",
+      "version": 1,
+      "website": "https://omegascans.org",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "omegascans",
+      "variantId": "to.omegascans",
+      "sourceId": "omegascans",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.one08read",
+      "name": "108Read",
+      "version": 1,
+      "website": "https://www.108read.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "one08read",
+      "variantId": "to.one08read",
+      "sourceId": "one08read",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.one668manga",
+      "name": "1668Manga",
+      "version": 1,
+      "website": "https://1668manga.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "one668manga",
+      "variantId": "to.one668manga",
+      "sourceId": "one668manga",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.orchisasia",
+      "name": "Orchisasia",
+      "version": 1,
+      "website": "https://www.orchisasia.org",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "orchisasia",
+      "variantId": "to.orchisasia",
+      "sourceId": "orchisasia",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.paritehaber",
+      "name": "Paritehaber",
+      "version": 1,
+      "website": "https://www.paritehaber.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "paritehaber",
+      "variantId": "to.paritehaber",
+      "sourceId": "paritehaber",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.petrotechsociety",
+      "name": "Petrotechsociety",
+      "version": 1,
+      "website": "https://www.petrotechsociety.org",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "petrotechsociety",
+      "variantId": "to.petrotechsociety",
+      "sourceId": "petrotechsociety",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.pornhwaz",
+      "name": "Pornhwaz",
+      "version": 1,
+      "website": "https://www.pornhwaz.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "pornhwaz",
+      "variantId": "to.pornhwaz",
+      "sourceId": "pornhwaz",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.rackus",
+      "name": "Rackus",
+      "version": 1,
+      "website": "https://rackusreads.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "rackus",
+      "variantId": "to.rackus",
+      "sourceId": "rackus",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.reapertrans",
+      "name": "ReaperTrans",
+      "version": 1,
+      "website": "https://reapertrans.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "reapertrans",
+      "variantId": "to.reapertrans",
+      "sourceId": "reapertrans",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.richtoscan",
+      "name": "RichtoScan",
+      "version": 1,
+      "website": "https://r1.richtoon.top",
+      "languages": [
+        "es"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "richtoscan",
+      "variantId": "to.richtoscan",
+      "sourceId": "richtoscan",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.rizzcomic",
+      "name": "Rizz Comic",
+      "version": 1,
+      "website": "https://rizzfables.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "rizzcomic",
+      "variantId": "to.rizzcomic",
+      "sourceId": "rizzcomic",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.rokaricomics",
+      "name": "RokariComics",
+      "version": 1,
+      "website": "https://rokaricomics.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "rokaricomics",
+      "variantId": "to.rokaricomics",
+      "sourceId": "rokaricomics",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.rosyscans",
+      "name": "Rosyscans",
+      "version": 1,
+      "website": "https://rosyscans.com",
+      "languages": [
+        "id"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "rosyscans",
+      "variantId": "to.rosyscans",
+      "sourceId": "rosyscans",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.ruahapchanhday",
+      "name": "Rùa Hấp Chanh Dây",
+      "version": 1,
+      "website": "https://ruahapchanhday2.com",
+      "languages": [
+        "vi"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "ruahapchanhday",
+      "variantId": "to.ruahapchanhday",
+      "sourceId": "ruahapchanhday",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.ruyamanga",
+      "name": "Rüya Manga",
+      "version": 1,
+      "website": "https://www.ruyamanga2.com",
+      "languages": [
+        "tr"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "ruyamanga",
+      "variantId": "to.ruyamanga",
+      "sourceId": "ruyamanga",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.s2manga",
+      "name": "S2Manga",
+      "version": 1,
+      "website": "https://s2read.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "s2manga",
+      "variantId": "to.s2manga",
+      "sourceId": "s2manga",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.sasangeyou",
+      "name": "Sasangeyou",
+      "version": 1,
+      "website": "https://sasangeyou.net",
+      "languages": [
+        "id"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "sasangeyou",
+      "variantId": "to.sasangeyou",
+      "sourceId": "sasangeyou",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.sektedoujin",
+      "name": "Sekte Doujin",
+      "version": 1,
+      "website": "https://sektedoujin.cc",
+      "languages": [
+        "id"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "sektedoujin",
+      "variantId": "to.sektedoujin",
+      "sourceId": "sektedoujin",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.sereinscan",
+      "name": "Serein Scan",
+      "version": 1,
+      "website": "https://sereinscan.com",
+      "languages": [
+        "tr"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "sereinscan",
+      "variantId": "to.sereinscan",
+      "sourceId": "sereinscan",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.shijiescans",
+      "name": "Shijie Scans",
+      "version": 1,
+      "website": "https://shijiescans.com",
+      "languages": [
+        "tr"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "shijiescans",
+      "variantId": "to.shijiescans",
+      "sourceId": "shijiescans",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.shinobiscans",
+      "name": "Shinobi Scans",
+      "version": 1,
+      "website": "https://shinobiscans.com",
+      "languages": [
+        "it"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "shinobiscans",
+      "variantId": "to.shinobiscans",
+      "sourceId": "shinobiscans",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.singmanga",
+      "name": "Singmanga",
+      "version": 1,
+      "website": "https://www.sing-manga.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "singmanga",
+      "variantId": "to.singmanga",
+      "sourceId": "singmanga",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.slowmanga",
+      "name": "Slow Manga",
+      "version": 1,
+      "website": "https://www.slow-manga.net",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "slowmanga",
+      "variantId": "to.slowmanga",
+      "sourceId": "slowmanga",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.sodsaime",
+      "name": "Sodsaime",
+      "version": 1,
+      "website": "https://www.xn--l3c0azab5a2gta.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "sodsaime",
+      "variantId": "to.sodsaime",
+      "sourceId": "sodsaime",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.speedmanga",
+      "name": "Speed Manga",
+      "version": 1,
+      "website": "https://speed-manga.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "speedmanga",
+      "variantId": "to.speedmanga",
+      "sourceId": "speedmanga",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.sushiscan",
+      "name": "Sushi-Scan",
+      "version": 1,
+      "website": "https://sushiscan.net",
+      "languages": [
+        "fr"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "sushiscan",
+      "variantId": "to.sushiscan",
+      "sourceId": "sushiscan",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.tanukimanga",
+      "name": "Tanuki-Manga",
+      "version": 1,
+      "website": "https://www.tanuki-manga.net",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "tanukimanga",
+      "variantId": "to.tanukimanga",
+      "sourceId": "tanukimanga",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.taurusfansub",
+      "name": "Taurus Fansub",
+      "version": 1,
+      "website": "https://lectortaurus.com",
+      "languages": [
+        "es"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "taurusfansub",
+      "variantId": "to.taurusfansub",
+      "sourceId": "taurusfansub",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.thaimanga",
+      "name": "ThaiManga",
+      "version": 1,
+      "website": "https://www.thaimanga.net",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "thaimanga",
+      "variantId": "to.thaimanga",
+      "sourceId": "thaimanga",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.thunderscans",
+      "name": "Thunder Scans",
+      "version": 1,
+      "website": "https://en-thunderscans.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "thunderscans",
+      "variantId": "to.thunderscans",
+      "sourceId": "thunderscans",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.toomtammanga",
+      "name": "ToomTam-Manga",
+      "version": 1,
+      "website": "https://toomtam-manga.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "toomtammanga",
+      "variantId": "to.toomtammanga",
+      "sourceId": "toomtammanga",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.toonhunter",
+      "name": "ToonHunter",
+      "version": 1,
+      "website": "https://toonhunter.com",
+      "languages": [
+        "th"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "toonhunter",
+      "variantId": "to.toonhunter",
+      "sourceId": "toonhunter",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.toonily",
+      "name": "Toonily",
+      "version": 1,
+      "website": "https://toonily.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "thumbnail": "toonily.png",
+      "path": "toonily",
+      "variantId": "to.toonily",
+      "sourceId": "toonily",
+      "environment": "jsc"
+    },
+    {
+      "id": "en.ldez.toonkotsu",
+      "name": "Toonkotsu",
+      "version": 1.4,
+      "website": "https://toonkotsu.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "thumbnail": "toonkotsu.jxl",
+      "path": "toonkotsu",
+      "variantId": "en.ldez.toonkotsu",
+      "sourceId": "toonkotsu",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.toonx",
+      "name": "ToonX",
+      "version": 1,
+      "website": "https://toonx.to",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "toonx",
+      "variantId": "to.toonx",
+      "sourceId": "toonx",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.tortugaceviri",
+      "name": "Tortuga Ceviri",
+      "version": 1,
+      "website": "https://tortugaceviri.com",
+      "languages": [
+        "tr"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "tortugaceviri",
+      "variantId": "to.tortugaceviri",
+      "sourceId": "tortugaceviri",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.tsundokutraducoes",
+      "name": "Tsundoku Traduções",
+      "version": 1,
+      "website": "https://tsundoku.com.br",
+      "languages": [
+        "pt-BR"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "tsundokutraducoes",
+      "variantId": "to.tsundokutraducoes",
+      "sourceId": "tsundokutraducoes",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.uchuujinprojects",
+      "name": "Uchuujin Projects",
+      "version": 1,
+      "website": "https://uchuujinmangas.com",
+      "languages": [
+        "es"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "uchuujinprojects",
+      "variantId": "to.uchuujinprojects",
+      "sourceId": "uchuujinprojects",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.undertranslations",
+      "name": "UnderTranslations",
+      "version": 1,
+      "website": "https://undertranslations.com",
+      "languages": [
+        "es"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "undertranslations",
+      "variantId": "to.undertranslations",
+      "sourceId": "undertranslations",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.violetscans",
+      "name": "Violet Scans",
+      "version": 1,
+      "website": "https://violetmanga.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "violetscans",
+      "variantId": "to.violetscans",
+      "sourceId": "violetscans",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.webtoonclub",
+      "name": "WebtoonClub",
+      "version": 1,
+      "website": "https://webtoonclub.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "webtoonclub",
+      "variantId": "to.webtoonclub",
+      "sourceId": "webtoonclub",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.weebcentral",
+      "name": "Weeb Central",
+      "version": 1,
+      "website": "https://weebcentral.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "thumbnail": "weebcentral.png",
+      "path": "weebcentral",
+      "variantId": "to.weebcentral",
+      "sourceId": "weebcentral",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.writerscans",
+      "name": "Writers' Scans",
+      "version": 1,
+      "website": "https://writerscans.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "writerscans",
+      "variantId": "to.writerscans",
+      "sourceId": "writerscans",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.xcomic",
+      "name": "XComic",
+      "version": 1,
+      "website": "https://xcomic.me",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "xcomic",
+      "variantId": "to.xcomic",
+      "sourceId": "xcomic",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.yakshacomics",
+      "name": "YakshaComics",
+      "version": 1,
+      "website": "https://yakshacomics.com",
+      "languages": [
+        "en"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "yakshacomics",
+      "variantId": "to.yakshacomics",
+      "sourceId": "yakshacomics",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.yaoiflix",
+      "name": "Yaoi Flix",
+      "version": 1,
+      "website": "https://yaoiflix.fit",
+      "languages": [
+        "tr"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "yaoiflix",
+      "variantId": "to.yaoiflix",
+      "sourceId": "yaoiflix",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.yaoihub",
+      "name": "Yaoihub",
+      "version": 1,
+      "website": "https://yaoihub.org",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "yaoihub",
+      "variantId": "to.yaoihub",
+      "sourceId": "yaoihub",
+      "environment": "jsc"
+    },
+    {
+      "id": "en.ldez.yaoime",
+      "name": "yaoi.me",
+      "version": 1,
+      "website": "https://yaoi.me",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "thumbnail": "yaoime.jxl",
+      "path": "yaoime",
+      "variantId": "en.ldez.yaoime",
+      "sourceId": "yaoime",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.yonabar",
+      "name": "Yona Bar",
+      "version": 1,
+      "website": "https://yonaber.com",
+      "languages": [
+        "ar"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "yonabar",
+      "variantId": "to.yonabar",
+      "sourceId": "yonabar",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.zenithscans",
+      "name": "Zenith Scans",
+      "version": 1,
+      "website": "https://zenithscans.com",
+      "languages": [
+        "tr"
+      ],
+      "rating": 1,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "zenithscans",
+      "variantId": "to.zenithscans",
+      "sourceId": "zenithscans",
+      "environment": "jsc"
+    },
+    {
+      "id": "to.zinmanga",
+      "name": "Zinmanga",
+      "version": 1,
+      "website": "https://www.zinmanga.net",
+      "languages": [
+        "en"
+      ],
+      "rating": 2,
+      "minSupportedAppVersion": "7.0.0",
+      "path": "zinmanga",
+      "variantId": "to.zinmanga",
+      "sourceId": "zinmanga",
+      "environment": "jsc"
+    }
+  ]
+}

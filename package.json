@@ -1,0 +1,33 @@
+{
+  "name": "suwatte-sources",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compromisee's Suwatte source list with a static install catalog.",
+  "suwatte": {
+    "listName": "Compromisee's Sources",
+    "listId": "com.github.compromisee.sources"
+  },
+  "scripts": {
+    "build": "suwatte build && node scripts/emit-capabilities.mjs && tsx scripts/conformance.ts && node scripts/assemble-site.mjs",
+    "preview": "python3 -m http.server 4173 --directory dist --bind 0.0.0.0",
+    "serve": "suwatte serve",
+    "typecheck": "tsc --noEmit",
+    "smoke": "tsx scripts/smoke.ts",
+    "check:manhwaread": "tsx scripts/manhwaread-check.ts",
+    "check": "tsc --noEmit && tsx scripts/conformance.ts && tsx scripts/verify-sources.ts",
+    "conformance": "tsx scripts/conformance.ts",
+    "verify:sources": "tsx scripts/verify-sources.ts"
+  },
+  "dependencies": {
+    "@suwatte/toolchain": "^1.0.0",
+    "cheerio": "^1.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.7.0"
+  },
+  "license": "GPL-3.0-only",
+  "listName": "Compromisee's Sources",
+  "listId": "com.github.compromisee.sources"
+}

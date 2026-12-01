@@ -1,0 +1,6 @@
+node_modules/
+dist/
+__temp__/
+.DS_Store
+# generated screenshots, not part of the published site
+docs/previews/

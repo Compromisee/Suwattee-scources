@@ -1,0 +1,65 @@
+export const BASE_URL = "https://mangapill.com";
+
+/** The site's own genre vocabulary (`/search?genre=…`). */
+export const GENRES = [
+  "Action",
+  "Adventure",
+  "Cars",
+  "Comedy",
+  "Dementia",
+  "Demons",
+  "Drama",
+  "Ecchi",
+  "Fantasy",
+  "Game",
+  "Gender Bender",
+  "Harem",
+  "Hentai",
+  "Historical",
+  "Horror",
+  "Isekai",
+  "Josei",
+  "Kids",
+  "Magic",
+  "Martial Arts",
+  "Mecha",
+  "Military",
+  "Music",
+  "Mystery",
+  "Parody",
+  "Police",
+  "Psychological",
+  "Romance",
+  "Samurai",
+  "School",
+  "Sci-Fi",
+  "Seinen",
+  "Shoujo",
+  "Shoujo Ai",
+  "Shounen",
+  "Shounen Ai",
+  "Slice of Life",
+  "Space",
+  "Sports",
+  "Super Power",
+  "Supernatural",
+  "Thriller",
+  "Vampire",
+];
+
+/** The API accepts these ids directly. */
+export const TYPE_OPTIONS = [
+  { id: "manga", title: "Manga" },
+  { id: "manhwa", title: "Manhwa" },
+  { id: "manhua", title: "Manhua" },
+  { id: "one-shot", title: "One-shot" },
+  { id: "doujin", title: "Doujin" },
+  { id: "novel", title: "Novel" },
+];
+
+export const STATUS_OPTIONS = [
+  { id: "publishing", title: "Publishing" },
+  { id: "finished", title: "Finished" },
+  { id: "on%20hiatus", title: "On Hiatus" },
+  { id: "discontinued", title: "Discontinued" },
+];

@@ -1,0 +1,5251 @@
+{
+  "madaradex": {
+    "logo": "madaradex",
+    "status": "live",
+    "statusNote": "Verified end to end: catalogue, search, chapters and page images.",
+    "tagline": "Madara-theme reader for MadaraDex",
+    "summary": "Reads the theme's own listing, genre, search, chapter and reader pages, and keeps the site's fingerprint cookies fresh so chapter images load.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Chapters",
+      "Reader",
+      "Adult"
+    ],
+    "cloudflare": "Cloudflare handoff",
+    "genres": [
+      "Action",
+      "Adult",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Ecchi",
+      "Fantasy",
+      "Harem",
+      "Historical",
+      "Horror",
+      "Isekai",
+      "Josei",
+      "Martial Arts",
+      "Mature",
+      "Mecha",
+      "Mystery",
+      "Office",
+      "Psychological",
+      "Romance",
+      "School Life",
+      "Sci-Fi",
+      "Seinen",
+      "Shoujo",
+      "Shounen",
+      "Slice of Life",
+      "Sports",
+      "Supernatural",
+      "Thriller",
+      "Tragedy",
+      "Yuri"
+    ],
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "listed in this repo's Inkget source index"
+      },
+      {
+        "label": "keiyoushi/extensions-source — MadaraDex",
+        "url": "https://github.com/keiyoushi/extensions-source/tree/main/src/en/madaradex",
+        "note": "behaviour reference"
+      },
+      {
+        "label": "Mantton/SuwatteSources — Madara template",
+        "url": "https://github.com/Mantton/SuwatteSources",
+        "note": "Cloudflare/header handling reference"
+      }
+    ]
+  },
+  "comix": {
+    "logo": "comix",
+    "status": "partial",
+    "statusNote": "Chapter lists require a signed-in ComiX session; the source exposes sign-in.",
+    "tagline": "ComiX catalogue browser",
+    "summary": "Reads the catalogue ComiX server-renders into every page: trending, most followed, latest updates, full title details, genres and tags.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua",
+      "Comic"
+    ],
+    "features": [
+      "Catalogue",
+      "Title details",
+      "Genre filters",
+      "Type filters",
+      "Local search"
+    ],
+    "cloudflare": "Cloudflare handoff",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Fantasy",
+      "Horror",
+      "Isekai",
+      "Josei",
+      "Martial Arts",
+      "Mystery",
+      "Psychological",
+      "Romance",
+      "School Life",
+      "Sci-Fi",
+      "Seinen",
+      "Shoujo",
+      "Shounen",
+      "Slice of Life",
+      "Sports",
+      "Supernatural",
+      "Thriller",
+      "Tragedy"
+    ],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source — Comix",
+        "url": "https://github.com/keiyoushi/extensions-source/tree/main/src/en/comix",
+        "note": "behaviour reference"
+      },
+      {
+        "label": "marbou92/MHExtensions — comixto",
+        "url": "https://github.com/marbou92/MHExtensions/tree/main/src/all/comixto",
+        "note": "reader/token reference"
+      }
+    ]
+  },
+  "kagane": {
+    "logo": "kagane",
+    "status": "cloudflare",
+    "statusNote": "Ported from MHExtensions: full /api/v2 flow with the integrity-token handshake. Needs the in-app verification once.",
+    "tagline": "Kagane reader with in-app verification",
+    "summary": "A faithful port of the Mihon Kagane extension: /api/v2 search, series details, the columnar books index, the integrity-token handshake and signed page manifests, across Kagane's mirror hosts.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua",
+      "Comic"
+    ],
+    "features": [
+      "Search",
+      "Genre & tag filters",
+      "Format filters",
+      "Chapters",
+      "Reader",
+      "Mirror switching",
+      "Adult"
+    ],
+    "cloudflare": "Cloudflare verification",
+    "genres": [
+      "Action",
+      "Adult",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Ecchi",
+      "Fantasy",
+      "Gender Bender",
+      "Harem",
+      "Historical",
+      "Horror",
+      "Isekai",
+      "Josei",
+      "Martial Arts",
+      "Mature",
+      "Mecha",
+      "Mystery",
+      "Psychological",
+      "Romance",
+      "School Life",
+      "Sci-Fi",
+      "Seinen",
+      "Shoujo",
+      "Shounen",
+      "Slice of Life",
+      "Sports",
+      "Supernatural",
+      "Thriller",
+      "Tragedy",
+      "Yuri"
+    ],
+    "attribution": [
+      {
+        "label": "marbou92/MHExtensions (Apache-2.0)",
+        "url": "https://github.com/marbou92/MHExtensions/tree/main/src/en/kagane",
+        "note": "ported to TypeScript"
+      },
+      {
+        "label": "Suwatte — the app and toolchain",
+        "url": "https://github.com/Mantton/Suwatte",
+        "note": "runtime"
+      }
+    ]
+  },
+  "atsumaru": {
+    "logo": "atsumaru",
+    "status": "imported",
+    "statusNote": "Imported from ld3z/suwatte-sources (GPL-3.0), unmodified.",
+    "tagline": "Atsumaru — imported source",
+    "summary": "Manga catalogue, genre filters, chapter lists and reader pages over atsu.moe.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Catalogue",
+      "Filters",
+      "Adult mode (+18)",
+      "Excluded tags",
+      "Excluded genres",
+      "Content-rating cap",
+      "Reader"
+    ],
+    "cloudflare": null,
+    "genres": [
+      "Action",
+      "Adult",
+      "Adventure",
+      "Boys Love",
+      "Comedy",
+      "Drama",
+      "Erotica",
+      "Fantasy",
+      "Girls Love",
+      "Historical",
+      "Horror",
+      "Manga",
+      "Manhua",
+      "Manhwa",
+      "Martial Arts",
+      "Mystery",
+      "Psychological",
+      "Romance",
+      "Sci-Fi",
+      "Slice of Life",
+      "Smut",
+      "Supernatural",
+      "Thriller",
+      "Tragedy"
+    ],
+    "adult": true,
+    "attribution": [
+      {
+        "label": "ld3z/suwatte-sources — Atsumaru",
+        "url": "https://github.com/ld3z/suwatte-sources",
+        "note": "imported verbatim (GPL-3.0)"
+      }
+    ]
+  },
+  "atsumaru-novels": {
+    "logo": "atsumaru-novels",
+    "status": "imported",
+    "statusNote": "Imported from ld3z/suwatte-sources (GPL-3.0), unmodified.",
+    "tagline": "Atsumaru (Novels) — imported source",
+    "summary": "Novel catalogue, genre filters, chapter lists and reader pages over atsu.moe.",
+    "types": [
+      "Novel"
+    ],
+    "features": [
+      "Search",
+      "Catalogue",
+      "Filters",
+      "Adult mode (+18)",
+      "Excluded tags",
+      "Excluded genres",
+      "Text reader"
+    ],
+    "cloudflare": null,
+    "genres": [
+      "Action",
+      "Adult",
+      "Adventure",
+      "Boys Love",
+      "Comedy",
+      "Drama",
+      "Fantasy",
+      "Girls Love",
+      "Historical",
+      "Horror",
+      "Manga",
+      "Manhua",
+      "Manhwa",
+      "Martial Arts",
+      "Mystery",
+      "Psychological",
+      "Romance",
+      "Sci-Fi",
+      "Slice of Life",
+      "Smut",
+      "Supernatural",
+      "Thriller",
+      "Tragedy"
+    ],
+    "adult": true,
+    "attribution": [
+      {
+        "label": "ld3z/suwatte-sources — Atsumaru (Novels)",
+        "url": "https://github.com/ld3z/suwatte-sources",
+        "note": "imported verbatim (GPL-3.0)"
+      }
+    ]
+  },
+  "chikari": {
+    "logo": "chikari",
+    "status": "imported",
+    "statusNote": "Imported from ld3z/suwatte-sources (GPL-3.0), unmodified.",
+    "tagline": "Chikari — imported source",
+    "summary": "Manga catalogue with tag and genre filters, excluded tags and a content-rating cap over chikari.moe.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Catalogue",
+      "Filters",
+      "Adult mode (+18)",
+      "Excluded tags",
+      "Excluded genres",
+      "Content-rating cap",
+      "Reader"
+    ],
+    "cloudflare": null,
+    "genres": [
+      "Action",
+      "Adult",
+      "Adventure",
+      "Award Winning",
+      "Boys Love",
+      "Comedy",
+      "Doujinshi",
+      "Drama",
+      "Ecchi",
+      "Erotica",
+      "Fantasy",
+      "Gender Bender",
+      "Girls Love",
+      "Gourmet",
+      "Harem",
+      "Historical",
+      "Horror",
+      "Josei",
+      "Lolicon",
+      "Mahou Shoujo",
+      "Manga",
+      "Manhua",
+      "Manhwa",
+      "Martial Arts",
+      "Mature",
+      "Mecha",
+      "Music",
+      "Mystery",
+      "Psychological",
+      "Romance",
+      "School Life",
+      "Sci-Fi",
+      "Seinen",
+      "Shotacon",
+      "Shoujo",
+      "Shoujo Ai",
+      "Shounen",
+      "Shounen Ai",
+      "Slice of Life",
+      "Smut",
+      "Sports",
+      "Supernatural",
+      "Suspense",
+      "Thriller",
+      "Tragedy",
+      "Yaoi",
+      "Yuri"
+    ],
+    "adult": true,
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "listed in this repo's Inkget source index"
+      },
+      {
+        "label": "ld3z/suwatte-sources — Chikari",
+        "url": "https://github.com/ld3z/suwatte-sources",
+        "note": "imported verbatim (GPL-3.0)"
+      }
+    ]
+  },
+  "chikari-novels": {
+    "logo": "chikari-novels",
+    "status": "imported",
+    "statusNote": "Imported from ld3z/suwatte-sources (GPL-3.0), unmodified.",
+    "tagline": "Chikari (Novels) — imported source",
+    "summary": "Novel catalogue with the same tag, genre and content-rating filters over chikari.moe.",
+    "types": [
+      "Novel"
+    ],
+    "features": [
+      "Search",
+      "Catalogue",
+      "Filters",
+      "Adult mode (+18)",
+      "Excluded genres",
+      "Text reader"
+    ],
+    "cloudflare": null,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Ecchi",
+      "Fantasy",
+      "Gender Bender",
+      "Harem",
+      "Historical",
+      "Horror",
+      "Josei",
+      "Martial Arts",
+      "Mature",
+      "Mecha",
+      "Mystery",
+      "Psychological",
+      "Romance",
+      "School Life",
+      "Sci-Fi",
+      "Seinen",
+      "Shoujo",
+      "Shoujo Ai",
+      "Shounen",
+      "Shounen Ai",
+      "Slice of Life",
+      "Sports",
+      "Supernatural",
+      "Tragedy",
+      "Yaoi",
+      "Yuri"
+    ],
+    "adult": true,
+    "attribution": [
+      {
+        "label": "ld3z/suwatte-sources — Chikari (Novels)",
+        "url": "https://github.com/ld3z/suwatte-sources",
+        "note": "imported verbatim (GPL-3.0)"
+      }
+    ]
+  },
+  "lnori": {
+    "logo": "lnori",
+    "status": "imported",
+    "statusNote": "Imported from ld3z/suwatte-sources (GPL-3.0), unmodified.",
+    "tagline": "LNORI — imported source",
+    "summary": "Novel catalogue, chapter lists and reader pages over lnori.com.",
+    "types": [
+      "Novel"
+    ],
+    "features": [
+      "Search",
+      "Catalogue",
+      "Filters",
+      "Text reader",
+      "Settings"
+    ],
+    "cloudflare": null,
+    "genres": [],
+    "adult": false,
+    "attribution": [
+      {
+        "label": "ld3z/suwatte-sources — LNORI",
+        "url": "https://github.com/ld3z/suwatte-sources",
+        "note": "imported verbatim (GPL-3.0)"
+      }
+    ],
+    "genresNote": "Genres are fetched live from the site when you search."
+  },
+  "lunarx": {
+    "logo": "lunarx",
+    "status": "partial",
+    "statusNote": "Some chapters are hosted inside Lunar's own reader and cannot be fetched as image URLs.",
+    "tagline": "Lunar (Novels) — imported source",
+    "summary": "Novel catalogue, chapter lists and reader pages over lunarx.to.",
+    "types": [
+      "Novel"
+    ],
+    "features": [
+      "Search",
+      "Catalogue",
+      "Filters",
+      "Text reader"
+    ],
+    "cloudflare": null,
+    "genres": [],
+    "adult": true,
+    "attribution": [
+      {
+        "label": "ld3z/suwatte-sources — Lunar (Novels)",
+        "url": "https://github.com/ld3z/suwatte-sources",
+        "note": "imported verbatim (GPL-3.0)"
+      }
+    ],
+    "genresNote": "Genres are fetched live from the site when you search."
+  },
+  "madokami": {
+    "logo": null,
+    "status": "partial",
+    "statusNote": "Requires Madokami credentials in the source settings (signIn capability).",
+    "tagline": "Madokami — imported source",
+    "summary": "Manga catalogue, filters, chapter lists and reader pages over manga.madokami.al.",
+    "types": [
+      "Manga"
+    ],
+    "features": [
+      "Search",
+      "Catalogue",
+      "Filters",
+      "Reader",
+      "Settings",
+      "Account"
+    ],
+    "cloudflare": null,
+    "genres": [],
+    "adult": true,
+    "attribution": [
+      {
+        "label": "ld3z/suwatte-sources — Madokami",
+        "url": "https://github.com/ld3z/suwatte-sources",
+        "note": "imported verbatim (GPL-3.0)"
+      }
+    ],
+    "genresNote": "Genres are fetched live from the site when you search."
+  },
+  "novelarchive": {
+    "logo": "novelarchive",
+    "status": "imported",
+    "statusNote": "Imported from ld3z/suwatte-sources (GPL-3.0), unmodified.",
+    "tagline": "Novel Archive — imported source",
+    "summary": "Novel catalogue, genre filters, chapter lists and reader pages over novelarchive.cc.",
+    "types": [
+      "Novel"
+    ],
+    "features": [
+      "Search",
+      "Catalogue",
+      "Filters",
+      "Text reader"
+    ],
+    "cloudflare": null,
+    "genres": [
+      "Action",
+      "Adult",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Ecchi",
+      "Fantasy",
+      "Harem",
+      "Historical",
+      "Horror",
+      "Martial Arts",
+      "Mature",
+      "Mystery",
+      "Psychological",
+      "Reincarnation",
+      "Romance",
+      "School Life",
+      "Sci-Fi",
+      "Slice of Life",
+      "Smut",
+      "Supernatural",
+      "System",
+      "Tragedy"
+    ],
+    "adult": true,
+    "attribution": [
+      {
+        "label": "ld3z/suwatte-sources — Novel Archive",
+        "url": "https://github.com/ld3z/suwatte-sources",
+        "note": "imported verbatim (GPL-3.0)"
+      }
+    ]
+  },
+  "novelbuddy": {
+    "logo": "novelbuddy",
+    "status": "imported",
+    "statusNote": "Imported from ld3z/suwatte-sources (GPL-3.0), unmodified.",
+    "tagline": "NovelBuddy — imported source",
+    "summary": "Novel catalogue, genre filters, chapter lists and reader pages over novelbuddy.me.",
+    "types": [
+      "Novel"
+    ],
+    "features": [
+      "Search",
+      "Catalogue",
+      "Filters",
+      "Text reader"
+    ],
+    "cloudflare": null,
+    "genres": [
+      "Action",
+      "Adult",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Ecchi",
+      "Fantasy",
+      "Gender Bender",
+      "Harem",
+      "Historical",
+      "Horror",
+      "Josei",
+      "Martial Arts",
+      "Mature",
+      "Mecha",
+      "Mystery",
+      "Psychological",
+      "Reincarnation",
+      "Romance",
+      "School Life",
+      "Sci-fi",
+      "Seinen",
+      "Shoujo",
+      "Shoujo Ai",
+      "Shounen",
+      "Shounen Ai",
+      "Slice of Life",
+      "Smut",
+      "Sports",
+      "Supernatural",
+      "System",
+      "Tragedy",
+      "Yaoi",
+      "Yuri"
+    ],
+    "adult": true,
+    "attribution": [
+      {
+        "label": "ld3z/suwatte-sources — NovelBuddy",
+        "url": "https://github.com/ld3z/suwatte-sources",
+        "note": "imported verbatim (GPL-3.0)"
+      }
+    ]
+  },
+  "novelfire": {
+    "logo": "novelfire",
+    "status": "imported",
+    "statusNote": "Imported from ld3z/suwatte-sources (GPL-3.0), unmodified.",
+    "tagline": "NovelFire — imported source",
+    "summary": "Novel catalogue, genre filters, chapter lists and reader pages over novelfire.net.",
+    "types": [
+      "Novel"
+    ],
+    "features": [
+      "Search",
+      "Catalogue",
+      "Filters",
+      "Text reader"
+    ],
+    "cloudflare": null,
+    "genres": [
+      "Action",
+      "Adult",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Ecchi",
+      "Fantasy",
+      "Gender Bender",
+      "Harem",
+      "Historical",
+      "Horror",
+      "Isekai",
+      "Josei",
+      "Magic",
+      "Manhua",
+      "Martial Arts",
+      "Mature",
+      "Mecha",
+      "Mystery",
+      "Psychological",
+      "Reincarnation",
+      "Romance",
+      "School Life",
+      "Sci-fi",
+      "Seinen",
+      "Shoujo",
+      "Shoujo Ai",
+      "Shounen",
+      "Shounen Ai",
+      "Slice of Life",
+      "Smut",
+      "Sports",
+      "Supernatural",
+      "System",
+      "Tragedy",
+      "Yaoi",
+      "Yuri"
+    ],
+    "adult": true,
+    "attribution": [
+      {
+        "label": "ld3z/suwatte-sources — NovelFire",
+        "url": "https://github.com/ld3z/suwatte-sources",
+        "note": "imported verbatim (GPL-3.0)"
+      }
+    ]
+  },
+  "toonkotsu": {
+    "logo": "toonkotsu",
+    "status": "imported",
+    "statusNote": "Imported from ld3z/suwatte-sources (GPL-3.0), unmodified.",
+    "tagline": "Toonkotsu — imported source",
+    "summary": "Manga catalogue, chapter lists and long-strip reader over toonkotsu.com.",
+    "types": [
+      "Manga"
+    ],
+    "features": [
+      "Search",
+      "Catalogue",
+      "Filters",
+      "Content-rating cap",
+      "Reader",
+      "Settings"
+    ],
+    "cloudflare": null,
+    "genres": [],
+    "adult": true,
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "listed in this repo's Inkget source index"
+      },
+      {
+        "label": "ld3z/suwatte-sources — Toonkotsu",
+        "url": "https://github.com/ld3z/suwatte-sources",
+        "note": "imported verbatim (GPL-3.0)"
+      }
+    ],
+    "genresNote": "Genres are fetched live from the site when you search."
+  },
+  "yaoime": {
+    "logo": "yaoime",
+    "status": "imported",
+    "statusNote": "Imported from ld3z/suwatte-sources (GPL-3.0), unmodified.",
+    "tagline": "yaoi.me — imported source",
+    "summary": "Manga catalogue, genre filters, chapter lists and reader pages over yaoi.me.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Catalogue",
+      "Filters",
+      "Reader"
+    ],
+    "cloudflare": null,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Award Winning",
+      "Boys Love",
+      "Comedy",
+      "Doujinshi",
+      "Drama",
+      "Erotica",
+      "Fantasy",
+      "Gender Bender",
+      "Girls Love",
+      "Gourmet",
+      "Harem",
+      "Historical",
+      "Horror",
+      "Lolicon",
+      "Mahou Shoujo",
+      "Manga",
+      "Manhua",
+      "Manhwa",
+      "Martial Arts",
+      "Mature",
+      "Mecha",
+      "Music",
+      "Mystery",
+      "Psychological",
+      "Romance",
+      "School Life",
+      "Sci-Fi",
+      "Shotacon",
+      "Shoujo",
+      "Shoujo Ai",
+      "Shounen",
+      "Slice of Life",
+      "Sports",
+      "Supernatural",
+      "Suspense",
+      "Thriller",
+      "Tragedy",
+      "Yuri"
+    ],
+    "adult": true,
+    "attribution": [
+      {
+        "label": "ld3z/suwatte-sources — yaoi.me",
+        "url": "https://github.com/ld3z/suwatte-sources",
+        "note": "imported verbatim (GPL-3.0)"
+      }
+    ]
+  },
+  "asurascans": {
+    "logo": "asurascans",
+    "status": "ported",
+    "statusNote": "Verified live: catalogue, search, chapters and page images via api.asurascans.com.",
+    "tagline": "Official API port of Asura Scans",
+    "summary": "Reads api.asurascans.com directly — catalogue ordering, genre/status search, chapter lists and the page manifest — instead of scraping the Astro front end.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Status filters",
+      "Chapters",
+      "Reader",
+      "Adult"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Fantasy",
+      "Historical",
+      "Horror",
+      "Isekai",
+      "Martial Arts",
+      "Mature",
+      "Mystery",
+      "Psychological",
+      "Regression",
+      "Reincarnation",
+      "Romance",
+      "School Life",
+      "Sci-Fi",
+      "Seinen",
+      "Shounen",
+      "Supernatural",
+      "Thriller"
+    ],
+    "adult": true,
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "listed in this repo's Inkget source index"
+      },
+      {
+        "label": "Mantton/SuwatteSources (MIT)",
+        "url": "https://github.com/Mantton/SuwatteSources/tree/main/src/runners",
+        "note": "endpoint/selector reference"
+      }
+    ]
+  },
+  "flamecomics": {
+    "logo": "flamecomics",
+    "status": "ported",
+    "statusNote": "Verified live: full catalogue, chapters and page manifests from __NEXT_DATA__.",
+    "tagline": "Next.js payload reader for Flame Comics",
+    "summary": "Parses the site's embedded Next.js data for the whole catalogue and each chapter's page manifest, then reads images from cdn.flamecomics.xyz.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Tag filters",
+      "Status filters",
+      "Chapters",
+      "Reader",
+      "Adult"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Fantasy",
+      "Harem",
+      "Historical",
+      "Horror",
+      "Isekai",
+      "Josei",
+      "Martial Arts",
+      "Mature",
+      "Mecha",
+      "Mystery",
+      "Psychological",
+      "Regression",
+      "Reincarnation",
+      "Revenge",
+      "Romance",
+      "School Life",
+      "Sci-Fi",
+      "Seinen",
+      "Shoujo",
+      "Shounen",
+      "Slice of Life",
+      "Sports",
+      "Supernatural",
+      "Thriller",
+      "Tragedy"
+    ],
+    "adult": true,
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "listed in this repo's Inkget source index"
+      },
+      {
+        "label": "Mantton/SuwatteSources (MIT)",
+        "url": "https://github.com/Mantton/SuwatteSources/tree/main/src/runners",
+        "note": "endpoint/selector reference"
+      }
+    ]
+  },
+  "mangapill": {
+    "logo": "mangapill",
+    "status": "ported",
+    "statusNote": "Verified live: homepage rails, search, chapters and 58-page reader.",
+    "tagline": "Search-first reader for MangaPill",
+    "summary": "Follows the site's server-rendered pages. Because MangaPill has no unfiltered browse listing, the feeds read its own New Chapters and Trending rails and the genre/status/type filters drive search.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Fantasy",
+      "Historical",
+      "Horror",
+      "Isekai",
+      "Josei",
+      "Magic",
+      "Martial Arts",
+      "Mecha",
+      "Mystery",
+      "Psychological",
+      "Romance",
+      "School",
+      "Sci-Fi",
+      "Seinen",
+      "Shoujo",
+      "Shounen",
+      "Slice of Life",
+      "Sports",
+      "Super Power",
+      "Supernatural",
+      "Thriller",
+      "Vampire"
+    ],
+    "adult": false,
+    "attribution": [
+      {
+        "label": "Mantton/SuwatteSources (MIT)",
+        "url": "https://github.com/Mantton/SuwatteSources/tree/main/src/runners",
+        "note": "endpoint/selector reference"
+      }
+    ]
+  },
+  "mangakatana": {
+    "logo": "mangakatana",
+    "status": "ported",
+    "statusNote": "Verified live: 202-chapter title and 64-page reader.",
+    "tagline": "Browse, genre and search reader for MangaKatana",
+    "summary": "Reads the site's browse pages, per-genre listings and title pages, and pulls the reader's page list out of the `thzq` array the chapter page ships.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Chapters",
+      "Reader",
+      "Adult"
+    ],
+    "genres": [
+      "Action",
+      "Adult",
+      "Adventure",
+      "Comedy",
+      "Cooking",
+      "Drama",
+      "Ecchi",
+      "Erotica",
+      "Fantasy",
+      "Gender Bender",
+      "Gore",
+      "Harem",
+      "Historical",
+      "Horror",
+      "Isekai",
+      "Josei",
+      "Martial Arts",
+      "Mature",
+      "Mecha",
+      "Medical",
+      "Music",
+      "Mystery",
+      "Psychological",
+      "Reincarnation",
+      "Romance",
+      "School Life",
+      "Sci-Fi",
+      "Seinen",
+      "Shoujo",
+      "Shounen",
+      "Slice of Life",
+      "Sports",
+      "Super Power",
+      "Supernatural",
+      "Survival",
+      "Time Travel",
+      "Tragedy",
+      "Webtoon",
+      "Yaoi",
+      "Yuri"
+    ],
+    "adult": true,
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "listed in this repo's Inkget source index"
+      },
+      {
+        "label": "Mantton/SuwatteSources (MIT)",
+        "url": "https://github.com/Mantton/SuwatteSources/tree/main/src/runners",
+        "note": "endpoint/selector reference"
+      }
+    ]
+  },
+  "toonily": {
+    "logo": "toonily",
+    "status": "cloudflare",
+    "statusNote": "Madara theme ported and exercised; the site answers unknown clients with a Cloudflare interstitial, so the app hands the challenge to the reader (cloudflareResolutionURL).",
+    "tagline": "Madara reader for Toonily",
+    "summary": "Reads the Madara listing, `/serie/…` titles, chapter lists and reader pages, and sets the age-gate cookies so 18+ titles stay visible.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Status filters",
+      "Chapters",
+      "Reader",
+      "Adult",
+      "Cloudflare handoff"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Crime",
+      "Drama",
+      "Fantasy",
+      "Historical",
+      "Horror",
+      "Isekai",
+      "Josei",
+      "Magic",
+      "Mature",
+      "Mystery",
+      "Psychological",
+      "Romance",
+      "School Life",
+      "Sci-Fi",
+      "Seinen",
+      "Shoujo",
+      "Shounen",
+      "Slice of Life",
+      "Sports",
+      "Supernatural",
+      "Thriller",
+      "Tragedy",
+      "Villainess",
+      "Wuxia",
+      "Yaoi",
+      "Yuri"
+    ],
+    "adult": true,
+    "attribution": [
+      {
+        "label": "Mantton/SuwatteSources (MIT)",
+        "url": "https://github.com/Mantton/SuwatteSources/tree/main/src/runners",
+        "note": "endpoint/selector reference"
+      }
+    ],
+    "cloudflare": "Cloudflare handoff"
+  },
+  "weebcentral": {
+    "logo": "weebcentral",
+    "status": "partial",
+    "statusNote": "Catalogue, search, details and reader verified live; the site's 'show all chapters' endpoint answers 307 → /404 to non-browser clients, so chapter lists are the recent ones its title page shows.",
+    "tagline": "HTMX catalogue and reader for Weeb Central",
+    "summary": "Drives the site's /search/data listings, title pages and long-strip reader, with sort and status filters built from the site's own vocabulary.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Status filters",
+      "Chapters",
+      "Reader",
+      "Adult"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Fantasy",
+      "Horror",
+      "Isekai",
+      "Josei",
+      "Mature",
+      "Mystery",
+      "Psychological",
+      "Romance",
+      "Sci-Fi",
+      "Seinen",
+      "Shoujo",
+      "Shounen",
+      "Slice of Life",
+      "Sports",
+      "Supernatural",
+      "Thriller"
+    ],
+    "adult": true,
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "listed in this repo's Inkget source index"
+      },
+      {
+        "label": "Mantton/SuwatteSources (MIT)",
+        "url": "https://github.com/Mantton/SuwatteSources/tree/main/src/runners",
+        "note": "endpoint/selector reference"
+      }
+    ]
+  },
+  "manhwaread": {
+    "logo": "manhwaread",
+    "status": "cloudflare",
+    "statusNote": "Full port (sorts, keyword modes, AND/OR tags, the whole multi-select form) with mirror fallback and cookie-jar verification. The site challenges every datacenter IP, so it is verified in-app after Suwatte clears the check; parsers are covered by fixture tests.",
+    "tagline": "Full-tag search and reader for ManhwaRead",
+    "summary": "Drives the advanced search form: twelve sorts, keyword matching modes, AND/OR tag logic, status, publish-year and chapter-count ranges, plus every genre, publisher, artist, author and all 1,600+ tags (include and exclude). Chapters and reader pages come from the site's own chapterData payload.",
+    "types": [
+      "Manhwa",
+      "Manga",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Tag filters (include/exclude)",
+      "Artist filters",
+      "Author filters",
+      "Publisher filters",
+      "Year range",
+      "Chapter-count range",
+      "Chapters",
+      "Reader",
+      "Mirrors",
+      "Adult",
+      "Cloudflare handoff"
+    ],
+    "cloudflare": "Cloudflare handoff",
+    "genres": [
+      "Action",
+      "Adult",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Ecchi",
+      "Fantasy",
+      "Gender Bender",
+      "Harem",
+      "Hentai",
+      "Historical",
+      "Horror",
+      "Isekai",
+      "Josei",
+      "Mahou Shoujo",
+      "Martial Arts",
+      "Mature",
+      "Mystery",
+      "Psychological",
+      "Romance",
+      "School Life",
+      "Sci-Fi",
+      "Seinen",
+      "Shounen",
+      "Slice of Life",
+      "Smut",
+      "Sports",
+      "Supernatural",
+      "Thriller",
+      "Tragedy",
+      "Yaoi",
+      "Yuri"
+    ],
+    "genresNote": "The site's genre list; the tag picker holds 1,600+ more",
+    "adult": true,
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source (Apache-2.0)",
+        "url": "https://github.com/keiyoushi/extensions-source/tree/main/src/en/manhwaread",
+        "note": "endpoint and selector reference"
+      }
+    ]
+  },
+  "akazascans": {
+    "logo": "akazascans",
+    "status": "live",
+    "statusNote": "Verified end to end on akazascans.org — opened “Please Pretend To Cultivate For A While”: 23 titles listed, 17 chapters, 13 page images.",
+    "tagline": "MangaThemesia theme · akazascans.org",
+    "summary": "Akaza Scans runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "arenascans": {
+    "logo": "arenascans",
+    "status": "live",
+    "statusNote": "Verified end to end on arenascan.com — opened “Full-Time Awakening”: 73 titles listed, 170 chapters, 21 page images.",
+    "tagline": "MangaThemesia theme · arenascan.com",
+    "summary": "Arena Scans runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "asterscans": {
+    "logo": "asterscans",
+    "status": "live",
+    "statusNote": "Verified end to end on asterscans.com — opened “My husband hid the child”: 20 titles listed, 15 chapters, 11 page images.",
+    "tagline": "MangaThemesia theme · asterscans.com",
+    "summary": "Aster Scans runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "athreascans": {
+    "logo": "athreascans",
+    "status": "live",
+    "statusNote": "Verified end to end on athreascans.com — opened “Just Eat Me Once, Oppa”: 24 titles listed, 28 chapters, 12 page images.",
+    "tagline": "MangaThemesia theme · athreascans.com",
+    "summary": "Athrea Scans runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "battleinfivesecondsaftermeeting": {
+    "logo": "battleinfivesecondsaftermeeting",
+    "status": "live",
+    "statusNote": "Verified end to end on www.deatte5.com — opened “Battle in 5 Seconds After Meeting, Chapter 243 - Battle in”: 1 titles listed, 8 chapters, 19 page images.",
+    "tagline": "Madara theme · www.deatte5.com",
+    "summary": "Battle In 5 Seconds After Meeting runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "bunmanga": {
+    "logo": "bunmanga",
+    "status": "live",
+    "statusNote": "Verified end to end on bunmanga.com — opened “My Heart Is Pounding”: 20 titles listed, 29 chapters, 2 page images.",
+    "tagline": "Madara theme · bunmanga.com",
+    "summary": "Bun Manga runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "erosscans": {
+    "logo": "erosscans",
+    "status": "live",
+    "statusNote": "Verified end to end on scythescans.com — opened “The Ancient Sovereign of Eternity”: 25 titles listed, 582 chapters, 1 page images.",
+    "tagline": "MangaThemesia theme · scythescans.com",
+    "summary": "Scythe Scans runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "evascans": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on evascans.net — opened “7th Time Loop: The Villainess Enjoys a Carefree Life Marri”: 40 titles listed, 52 chapters, 44 page images.",
+    "tagline": "MangaThemesia theme · evascans.net",
+    "summary": "Eva Scans runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "frierenonline": {
+    "logo": "frierenonline",
+    "status": "live",
+    "statusNote": "Verified end to end on www.frieren.online — opened “Frieren: Beyond Journey's End, Chapter 149 - Frieren: Beyo”: 1 titles listed, 8 chapters, 18 page images.",
+    "tagline": "Madara theme · www.frieren.online",
+    "summary": "Frieren Online runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "gourmetscans": {
+    "logo": "gourmetscans",
+    "status": "partial",
+    "statusNote": "Catalogue, search, filters, series pages and chapter lists work live; the reader did not yield page images during verification.",
+    "tagline": "Madara theme · gourmetsupremacy.com",
+    "summary": "Gourmet Scans runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [
+      "Comedy",
+      "Fantasy",
+      "Romance",
+      "Royalty-Nobility"
+    ],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ],
+    "genresNote": "4 genres indexed from the site's own genre list"
+  },
+  "hentai1io": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on hentai1.io — opened “Mojo Leveling (Uncensored)”: 20 titles listed, 15 chapters, 8 page images.",
+    "tagline": "Madara theme · hentai1.io",
+    "summary": "Hentai1.io runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "hentaidesi": {
+    "logo": "hentaidesi",
+    "status": "live",
+    "statusNote": "Verified end to end on hentaidesi.com — opened “A Situation Full of Erections”: 67 titles listed, 79 chapters, 12 page images.",
+    "tagline": "MangaThemesia theme · hentaidesi.com",
+    "summary": "Hentai Desi runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "hentaixdickgirl": {
+    "logo": "hentaixdickgirl",
+    "status": "live",
+    "statusNote": "Verified end to end on hentaixdickgirl.com — opened “Seken Shirazu no Shinmai Muramusume Boukensha ~Mesu Goblin”: 16 titles listed, 1 chapters, 25 page images.",
+    "tagline": "Madara theme · hentaixdickgirl.com",
+    "summary": "HentaiXDickgirl runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "hm2d": {
+    "logo": "hm2d",
+    "status": "live",
+    "statusNote": "Verified end to end on doujindistrict.com — opened “Little Sex Halloween Night no Ohanashi”: 60 titles listed, 1 chapters, 7 page images.",
+    "tagline": "Madara theme · doujindistrict.com",
+    "summary": "HM2D runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "kingofshojo": {
+    "logo": "kingofshojo",
+    "status": "live",
+    "statusNote": "Verified end to end on kingofshojo.com — opened “Remarried Empress”: 66 titles listed, 251 chapters, 11 page images.",
+    "tagline": "MangaThemesia theme · kingofshojo.com",
+    "summary": "King of Shojo runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "lagoonscans": {
+    "logo": "lagoonscans",
+    "status": "live",
+    "statusNote": "Verified end to end on lagoonscans.com — opened “The Regressed Mercenary’s Machinations”: 34 titles listed, 48 chapters, 12 page images.",
+    "tagline": "MangaThemesia theme · lagoonscans.com",
+    "summary": "Lagoon Scans runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "madarascans": {
+    "logo": "madarascans",
+    "status": "partial",
+    "statusNote": "Catalogue, search, filters, series pages and chapter lists work live; the reader did not yield page images during verification.",
+    "tagline": "MangaThemesia theme · madarascans.net",
+    "summary": "Madara Scans runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "listed in this repo's Inkget source index"
+      },
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "mangadistrict": {
+    "logo": "mangadistrict",
+    "status": "live",
+    "statusNote": "Verified end to end on mangadistrict.com — opened “Not His Anymore (Uncensored)”: 20 titles listed, 10 chapters, 10 page images.",
+    "tagline": "Madara theme · mangadistrict.com",
+    "summary": "Manga District runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "listed in this repo's Inkget source index"
+      },
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "mangaeclipse": {
+    "logo": "mangaeclipse",
+    "status": "live",
+    "statusNote": "Verified end to end on mangaeclipse.com — opened “NEW\n\t\t\t\t\t\tHERO Vs Cultivator”: 16 titles listed, 20 chapters, 22 page images.",
+    "tagline": "Madara theme · mangaeclipse.com",
+    "summary": "Manga Eclipse runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "mangahot": {
+    "logo": "mangahot",
+    "status": "live",
+    "statusNote": "Verified end to end on mangahot.org — opened “My Girlfriend Returned as a Dragon”: 18 titles listed, 12 chapters, 3 page images.",
+    "tagline": "Madara theme · mangahot.org",
+    "summary": "MangaHot runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [
+      "Action",
+      "Comedy",
+      "Drama",
+      "Ecchi",
+      "Fantasy",
+      "Romance",
+      "Slice of Life",
+      "Supernatural"
+    ],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ],
+    "genresNote": "8 genres indexed from the site's own genre list"
+  },
+  "mangamaniacs": {
+    "logo": "mangamaniacs",
+    "status": "live",
+    "statusNote": "Verified end to end on mangamaniacs.org — opened “How To Be A Family”: 20 titles listed, 49 chapters, 31 page images.",
+    "tagline": "Madara theme · mangamaniacs.org",
+    "summary": "MangaManiacs runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "mangareadorg": {
+    "logo": "mangareadorg",
+    "status": "live",
+    "statusNote": "Verified end to end on www.mangaread.org — opened “Green Skin (Manhwa)”: 30 titles listed, 27 chapters, 21 page images.",
+    "tagline": "Madara theme · www.mangaread.org",
+    "summary": "MangaRead.org runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "listed in this repo's Inkget source index"
+      },
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "mangatrend": {
+    "logo": "mangatrend",
+    "status": "live",
+    "statusNote": "Verified end to end on mangatrend.org — opened “Blue Lock English”: 20 titles listed, 34 chapters, 11 page images.",
+    "tagline": "MangaThemesia theme · mangatrend.org",
+    "summary": "Manga Trend runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "manhuahot": {
+    "logo": "manhuahot",
+    "status": "live",
+    "statusNote": "Verified end to end on manhuahot.com — opened “Hello! The Nobleman System Is at Your Service”: 20 titles listed, 72 chapters, 8 page images.",
+    "tagline": "Madara theme · manhuahot.com",
+    "summary": "ManhuaHot runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "manhuaplus": {
+    "logo": "manhuaplus",
+    "status": "live",
+    "statusNote": "Verified end to end on manhuaplus.com — opened “I Am the Fated Villain”: 24 titles listed, 242 chapters, 8 page images.",
+    "tagline": "Madara theme · manhuaplus.com",
+    "summary": "Manhua Plus runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "manhwahubto": {
+    "logo": "manhwahubto",
+    "status": "live",
+    "statusNote": "Verified end to end on manhwahub.to — opened “Coral Crown”: 18 titles listed, 12 chapters, 9 page images.",
+    "tagline": "Madara theme · manhwahub.to",
+    "summary": "ManhwaHub.to runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [
+      "Drama",
+      "Josei",
+      "Mature",
+      "Mystery",
+      "Romance",
+      "Smut",
+      "Uncensored"
+    ],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ],
+    "genresNote": "7 genres indexed from the site's own genre list"
+  },
+  "orchisasia": {
+    "logo": "orchisasia",
+    "status": "live",
+    "statusNote": "Verified end to end on www.orchisasia.org — opened “Full Time Freelancer / Gig of the Day”: 20 titles listed, 62 chapters, 6 page images.",
+    "tagline": "Madara theme · www.orchisasia.org",
+    "summary": "Orchisasia runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "paritehaber": {
+    "logo": "paritehaber",
+    "status": "live",
+    "statusNote": "Verified end to end on www.paritehaber.com — opened “Devoured: The Serpent and the Pomegranate”: 30 titles listed, 32 chapters, 99 page images.",
+    "tagline": "Madara theme · www.paritehaber.com",
+    "summary": "Paritehaber runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "petrotechsociety": {
+    "logo": "petrotechsociety",
+    "status": "live",
+    "statusNote": "Verified end to end on www.petrotechsociety.org — opened “Bad Habits”: 30 titles listed, 17 chapters, 37 page images.",
+    "tagline": "Madara theme · www.petrotechsociety.org",
+    "summary": "Petrotechsociety runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "pornhwaz": {
+    "logo": "pornhwaz",
+    "status": "live",
+    "statusNote": "Verified end to end on www.pornhwaz.com — opened “Half-Animal Half-Human Pets”: 20 titles listed, 15 chapters, 11 page images.",
+    "tagline": "Madara theme · www.pornhwaz.com",
+    "summary": "Pornhwaz runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "listed in this repo's Inkget source index"
+      },
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "rackus": {
+    "logo": "rackus",
+    "status": "live",
+    "statusNote": "Verified end to end on rackusreads.com — opened “Top Corner”: 31 titles listed, 116 chapters, 8 page images.",
+    "tagline": "MangaThemesia theme · rackusreads.com",
+    "summary": "Rackus runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "rizzcomic": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on rizzfables.com — opened “Transcension Academy”: 32 titles listed, 171 chapters, 19 page images.",
+    "tagline": "MangaThemesia theme · rizzfables.com",
+    "summary": "Rizz Comic runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Cheat",
+      "Dungeon",
+      "Fantasy",
+      "Hero",
+      "Magic",
+      "Monster",
+      "System",
+      "Weak To Strong"
+    ],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ],
+    "genresNote": "10 genres indexed from the site's own genre list"
+  },
+  "rokaricomics": {
+    "logo": "rokaricomics",
+    "status": "live",
+    "statusNote": "Verified end to end on rokaricomics.com — opened “Peaceful Camping Life in Another World”: 39 titles listed, 60 chapters, 12 page images.",
+    "tagline": "MangaThemesia theme · rokaricomics.com",
+    "summary": "RokariComics runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "s2manga": {
+    "logo": "s2manga",
+    "status": "live",
+    "statusNote": "Verified end to end on s2read.com — opened “Even a lonely squirrel has its own burrow (Yaoi)”: 20 titles listed, 22 chapters, 28 page images.",
+    "tagline": "Madara theme · s2read.com",
+    "summary": "S2Manga runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "thunderscans": {
+    "logo": "thunderscans",
+    "status": "live",
+    "statusNote": "Verified end to end on en-thunderscans.com — opened ““Kukuku……. He Is the Weakest of the Four Heavenly Monarchs”: 30 titles listed, 54 chapters, 33 page images.",
+    "tagline": "MangaThemesia theme · en-thunderscans.com",
+    "summary": "Thunder Scans runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "violetscans": {
+    "logo": "violetscans",
+    "status": "live",
+    "statusNote": "Verified end to end on violetmanga.com — opened “‘Cause Calypso Can”: 30 titles listed, 129 chapters, 33 page images.",
+    "tagline": "MangaThemesia theme · violetmanga.com",
+    "summary": "Violet Scans runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "yakshacomics": {
+    "logo": "yakshacomics",
+    "status": "live",
+    "statusNote": "Verified end to end on yakshacomics.com — opened “Rebirth Of The Strongest White Bone Demon”: 20 titles listed, 28 chapters, 8 page images.",
+    "tagline": "Madara theme · yakshacomics.com",
+    "summary": "YakshaComics runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "yaoihub": {
+    "logo": "yaoihub",
+    "status": "live",
+    "statusNote": "Verified end to end on yaoihub.org — opened “Sketch「Official」”: 20 titles listed, 89 chapters, 10 page images.",
+    "tagline": "Madara theme · yaoihub.org",
+    "summary": "Yaoihub runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "zinmanga": {
+    "logo": "zinmanga",
+    "status": "live",
+    "statusNote": "Verified end to end on www.zinmanga.net — opened “I Paid the Price and Changed the Future”: 20 titles listed, 22 chapters, 26 page images.",
+    "tagline": "Madara theme · www.zinmanga.net",
+    "summary": "Zinmanga runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "amangaplanet": {
+    "logo": "amangaplanet",
+    "status": "live",
+    "statusNote": "Verified end to end on www.amangaplanet.com.tr — opened “Barbarın Fantezi Dünyası”: 18 titles listed, 74 chapters, 20 page images.",
+    "tagline": "MangaThemesia theme · www.amangaplanet.com.tr",
+    "summary": "Amanga Planet runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "apollcomics": {
+    "logo": "apollcomics",
+    "status": "live",
+    "statusNote": "Verified end to end on apollcomics.es — opened “Las manos sanadoras del doctor”: 12 titles listed, 48 chapters, 79 page images.",
+    "tagline": "Madara theme · apollcomics.es",
+    "summary": "ApollComics runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "asialotus": {
+    "logo": "asialotus",
+    "status": "live",
+    "statusNote": "Verified end to end on asialotuss.com — opened “¿Puedes rechazar el pan recién Horneado?”: 30 titles listed, 5 chapters, 18 page images.",
+    "tagline": "MangaThemesia theme · asialotuss.com",
+    "summary": "Asia Lotus runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "barmanga": {
+    "logo": "barmanga",
+    "status": "live",
+    "statusNote": "Verified end to end on archiviumbar.com — opened “Mi esposa me esperaba en el campo de trigo”: 24 titles listed, 36 chapters, 24 page images.",
+    "tagline": "Madara theme · archiviumbar.com",
+    "summary": "BarManga runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "borutoexplorer": {
+    "logo": "borutoexplorer",
+    "status": "live",
+    "statusNote": "Verified end to end on leitor.borutoexplorer.com.br — opened “Naruto: Versão Colorida Oficial”: 10 titles listed, 192 chapters, 53 page images.",
+    "tagline": "Madara theme · leitor.borutoexplorer.com.br",
+    "summary": "Boruto Explorer runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "bymichiscan": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on bymichiby.com — opened “Profunda obsesión de un amigo de la infancia”: 36 titles listed, 2 chapters, 18 page images.",
+    "tagline": "MangaThemesia theme · bymichiby.com",
+    "summary": "Bymichi Scan runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "cat300": {
+    "logo": "cat300",
+    "status": "live",
+    "statusNote": "Verified end to end on cat-300.com — opened “คุณนายอารมณ์เปลี่ยว กับเพื่อนบ้านพร้อมสนอง | [Aoi Hitori] ”: 36 titles listed, 1 chapters, 20 page images.",
+    "tagline": "Madara theme · cat-300.com",
+    "summary": "Cat300 runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "cerberusseries": {
+    "logo": "cerberusseries",
+    "status": "live",
+    "statusNote": "Verified end to end on legionscans.com/wp — opened “Chamán del dinero”: 30 titles listed, 69 chapters, 32 page images.",
+    "tagline": "MangaThemesia theme · legionscans.com/wp",
+    "summary": "Cerberus Series runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "dojingnet": {
+    "logo": "dojingnet",
+    "status": "live",
+    "statusNote": "Verified end to end on dojing.net — opened “Ibu dan Anak Hanya Butuh 10 Menit  Untuk Seks”: 23 titles listed, 1 chapters, 70 page images.",
+    "tagline": "MangaThemesia theme · dojing.net",
+    "summary": "Dojing.net runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "doodmanga": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on www.doodmanga.com — opened “I Decide Who the Emperor Is – ข้าคือผู้ตัดสินชะตาจักรพรรดิ”: 30 titles listed, 2 chapters, 25 page images.",
+    "tagline": "Madara theme · www.doodmanga.com",
+    "summary": "Doodmanga runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "doujin69": {
+    "logo": "doujin69",
+    "status": "live",
+    "statusNote": "Verified end to end on doujin69.com — opened “Ichigo Aika – Zatsu de Namaiki na Imouto to Warikirenai An”: 63 titles listed, 13 chapters, 2 page images.",
+    "tagline": "MangaThemesia theme · doujin69.com",
+    "summary": "Doujin69 runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "doujinmoon": {
+    "logo": "doujinmoon",
+    "status": "live",
+    "statusNote": "Verified end to end on doujinmoon.com — opened “Boarding Diary ไดอารี่หอพัก”: 27 titles listed, 131 chapters, 51 page images.",
+    "tagline": "MangaThemesia theme · doujinmoon.com",
+    "summary": "Doujin Moon runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "doujinza": {
+    "logo": "doujinza",
+    "status": "live",
+    "statusNote": "Verified end to end on doujinza.com — opened “Yogurt Delivery Lady”: 12 titles listed, 136 chapters, 82 page images.",
+    "tagline": "Madara theme · doujinza.com",
+    "summary": "DoujinZa runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "ecchidoujin": {
+    "logo": "ecchidoujin",
+    "status": "live",
+    "statusNote": "Verified end to end on ecchi-doujin.com — opened “Wireless Onahole  เสียวไร้สาย”: 47 titles listed, 125 chapters, 7 page images.",
+    "tagline": "MangaThemesia theme · ecchi-doujin.com",
+    "summary": "Ecchi-Doujin runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "finmanga": {
+    "logo": "finmanga",
+    "status": "live",
+    "statusNote": "Verified end to end on www.fin-manga.com — opened “เว็บฟินมังงะ Romance อ่านมังงะโรแมนติกปี 2026 แบบฟินๆ”: 17 titles listed, 180 chapters, 73 page images.",
+    "tagline": "MangaThemesia theme · www.fin-manga.com",
+    "summary": "Fin Manga runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "flashmanga": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on www.flash-manga.net — opened “Genius Archer’s Streaming”: 40 titles listed, 113 chapters, 9 page images.",
+    "tagline": "MangaThemesia theme · www.flash-manga.net",
+    "summary": "Flash-Manga runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "ghosthentai": {
+    "logo": "ghosthentai",
+    "status": "live",
+    "statusNote": "Verified end to end on ghostoon.com — opened “Virus King”: 20 titles listed, 56 chapters, 17 page images.",
+    "tagline": "Madara theme · ghostoon.com",
+    "summary": "GhosToon runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "goddoujin": {
+    "logo": "goddoujin",
+    "status": "live",
+    "statusNote": "Verified end to end on god-doujin.com — opened “I Want To Work Quietly”: 53 titles listed, 22 chapters, 52 page images.",
+    "tagline": "MangaThemesia theme · god-doujin.com",
+    "summary": "God-Doujin runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [
+      "มังงะวาย"
+    ],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ],
+    "genresNote": "1 genres indexed from the site's own genre list"
+  },
+  "godhman": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on www.godhman.net — opened “Not at Work”: 36 titles listed, 46 chapters, 49 page images.",
+    "tagline": "MangaThemesia theme · www.godhman.net",
+    "summary": "GodhMan runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "gomanga": {
+    "logo": "gomanga",
+    "status": "live",
+    "statusNote": "Verified end to end on www.go-manga.com — opened “อ่านมังงะอ่านการ์ตูนออนไลน์แปลไทย 2026”: 22 titles listed, 55 chapters, 20 page images.",
+    "tagline": "MangaThemesia theme · www.go-manga.com",
+    "summary": "Go Manga runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "grabberzone": {
+    "logo": "grabberzone",
+    "status": "live",
+    "statusNote": "Verified end to end on grabber.zone — opened “IDW Sonic The Hedgehog (#1-91)”: 28 titles listed, 91 chapters, 24 page images.",
+    "tagline": "Madara theme · grabber.zone",
+    "summary": "Grabber Zone runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "hotcabaretscan": {
+    "logo": "hotcabaretscan",
+    "status": "live",
+    "statusNote": "Verified end to end on hotcabaretscan.com — opened “The Demon of Vengeance”: 10 titles listed, 36 chapters, 15 page images.",
+    "tagline": "Madara theme · hotcabaretscan.com",
+    "summary": "Hot Cabaret Scan runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "inumanga": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on www.inu-manga.net — opened “I Became the Madam of the House”: 84 titles listed, 80 chapters, 40 page images.",
+    "tagline": "MangaThemesia theme · www.inu-manga.net",
+    "summary": "Inu Manga runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "izanamiscans": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on izanamiscans.my.id — opened “The Greatest Estate Developer”: 41 titles listed, 243 chapters, 76 page images.",
+    "tagline": "MangaThemesia theme · izanamiscans.my.id",
+    "summary": "Izanami Scans runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "kanzenin": {
+    "logo": "kanzenin",
+    "status": "live",
+    "statusNote": "Verified end to end on kanzenin.info — opened “MILF Hunting In Another World”: 60 titles listed, 144 chapters, 21 page images.",
+    "tagline": "MangaThemesia theme · kanzenin.info",
+    "summary": "Kanzenin runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "kmansin09": {
+    "logo": "kmansin09",
+    "status": "live",
+    "statusNote": "Verified end to end on kmansin09.top — opened “俺だけレベルMAXなビギナー”: 24 titles listed, 267 chapters, 102 page images.",
+    "tagline": "Madara theme · kmansin09.top",
+    "summary": "Kmansin09 runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "kombatch": {
+    "logo": "kombatch",
+    "status": "live",
+    "statusNote": "Verified end to end on kombatch.cc — opened “Everything Is Agreed Upon - Bahasa Indonesia”: 33 titles listed, 161 chapters, 7 page images.",
+    "tagline": "MangaThemesia theme · kombatch.cc",
+    "summary": "Kombatch runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "komikdewasa": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on komikdewasa.mom — opened “Toko Kenikmatan”: 61 titles listed, 153 chapters, 2 page images.",
+    "tagline": "MangaThemesia theme · komikdewasa.mom",
+    "summary": "Komik Dewasa runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "komikindo": {
+    "logo": "komikindo",
+    "status": "live",
+    "statusNote": "Verified end to end on komikindo.click — opened “As Written in the Lewd Notebook Happens”: 76 titles listed, 14 chapters, 62 page images.",
+    "tagline": "MangaThemesia theme · komikindo.click",
+    "summary": "Komikindo runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "komikmu": {
+    "logo": "komikmu",
+    "status": "live",
+    "statusNote": "Verified end to end on komikmu.top — opened “Hubungan Sedarah Momson (Mama, Tante, Nenek, Anak)”: 51 titles listed, 57 chapters, 26 page images.",
+    "tagline": "MangaThemesia theme · komikmu.top",
+    "summary": "Komikmu runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "komikstation": {
+    "logo": "komikstation",
+    "status": "partial",
+    "statusNote": "Behind a Cloudflare challenge: the app opens the source's cloudflareResolutionURL and reuses the cleared cookie.",
+    "tagline": "MangaThemesia theme · komikstation.org",
+    "summary": "Komik Station runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "komiktap": {
+    "logo": "komiktap",
+    "status": "live",
+    "statusNote": "Verified end to end on komiktap.info — opened “My Landlady Noona”: 28 titles listed, 156 chapters, 78 page images.",
+    "tagline": "MangaThemesia theme · komiktap.info",
+    "summary": "Komiktap runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "koreliscans": {
+    "logo": "koreliscans",
+    "status": "live",
+    "statusNote": "Verified end to end on www.nabicix.com — opened “Zindan Efsanesi”: 14 titles listed, 175 chapters, 12 page images.",
+    "tagline": "MangaThemesia theme · www.nabicix.com",
+    "summary": "Koreli Scans runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "kumapoi": {
+    "logo": "kumapoi",
+    "status": "live",
+    "statusNote": "Verified end to end on kumapoi.info — opened “Secret Class - Bahasa Indonesia”: 34 titles listed, 321 chapters, 23 page images.",
+    "tagline": "MangaThemesia theme · kumapoi.info",
+    "summary": "KumaPoi runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "kuroimanga": {
+    "logo": "kuroimanga",
+    "status": "live",
+    "statusNote": "Verified end to end on www.kuroimanga.site — opened “Yang Il-woo ile Hikâyemiz”: 16 titles listed, 38 chapters, 1 page images.",
+    "tagline": "Madara theme · www.kuroimanga.site",
+    "summary": "Kuroi Manga runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "lelmanga": {
+    "logo": "lelmanga",
+    "status": "live",
+    "statusNote": "Verified end to end on www.lelmanga.com — opened “One Piece”: 56 titles listed, 193 chapters, 17 page images.",
+    "tagline": "MangaThemesia theme · www.lelmanga.com",
+    "summary": "Lelmanga runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "lianscans": {
+    "logo": "lianscans",
+    "status": "partial",
+    "statusNote": "Catalogue, search, filters, series pages and chapter lists work live; the reader did not yield page images during verification.",
+    "tagline": "MangaThemesia theme · www.lianscans.com",
+    "summary": "LianScans runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "mangakimi": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on www.mangakimi.com — opened “I Became the Male Lead’s Adopted Daughter ฉันกลายเป็นลูกสา”: 55 titles listed, 151 chapters, 65 page images.",
+    "tagline": "MangaThemesia theme · www.mangakimi.com",
+    "summary": "MangaKimi runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "mangalc": {
+    "logo": "mangalc",
+    "status": "live",
+    "statusNote": "Verified end to end on manga-lc.net — opened “Pig Slayer – พิชิตโลกด้วยมีดเชือดหมู ก็สมเหตุสมผลใช่ไหม”: 24 titles listed, 72 chapters, 4 page images.",
+    "tagline": "Madara theme · manga-lc.net",
+    "summary": "Manga-Lc runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "mangalionz": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on manga-lionz.org — opened “Rental hero”: 24 titles listed, 32 chapters, 58 page images.",
+    "tagline": "Madara theme · manga-lionz.org",
+    "summary": "MangaLionz runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "manganeko": {
+    "logo": "manganeko",
+    "status": "live",
+    "statusNote": "Verified end to end on manga-neko.com — opened “อ่านมังงะแปลไทย 2025 อ่านการ์ตูนออนไลน์”: 25 titles listed, 284 chapters, 73 page images.",
+    "tagline": "MangaThemesia theme · manga-neko.com",
+    "summary": "Manga-Neko runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "mangastarz": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on starzmanga.com — opened “Rental hero”: 20 titles listed, 32 chapters, 58 page images.",
+    "tagline": "Madara theme · starzmanga.com",
+    "summary": "Manga Starz runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "mangastep": {
+    "logo": "mangastep",
+    "status": "live",
+    "statusNote": "Verified end to end on mangastep.com — opened “The Remarried Empress”: 71 titles listed, 249 chapters, 72 page images.",
+    "tagline": "MangaThemesia theme · mangastep.com",
+    "summary": "Mangastep runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "mangasusu": {
+    "logo": "mangasusu",
+    "status": "live",
+    "statusNote": "Verified end to end on mangasusuku.com — opened “Pure Perverted Love”: 15 titles listed, 24 chapters, 17 page images.",
+    "tagline": "MangaThemesia theme · mangasusuku.com",
+    "summary": "Mangasusu runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "mangatilkisi": {
+    "logo": "mangatilkisi",
+    "status": "live",
+    "statusNote": "Verified end to end on www.tilkiscans.com — opened “Murim Dünyasına Giriş • Manga Oku • Tilki Scans”: 24 titles listed, 1 chapters, 2 page images.",
+    "tagline": "Madara theme · www.tilkiscans.com",
+    "summary": "MangaTilkisi runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "mangatv": {
+    "logo": "mangatv",
+    "status": "live",
+    "statusNote": "Verified end to end on mangatv.net — opened “Mi amada amiga de la infancia”: 10 titles listed, 53 chapters, 1 page images.",
+    "tagline": "MangaThemesia theme · mangatv.net",
+    "summary": "Manga TV runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "mangawow": {
+    "logo": "mangawow",
+    "status": "live",
+    "statusNote": "Verified end to end on mangawow.org — opened “My Wife is a Demon Queen”: 20 titles listed, 460 chapters, 23 page images.",
+    "tagline": "Madara theme · mangawow.org",
+    "summary": "MangaWOW runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "manhuabug": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on www.manhuabug.com — opened “I Decide Who the Emperor Is – ข้าคือผู้ตัดสินชะตาจักรพรรดิ”: 16 titles listed, 2 chapters, 25 page images.",
+    "tagline": "Madara theme · www.manhuabug.com",
+    "summary": "ManhuaBug runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "manhuathai": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on www.manhuathai.com — opened “I Decide Who the Emperor Is – ข้าคือผู้ตัดสินชะตาจักรพรรดิ”: 16 titles listed, 2 chapters, 25 page images.",
+    "tagline": "Madara theme · www.manhuathai.com",
+    "summary": "ManhuaThai runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "manhwabreakup": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on www.manhwabreakup.com — opened “I Decide Who the Emperor Is – ข้าคือผู้ตัดสินชะตาจักรพรรดิ”: 20 titles listed, 2 chapters, 25 page images.",
+    "tagline": "Madara theme · www.manhwabreakup.com",
+    "summary": "ManhwaBreakup runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "manhwalistid": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on m1.manhwalist.my.id — opened “Lookism”: 59 titles listed, 653 chapters, 105 page images.",
+    "tagline": "MangaThemesia theme · m1.manhwalist.my.id",
+    "summary": "Manhwa List runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "manhwalistorg": {
+    "logo": "manhwalistorg",
+    "status": "live",
+    "statusNote": "Verified end to end on ch1.isekaikomik.site — opened “The Crow’s Prince”: 46 titles listed, 107 chapters, 233 page images.",
+    "tagline": "MangaThemesia theme · ch1.isekaikomik.site",
+    "summary": "IsekaiKomik runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "mihentai": {
+    "logo": "mihentai",
+    "status": "live",
+    "statusNote": "Verified end to end on mihentai.net — opened “Mother Who Sells Her Body For Money Gets Targeted By Some ”: 28 titles listed, 1 chapters, 31 page images.",
+    "tagline": "MangaThemesia theme · mihentai.net",
+    "summary": "Mihentai runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "moondaisyscans": {
+    "logo": "moondaisyscans",
+    "status": "live",
+    "statusNote": "Verified end to end on moondaisyscans.pro — opened “Release Your Persona”: 44 titles listed, 15 chapters, 1 page images.",
+    "tagline": "MangaThemesia theme · moondaisyscans.pro",
+    "summary": "Moon Daisy Scans runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "mundomanhwa": {
+    "logo": "mundomanhwa",
+    "status": "live",
+    "statusNote": "Verified end to end on mundomanhwa.com — opened “Primavera para blossom”: 12 titles listed, 35 chapters, 18 page images.",
+    "tagline": "Madara theme · mundomanhwa.com",
+    "summary": "Mundo Manhwa runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "nekoscans": {
+    "logo": "nekoscans",
+    "status": "live",
+    "statusNote": "Verified end to end on nekoproject.org — opened “Cruzando los muros del amor contigo”: 28 titles listed, 75 chapters, 45 page images.",
+    "tagline": "MangaThemesia theme · nekoproject.org",
+    "summary": "NekoScans runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "ngomik": {
+    "logo": "ngomik",
+    "status": "live",
+    "statusNote": "Verified end to end on 02.ngomik.cc — opened “Revenge of the Iron-Blooded Sword Hound”: 48 titles listed, 190 chapters, 42 page images.",
+    "tagline": "MangaThemesia theme · 02.ngomik.cc",
+    "summary": "Ngomik (unoriginal) runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "noromax": {
+    "logo": "noromax",
+    "status": "live",
+    "statusNote": "Verified end to end on noromax02.my.id — opened “All Hail the Sect Leader Bahasa Indonesia”: 46 titles listed, 581 chapters, 42 page images.",
+    "tagline": "MangaThemesia theme · noromax02.my.id",
+    "summary": "Noromax runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "ntrmanga": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on www.ntr-manga.net — opened “Royal Family”: 30 titles listed, 23 chapters, 22 page images.",
+    "tagline": "MangaThemesia theme · www.ntr-manga.net",
+    "summary": "NTR-Manga runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "one08read": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on www.108read.com — opened “S Matching”: 36 titles listed, 15 chapters, 52 page images.",
+    "tagline": "MangaThemesia theme · www.108read.com",
+    "summary": "108Read runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "one668manga": {
+    "logo": "one668manga",
+    "status": "live",
+    "statusNote": "Verified end to end on 1668manga.com — opened “The Genius Blacksmith’s Game”: 55 titles listed, 55 chapters, 1 page images.",
+    "tagline": "MangaThemesia theme · 1668manga.com",
+    "summary": "1668Manga runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "reapertrans": {
+    "logo": "reapertrans",
+    "status": "live",
+    "statusNote": "Verified end to end on reapertrans.com — opened “Return of the 8th Class Magician”: 29 titles listed, 81 chapters, 11 page images.",
+    "tagline": "MangaThemesia theme · reapertrans.com",
+    "summary": "ReaperTrans runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "richtoscan": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on r1.richtoon.top — opened “EN LO ALTO DE LA CLASE”: 40 titles listed, 76 chapters, 14 page images.",
+    "tagline": "Madara theme · r1.richtoon.top",
+    "summary": "RichtoScan runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "rosyscans": {
+    "logo": "rosyscans",
+    "status": "live",
+    "statusNote": "Verified end to end on rosyscans.com — opened “The Remarried Empress”: 56 titles listed, 247 chapters, 57 page images.",
+    "tagline": "MangaThemesia theme · rosyscans.com",
+    "summary": "Rosyscans runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "ruahapchanhday": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on ruahapchanhday2.com — opened “NHẬT KÝ SUY NGHĨ TIÊU CỰC”: 16 titles listed, 61 chapters, 26 page images.",
+    "tagline": "Madara theme · ruahapchanhday2.com",
+    "summary": "Rùa Hấp Chanh Dây runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "ruyamanga": {
+    "logo": "ruyamanga",
+    "status": "live",
+    "statusNote": "Verified end to end on www.ruyamanga2.com — opened “Hükümdarlık Yolu”: 18 titles listed, 3 chapters, 12 page images.",
+    "tagline": "Madara theme · www.ruyamanga2.com",
+    "summary": "Rüya Manga runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "sasangeyou": {
+    "logo": "sasangeyou",
+    "status": "live",
+    "statusNote": "Verified end to end on sasangeyou.net — opened “[3D HENTAI] DISTORTION FATHER (Original)”: 46 titles listed, 1 chapters, 1 page images.",
+    "tagline": "MangaThemesia theme · sasangeyou.net",
+    "summary": "Sasangeyou runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "sektedoujin": {
+    "logo": "sektedoujin",
+    "status": "live",
+    "statusNote": "Verified end to end on sektedoujin.cc — opened “Secret Class”: 41 titles listed, 321 chapters, 23 page images.",
+    "tagline": "MangaThemesia theme · sektedoujin.cc",
+    "summary": "Sekte Doujin runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "sereinscan": {
+    "logo": "sereinscan",
+    "status": "live",
+    "statusNote": "Verified end to end on sereinscan.com — opened “Caninin Kötülük Dolu Yaşamı”: 31 titles listed, 56 chapters, 9 page images.",
+    "tagline": "MangaThemesia theme · sereinscan.com",
+    "summary": "Serein Scan runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "shijiescans": {
+    "logo": "shijiescans",
+    "status": "live",
+    "statusNote": "Verified end to end on shijiescans.com — opened “8. Sınıf Büyücünün Dönüşü”: 34 titles listed, 81 chapters, 13 page images.",
+    "tagline": "MangaThemesia theme · shijiescans.com",
+    "summary": "Shijie Scans runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "shinobiscans": {
+    "logo": "shinobiscans",
+    "status": "live",
+    "statusNote": "Verified end to end on shinobiscans.com — opened “Overgeared”: 6 titles listed, 78 chapters, 13 page images.",
+    "tagline": "Madara theme · shinobiscans.com",
+    "summary": "Shinobi Scans runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "singmanga": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on www.sing-manga.com — opened “Regressor of the Fallen family”: 41 titles listed, 159 chapters, 13 page images.",
+    "tagline": "MangaThemesia theme · www.sing-manga.com",
+    "summary": "Singmanga runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "slowmanga": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on www.slow-manga.net — opened “Solo Leveling Ragnarok”: 54 titles listed, 71 chapters, 18 page images.",
+    "tagline": "MangaThemesia theme · www.slow-manga.net",
+    "summary": "Slow Manga runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "sodsaime": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on www.xn--l3c0azab5a2gta.com — opened “Murim Login”: 44 titles listed, 250 chapters, 12 page images.",
+    "tagline": "MangaThemesia theme · www.xn--l3c0azab5a2gta.com",
+    "summary": "Sodsaime runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "speedmanga": {
+    "logo": "speedmanga",
+    "status": "live",
+    "statusNote": "Verified end to end on speed-manga.com — opened “เพลงดาบระเบิดนิวเคลียร์ ฟันเดียวสังหาร Nuclear Explosion S”: 45 titles listed, 55 chapters, 23 page images.",
+    "tagline": "MangaThemesia theme · speed-manga.com",
+    "summary": "Speed Manga runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "sushiscan": {
+    "logo": "sushiscan",
+    "status": "live",
+    "statusNote": "Verified end to end on sushiscan.net — opened “Pulsions soudaines”: 41 titles listed, 1 chapters, 224 page images.",
+    "tagline": "MangaThemesia theme · sushiscan.net",
+    "summary": "Sushi-Scan runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "tanukimanga": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on www.tanuki-manga.net — opened “Magic Emperor”: 48 titles listed, 926 chapters, 53 page images.",
+    "tagline": "MangaThemesia theme · www.tanuki-manga.net",
+    "summary": "Tanuki-Manga runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "taurusfansub": {
+    "logo": "taurusfansub",
+    "status": "live",
+    "statusNote": "Verified end to end on lectortaurus.com — opened “Despertar del guerrero del Rayo Clase SSS”: 48 titles listed, 102 chapters, 16 page images.",
+    "tagline": "Madara theme · lectortaurus.com",
+    "summary": "Taurus Fansub runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "thaimanga": {
+    "logo": null,
+    "status": "live",
+    "statusNote": "Verified end to end on www.thaimanga.net — opened “The Turning Point”: 45 titles listed, 140 chapters, 35 page images.",
+    "tagline": "MangaThemesia theme · www.thaimanga.net",
+    "summary": "ThaiManga runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "toomtammanga": {
+    "logo": "toomtammanga",
+    "status": "live",
+    "statusNote": "Verified end to end on toomtam-manga.com — opened “Staying with Ajumma”: 44 titles listed, 99 chapters, 25 page images.",
+    "tagline": "MangaThemesia theme · toomtam-manga.com",
+    "summary": "ToomTam-Manga runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "toonhunter": {
+    "logo": "toonhunter",
+    "status": "live",
+    "statusNote": "Verified end to end on toonhunter.com — opened “Onlyfans[Fangko_ok]น้องฟาง”: 58 titles listed, 20 chapters, 2 page images.",
+    "tagline": "MangaThemesia theme · toonhunter.com",
+    "summary": "ToonHunter runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "tortugaceviri": {
+    "logo": "tortugaceviri",
+    "status": "live",
+    "statusNote": "Verified end to end on tortugaceviri.com — opened “Kagurabachi”: 16 titles listed, 140 chapters, 53 page images.",
+    "tagline": "Madara theme · tortugaceviri.com",
+    "summary": "Tortuga Ceviri runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "tsundokutraducoes": {
+    "logo": "tsundokutraducoes",
+    "status": "live",
+    "statusNote": "Verified end to end on tsundoku.com.br — opened “A Maneira Incorreta de usar Magia de Cura”: 43 titles listed, 15 chapters, 5 page images.",
+    "tagline": "MangaThemesia theme · tsundoku.com.br",
+    "summary": "Tsundoku Traduções runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "uchuujinprojects": {
+    "logo": "uchuujinprojects",
+    "status": "live",
+    "statusNote": "Verified end to end on uchuujinmangas.com — opened “El chico que le interesa no era un Chico”: 35 titles listed, 209 chapters, 5 page images.",
+    "tagline": "MangaThemesia theme · uchuujinmangas.com",
+    "summary": "Uchuujin Projects runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "undertranslations": {
+    "logo": "undertranslations",
+    "status": "live",
+    "statusNote": "Verified end to end on undertranslations.com — opened “El Duque Villano Condenado por su Hija, la ‘Dama de Hielo’”: 28 titles listed, 13 chapters, 39 page images.",
+    "tagline": "MangaThemesia theme · undertranslations.com",
+    "summary": "UnderTranslations runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "yaoiflix": {
+    "logo": "yaoiflix",
+    "status": "live",
+    "statusNote": "Verified end to end on yaoiflix.fit — opened “Desire Me If You Can”: 20 titles listed, 35 chapters, 1 page images.",
+    "tagline": "Madara theme · yaoiflix.fit",
+    "summary": "Yaoi Flix runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "yonabar": {
+    "logo": "yonabar",
+    "status": "live",
+    "statusNote": "Verified end to end on yonaber.com — opened “Shoegazing”: 25 titles listed, 5 chapters, 5 page images.",
+    "tagline": "Madara theme · yonaber.com",
+    "summary": "Yona Bar runs on the Madara theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "zenithscans": {
+    "logo": "zenithscans",
+    "status": "partial",
+    "statusNote": "Site currently answers 503 from its edge; the source stays installed and retries.",
+    "tagline": "MangaThemesia theme · zenithscans.com",
+    "summary": "Zenith Scans runs on the MangaThemesia theme: its catalogue, keyword search, genre, type and status filters, series pages, chapter lists and its own reader.",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Manhua"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Type filters",
+      "Status filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "attribution": [
+      {
+        "label": "keiyoushi/extensions-source",
+        "url": "https://github.com/keiyoushi/extensions-source",
+        "note": "site list, base URL and template behaviour reference"
+      }
+    ]
+  },
+  "elftoon": {
+    "logo": "elftoon",
+    "status": "live",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Webtoon"
+    ],
+    "features": [
+      "Search",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "statusNote": "Verified live: 24 titles, chapters and page images.",
+    "tagline": "Avatar-built webtoon reader",
+    "summary": "ElfToon renders its series grid client-side; the source reads the series path's own chapter links and the chapter CDN for pages.",
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "Inkget adapter ported to Suwatte"
+      }
+    ]
+  },
+  "natomanga": {
+    "logo": "natomanga",
+    "status": "live",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Webtoon"
+    ],
+    "features": [
+      "Search",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "statusNote": "Verified live: 55 titles, 22 chapters, 45 page images.",
+    "tagline": "Manganato-style catalogue",
+    "summary": "Natomanga lists hundreds of titles per page, renders chapter lists through its reader script, and serves pages from the 2xstorage CDN.",
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "Inkget adapter ported to Suwatte"
+      }
+    ]
+  },
+  "manhwabuddy": {
+    "logo": "manhwabuddy",
+    "status": "live",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Webtoon"
+    ],
+    "features": [
+      "Search",
+      "Chapters",
+      "Reader",
+      "Adult"
+    ],
+    "genres": [],
+    "statusNote": "Verified live: 44 titles, 50 chapters, 68 page images.",
+    "tagline": "Adult manhwa library",
+    "summary": "Server-rendered chapter lists under /manhwa/<slug>/chapter-N/ with pages on the img03 CDN.",
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "Inkget adapter ported to Suwatte"
+      }
+    ]
+  },
+  "manhwa18": {
+    "logo": "manhwa18",
+    "status": "live",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Webtoon"
+    ],
+    "features": [
+      "Search",
+      "Chapters",
+      "Reader",
+      "Adult"
+    ],
+    "genres": [],
+    "statusNote": "Verified live: 44 titles, 112 chapters, 62 page images.",
+    "tagline": "Webtoon reader with genre rails",
+    "summary": "Entries at /webtoon/<slug>, chapters at /webtoon/<slug>/chapter-N, pages on the img03 CDN.",
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "Inkget adapter ported to Suwatte"
+      }
+    ]
+  },
+  "xcomic": {
+    "logo": "xcomic",
+    "status": "live",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Webtoon"
+    ],
+    "features": [
+      "Search",
+      "Chapters",
+      "Reader",
+      "Adult"
+    ],
+    "genres": [],
+    "statusNote": "Verified live: 24 titles, chapters and page images.",
+    "tagline": "Short-id comic reader",
+    "summary": "Titles use short ids (/title/<id>, /chapter/<id>) and the reader pulls panels from its own image CDN.",
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "Inkget adapter ported to Suwatte"
+      }
+    ]
+  },
+  "baetoon": {
+    "logo": "baetoon",
+    "status": "live",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Webtoon"
+    ],
+    "features": [
+      "Search",
+      "Chapters",
+      "Reader",
+      "Adult"
+    ],
+    "genres": [],
+    "statusNote": "Verified live: 34 titles, 40 chapters, 17 page images.",
+    "tagline": "Manhwa and novel catalogue",
+    "summary": "Title pages at /title-detail/<id>, chapters at /chapter-detail/<id>, pages from the chapter CDN.",
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "Inkget adapter ported to Suwatte"
+      }
+    ]
+  },
+  "webtoonclub": {
+    "logo": "webtoonclub",
+    "status": "live",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Webtoon"
+    ],
+    "features": [
+      "Search",
+      "Chapters",
+      "Reader",
+      "Adult"
+    ],
+    "genres": [],
+    "statusNote": "Verified live: 43 titles, 16 chapters, 5 page images.",
+    "tagline": "Next.js webtoon reader",
+    "summary": "The reader emits every panel as a preload link on the chapter document, which is where the page list comes from.",
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "Inkget adapter ported to Suwatte"
+      }
+    ]
+  },
+  "writerscans": {
+    "logo": "writerscans",
+    "status": "live",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Webtoon"
+    ],
+    "features": [
+      "Search",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "statusNote": "Verified live: 27 titles, chapters and page images.",
+    "tagline": "Series catalogue with CSS covers",
+    "summary": "Cards carry no `<img>` — covers are CSS backgrounds — so the source reads each card's own title attribute and chapter links.",
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "Inkget adapter ported to Suwatte"
+      }
+    ]
+  },
+  "omegascans": {
+    "logo": "omegascans",
+    "status": "live",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Webtoon"
+    ],
+    "features": [
+      "Search",
+      "Chapters",
+      "Reader",
+      "Adult"
+    ],
+    "genres": [],
+    "statusNote": "Verified live: 30 titles, 158 chapters, 14 page images.",
+    "tagline": "JSON API reader",
+    "summary": "Everything runs on api.omegascans.org: /query for listings and search, /chapter/query for chapters, /chapter/<series>/<chapter> for pages.",
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "Inkget adapter ported to Suwatte"
+      }
+    ]
+  },
+  "mangadass": {
+    "logo": "mangadass",
+    "status": "live",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Webtoon"
+    ],
+    "features": [
+      "Search",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "statusNote": "Verified live: 30 titles, 33 chapters, 27 page images.",
+    "tagline": "Madara catalogue",
+    "summary": "Reads the theme's listing, search, series pages, chapter list and reader.",
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "Inkget adapter ported to Suwatte"
+      }
+    ]
+  },
+  "manhwatop": {
+    "logo": "manhwatop",
+    "status": "live",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Webtoon"
+    ],
+    "features": [
+      "Search",
+      "Genre filters",
+      "Chapters",
+      "Reader",
+      "Adult"
+    ],
+    "genres": [],
+    "statusNote": "Behind Cloudflare: the app resolves the challenge, then the theme pages read normally.",
+    "tagline": "Adult manhwa catalogue",
+    "summary": "Madara install behind a Cloudflare challenge; the app opens cloudflareResolutionURL and reuses the cleared cookie.",
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "Inkget adapter ported to Suwatte"
+      }
+    ],
+    "cloudflare": "Cloudflare handoff"
+  },
+  "toonx": {
+    "logo": "toonx",
+    "status": "live",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Webtoon"
+    ],
+    "features": [
+      "Search",
+      "Chapters",
+      "Reader",
+      "Adult"
+    ],
+    "genres": [],
+    "statusNote": "Verified live behind a Cloudflare challenge the app resolves.",
+    "tagline": "Adult webtoon reader",
+    "summary": "Listing at /manga/ with chapters as sibling links under the series path.",
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "Inkget adapter ported to Suwatte"
+      }
+    ],
+    "cloudflare": "Cloudflare handoff"
+  },
+  "mangareadz": {
+    "logo": "mangareadz",
+    "status": "live",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Webtoon"
+    ],
+    "features": [
+      "Search",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "statusNote": "Verified live: 20 titles, 19 chapters, 23 page images.",
+    "tagline": "Madara install at the site root",
+    "summary": "The theme is served from the site root, so catalogue, search and chapters all come from the Madara selectors.",
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "Inkget adapter ported to Suwatte"
+      }
+    ]
+  },
+  "dynasty": {
+    "logo": "dynasty",
+    "status": "live",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Webtoon"
+    ],
+    "features": [
+      "Search",
+      "Tag filters",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "statusNote": "Verified live: 15 titles, 18 chapters, 32 page images.",
+    "tagline": "Yuri and shoujo-ai library",
+    "summary": "Server-rendered catalogue: /search for series, /series/<id> for chapters and a `var pages = [...]` script per chapter. NSFW entries are filtered out.",
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "Inkget adapter ported to Suwatte"
+      }
+    ]
+  },
+  "mangadex": {
+    "logo": "mangadex",
+    "status": "live",
+    "types": [
+      "Manga",
+      "Manhwa",
+      "Webtoon"
+    ],
+    "features": [
+      "Search",
+      "Language filter",
+      "Chapters",
+      "Reader"
+    ],
+    "genres": [],
+    "statusNote": "Verified live: 24 titles, 14 chapters, 17 page images.",
+    "tagline": "The MangaDex API",
+    "summary": "Pure JSON: mangadex.org's API serves the catalogue, the chapter feed and the at-home page manifests, filtered to safe and suggestive content.",
+    "attribution": [
+      {
+        "label": "Compromisee/Inkget-sources",
+        "url": "https://github.com/Compromisee/Inkget-sources",
+        "note": "Inkget adapter ported to Suwatte"
+      }
+    ]
+  }
+}

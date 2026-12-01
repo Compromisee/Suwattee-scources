@@ -1,0 +1,91 @@
+Suwatte sources + install catalog
+Copyright 2026 the repository authors
+
+--------------------------------------------------------------------------------
+This product includes software ported from other projects.
+
+Kagane (src/sources/kagane)
+  Ported from the Kagane extension for Mihon by marbou92 (MHExtensions):
+    https://github.com/marbou92/MHExtensions
+    Files used: src/en/kagane/Kagane.kt, src/en/kagane/KaganeDto.kt
+  Licensed under the Apache License, Version 2.0 (see LICENSES/Apache-2.0.txt).
+  The Kotlin implementation was rewritten in TypeScript for Suwatte's runtime:
+  the endpoint list, the integrity-token handshake, the mirror list, the
+  chapter-title rules, the columnar books-index mapping and the page-manifest
+  URL shape are carried over; the transport is Suwatte's HttpClient.
+  Copyright 2026 marbou92 and the MHExtensions contributors.
+
+--------------------------------------------------------------------------------
+Imported sources (src/sources/atsumaru, atsumaru-novels, chikari, chikari-novels,
+lnori, lunarx, madokami, novelarchive, novelbuddy, novelfire, toonkotsu, yaoime)
+
+  Imported from ld3z/suwatte-sources:
+    https://github.com/ld3z/suwatte-sources
+  Licensed under the GNU General Public License v3.0
+  (see LICENSES/GPL-3.0.txt). Those sources are carried over unmodified, so this
+  repository as a whole is distributed under GPL-3.0.
+  Copyright 2025-2026 ld3z and the suwatte-sources contributors.
+
+--------------------------------------------------------------------------------
+Template sources (src/sources/* which extend src/templates/madara and
+src/templates/mangathemesia — 142 of the 164 sources)
+
+  Site discovery, base URLs and template behaviour were cross-checked against
+  keiyoushi/extensions-source:
+    https://github.com/keiyoushi/extensions-source
+  Licensed under the Apache License, Version 2.0 (see LICENSES/Apache-2.0.txt).
+  No code from that project is included. The parsers in src/templates/ are
+  written against the Madara and MangaThemesia themes' own public markup; the
+  site list was used only to know which sites to probe.
+  Copyright the keiyoushi/extensions-source contributors.
+
+  Each source is a configuration of a shared template, verified live against its
+  own site (catalogue, series page, chapter list, page images). The source files
+  themselves are original to this repository.
+
+--------------------------------------------------------------------------------
+Behaviour of the following sources was cross-checked against public
+implementations, but no code was copied from them:
+
+  MadaraDex (src/sources/madaradex)
+    https://github.com/keiyoushi/extensions-source/tree/main/src/en/madaradex
+    https://github.com/Mantton/SuwatteSources
+  ComiX (src/sources/comix)
+    https://github.com/keiyoushi/extensions-source/tree/main/src/en/comix
+    https://github.com/marbou92/MHExtensions/tree/main/src/all/comixto
+  Asura Scans (src/sources/asurascans)
+    https://github.com/Mantton/SuwatteSources/tree/main/src/runners/asurascans
+  Flame Comics (src/sources/flamecomics)
+    https://github.com/Mantton/SuwatteSources/tree/main/src/runners/flamecomics
+  MangaKatana (src/sources/mangakatana)
+    https://github.com/Mantton/SuwatteSources/tree/main/src/runners/mangakatana
+  MangaPill (src/sources/mangapill)
+    https://github.com/Mantton/SuwatteSources/tree/main/src/runners/mangapill
+  Toonily (src/sources/toonily)
+    https://github.com/Mantton/SuwatteSources/tree/main/src/runners/toonily
+    https://github.com/Mantton/SuwatteSources/tree/main/src/template/madara
+  Weeb Central (src/sources/weebcentral)
+    https://github.com/Mantton/SuwatteSources/tree/main/src/runners/weebcentral
+  ManhwaRead (src/sources/manhwaread)
+    https://github.com/keiyoushi/extensions-source/tree/main/src/en/manhwaread
+    Licensed under the Apache License, Version 2.0 (see LICENSES/Apache-2.0.txt).
+    Used as the reference for the site's URL shapes, query parameter names and
+    page selectors; the implementation and the shipped fallback option lists
+    were derived from it, and the source itself is written for Suwatte.
+
+--------------------------------------------------------------------------------
+Suwatte itself, its runtime and its source toolchain are the work of Mantton:
+  https://github.com/Mantton/Suwatte
+  https://github.com/Suwatte/Toolchain
+  https://suwatte.mantton.com
+
+--------------------------------------------------------------------------------
+Ports of Compromisee/Inkget-sources
+    https://github.com/Compromisee/Inkget-sources
+  Licensed under the MIT License; this repository is Compromisee's own list.
+  The adapters there (Dynasty Reader, MangaDex, Asura Scans, ElfToon, Natomanga,
+  ManhwaBuddy, Manhwa18, XComic, BaeToon, WebtoonClub, Writers' Scans, Omega
+  Scans, MangaDass, ManhwaTop, ToonX, Manga Read Z, and the eleven sources that
+  were already present) were rewritten against this repository's templates and
+  the Suwatte delegate contract; no Inkget module code is copied verbatim.
+  Copyright 2026 Compromisee.
