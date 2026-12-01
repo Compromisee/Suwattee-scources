@@ -39,3 +39,21 @@ Add a `docs/CNAME` file containing the domain, point a `CNAME` DNS record at
 
 GitHub Pages otherwise runs Jekyll over the folder, which would drop files whose
 names start with an underscore. The file is written by the build.
+
+## Bundles are `.js` on purpose
+
+`sources.json` names `path` files that end in `.js`, because GitHub Pages serves an
+unknown extension back as HTML (`SyntaxError: Unexpected token '<'` in the app).
+The published folder holds, per source:
+
+```
+sources/akazascans.js           →  export * from "./akazascans.module.js";
+sources/akazascans.module.js    →  the bundle (minified)
+sources/akazascans.js.stt       →  the same shim, for an app that appends .stt
+assets/akazascans.png           →  the thumbnail every entry now names
+```
+
+Nothing in this folder is generated at request time — upload it as-is.
+
+`npm run verify:published` (with a static server on port 4173) fetches the list,
+follows every `path`, evaluates each bundle and checks the thumbnails.

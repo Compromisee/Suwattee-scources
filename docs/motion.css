@@ -1,0 +1,439 @@
+/* ════════════════════════════════════════════════════════════════════════
+   Dark mode + motion.
+
+   One idea: the page is a dark sheet of paper with light ink, and the rule
+   columns are drawn rather than printed — hairlines run down the page, the
+   section rules extend, cards rise as they enter, and a line-art illustration
+   draws itself while it drifts with the pointer. All of it is CSS + a small
+   rAF loop in motion.js; nothing here needs a network request.
+
+   Every animation is switched off, and every drawing shown finished, under
+   `prefers-reduced-motion: reduce`.
+   ════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: dark;
+
+  --paper: #0b0b0c;
+  --panel: #101012;
+  --sheet: #151518;
+  --ink: #f3f1ec;
+  --ink-soft: #cdc9c1;
+  --muted: #8b8880;
+  --line: #26262a;
+  --line-strong: #3a3a40;
+  --rule: rgba(243, 241, 236, 0.06);
+  --accent: #ff7a55;
+  --ok: #71d6a3;
+  --ported: #8fbcff;
+  --warn: #f0bd6a;
+
+  --draw: #f3f1ec;
+  --glow: radial-gradient(720px circle at 50% 0%, rgba(255, 122, 85, 0.09), transparent 70%);
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* ── the drawing: rules that run down the page ───────────────────────────
+   The printed grid becomes a set of hairlines drawn with scaleY, staggered so
+   the columns sweep left to right on first paint. */
+
+.rules span {
+  background: var(--line);
+  transform-origin: top center;
+  transform: scaleY(0);
+  opacity: 0;
+  transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1), opacity 400ms linear;
+}
+
+.rules.is-drawn span {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+.rules span:nth-child(1) { transition-delay: 40ms; }
+.rules span:nth-child(2) { transition-delay: 90ms; }
+.rules span:nth-child(3) { transition-delay: 140ms; }
+.rules span:nth-child(4) { transition-delay: 190ms; }
+.rules span:nth-child(5) { transition-delay: 240ms; }
+.rules span:nth-child(6) { transition-delay: 290ms; }
+.rules span:nth-child(7) { transition-delay: 340ms; }
+.rules span:nth-child(8) { transition-delay: 390ms; }
+.rules span:nth-child(9) { transition-delay: 440ms; }
+.rules span:nth-child(10) { transition-delay: 490ms; }
+.rules span:nth-child(11) { transition-delay: 540ms; }
+.rules span:nth-child(12) { transition-delay: 590ms; }
+
+/* ── line art ───────────────────────────────────────────────────────────
+   The masthead carries a hand-drawn SVG: strokes with a known length, drawn
+   by animating stroke-dashoffset. Each depth layer is translated by the
+   pointer in motion.js (parallax), so the drawing has a little dimension. */
+
+.masthead .art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.art__layer {
+  position: absolute;
+  inset: -6%;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.art svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.art path,
+.art circle,
+.art line,
+.art rect,
+.art polyline {
+  stroke: var(--draw);
+  fill: none;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: var(--len, 1200);
+  stroke-dashoffset: var(--len, 1200);
+  animation: draw 2400ms cubic-bezier(0.5, 0.05, 0.2, 1) forwards;
+  animation-play-state: paused;
+}
+
+.art.is-drawing path,
+.art.is-drawing circle,
+.art.is-drawing line,
+.art.is-drawing rect,
+.art.is-drawing polyline {
+  animation-play-state: running;
+}
+
+.art__layer--far { opacity: 0.16; }
+.art__layer--mid { opacity: 0.24; }
+.art__layer--near { opacity: 0.34; }
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* a slow drift keeps the back layer alive once the drawing is finished */
+.art__layer--far .drift {
+  animation: drift 26s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from { transform: translate3d(-1.5%, 0, 0); }
+  to { transform: translate3d(1.5%, -1.2%, 0); }
+}
+
+/* ── masthead ───────────────────────────────────────────────────────────── */
+
+.masthead {
+  position: relative;
+  isolation: isolate;
+  background: var(--glow) no-repeat;
+}
+
+.masthead__grid,
+.topline {
+  position: relative;
+  z-index: 1;
+}
+
+.display {
+  /* the headline rises line by line */
+  animation: rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+.lede { animation: rise 900ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }
+.cta { animation: rise 900ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both; }
+.masthead__aside { animation: rise 900ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both; }
+
+/* ── hairlines that extend when a section appears ───────────────────────── */
+
+.spec__fill,
+.owner__fill,
+.ribbon__fill,
+.results__fill,
+.topline__fill,
+.footer__fill,
+.genres__fill {
+  transform-origin: left center;
+  transform: scaleX(var(--fill, 0));
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-in .spec__fill,
+.reveal.is-in .owner__fill,
+.reveal.is-in .ribbon__fill,
+.reveal.is-in .results__fill,
+.reveal.is-in .genres__fill,
+.is-in.topline .topline__fill,
+.is-in.footer .footer__fill {
+  --fill: 1;
+}
+
+/* ── reveals ────────────────────────────────────────────────────────────── */
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 620ms linear, transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal--left { transform: translate3d(-22px, 0, 0); }
+.reveal--right { transform: translate3d(22px, 0, 0); }
+
+/* the cards join in, a hair late per row */
+.card {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 460ms linear, transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── the drawing that follows the reading position ───────────────────────
+   A single hairline runs down the left gutter; its glowing head tracks how far
+   down the page you are. Pure transform, so it stays cheap. */
+
+.scroll-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 40;
+  background: var(--line);
+  opacity: 0.5;
+}
+
+.scroll-line__head {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, var(--accent));
+  transform: scaleY(var(--progress, 0));
+  transform-origin: top center;
+}
+
+.scroll-line__dot {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--progress, 0) * 100%);
+  width: 5px;
+  height: 5px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px 2px rgba(255, 122, 85, 0.45);
+}
+
+/* ── interactive surfaces ───────────────────────────────────────────────── */
+
+.btn--primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn--primary:hover {
+  background: var(--accent);
+  color: #12100f;
+}
+
+.card:hover .card__row {
+  background: var(--sheet);
+}
+
+/* Genre tags on a card: a fixed 10px mono label, slightly larger hit area, and
+   a full-width row so the tag block does not push the table out of its columns. */
+.card__tags {
+  grid-column: span 1;
+}
+
+.card__tags .tag {
+  font-size: 9px;
+  padding: 3px 6px;
+  letter-spacing: 0.05em;
+  line-height: 1.35;
+}
+
+.card__tags .tag--button {
+  border-color: var(--line);
+}
+
+.tag--button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  border: 1px solid transparent;
+  transition: border-color 140ms linear, background-color 140ms linear, color 140ms linear;
+}
+
+.tag--button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tag--button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chip:hover,
+.owner__list a:hover {
+  border-color: var(--line-strong);
+}
+
+.chip[aria-pressed="true"],
+.chip--toggle[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.ribbon__seg {
+  /* segments grow into place once the ribbon is on screen */
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms linear;
+  opacity: 0.92;
+}
+
+.ribbon.is-in .ribbon__seg {
+  transform: scaleX(1);
+}
+
+.ribbon__seg:hover {
+  opacity: 1;
+}
+
+.ribbon__seg[data-on="false"] {
+  opacity: 0.35;
+}
+
+.panel {
+  background: var(--panel);
+}
+
+/* the empty state nudges instead of sitting still */
+.empty {
+  animation: rise 400ms ease-out both;
+}
+
+@media (max-width: 900px) {
+  /* On one column the masthead aside (list counts + install note) belongs under
+     the buttons, not above the headline. */
+  .masthead__grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+
+  .masthead__lead,
+  .masthead__aside {
+    width: 100%;
+    max-width: none;
+  }
+
+  .masthead__aside {
+    order: 2;
+    margin-top: 26px;
+    margin-bottom: 0;
+    padding-left: 0;
+  }
+
+  .masthead__aside .aside__block {
+    padding-left: 0;
+  }
+
+  /* The art moves from behind the copy to behind the top strip only. */
+  .masthead .art {
+    height: 190px;
+    mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+  }
+}
+
+@media (max-width: 720px) {
+  .scroll-line { display: none; }
+
+  /* The drawing stays, but quieter: on a phone it would sit behind body copy. */
+  .art__layer--far { opacity: 0.1; }
+  .art__layer--mid { opacity: 0.13; }
+  .art__layer--near { opacity: 0.16; }
+
+  /* The toolbar's dropdowns keep their label above the value, and the open
+     panel is anchored to the field rather than to the row. */
+  .toolbar .field {
+    position: relative;
+  }
+
+  /* The dropdowns' labels sit above the value on a phone, not inside the box. */
+  .toolbar .field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+  }
+
+  .toolbar .field > .label {
+    position: static;
+    order: -1;
+    font-size: 9px;
+    color: var(--muted);
+  }
+
+  .toolbar .select {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rules span,
+  .reveal,
+  .card,
+  .ribbon__seg {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .art path,
+  .art circle,
+  .art line,
+  .art rect,
+  .art polyline {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .art__layer--far .drift { animation: none !important; }
+  .scroll-line { display: none; }
+}

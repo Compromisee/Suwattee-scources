@@ -79,6 +79,25 @@ def font(size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.load_default()
 
 
+# Any source without a hand-picked mark gets one from its own name, so every
+# entry in the catalog can name a thumbnail that exists.
+CATALOG = pathlib.Path(__file__).resolve().parent.parent / "dist" / "sources.json"
+if CATALOG.exists():
+    import json
+
+    for entry in json.loads(CATALOG.read_text())["sources"]:
+        slug = entry["path"]
+        if slug in SOURCES:
+            continue
+        words = "".join(c if c.isalnum() or c == " " else " " for c in entry["name"]).split()
+        initials = (
+            words[0][:2].upper()
+            if len(words) == 1
+            else (words[0][0] + words[1][0]).upper()
+        )
+        SOURCES[slug] = initials or "??"
+
+
 for slug, initials in SOURCES.items():
     target = OUT / f"{slug}.png"
     image = Image.new("RGB", (SIZE, SIZE), flat_colour(slug))

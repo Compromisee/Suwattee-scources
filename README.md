@@ -57,6 +57,55 @@ npm run check            # tsc + the docs conformance gate + the live source swe
 npm run preview          # serve dist/ on http://localhost:4173
 ```
 
+## Why the bundles are published as `.js`
+
+A `.stt` file is plain JavaScript, but GitHub Pages and most CDNs serve an unknown
+extension as `application/octet-stream`, or hand back the 404 page. Suwatte
+evaluates what it downloads, so the app reported
+`SyntaxError: Unexpected token '<'` on every install. `scripts/publish-bundles.mjs`
+therefore writes, next to each bundle:
+
+| file | what it is |
+| --- | --- |
+| `<slug>.js` | one line: `export * from "./<slug>.module.js"` — this is what `sources.json`'s `path` names |
+| `<slug>.module.js` | the toolchain bundle, minified with esbuild (128.0 MB → 68.8 MB), `"use httpclient"` still first |
+| `<slug>.js.stt` | the same shim, for an app that appends the extension |
+
+`npm run verify:published` starts from the served `sources.json` and, for every
+entry, fetches the path, follows the shim, evaluates the bundle and checks that
+`SourcePackage.SourceMetadata` matches the list entry, that `bootstrap()` exists,
+and that the entry's thumbnail resolves. `--deep` additionally walks eight
+sources through the published bundles (feed → chapters → pages).
+
+## Why every entry now has a thumbnail
+
+`sources.json` names a `thumbnail` for all 164 entries (it named 22 before), and
+`scripts/make-thumbs.py` generates the missing flat letter-marks, so the app never
+asks for an asset that is not there.
+
+## The page
+
+Dark by default: near-black paper (`#0b0b0c`), warm off-white ink, one coral
+accent. The motion layer (`web/motion.css`, `web/motion.js`) draws rather than
+animates:
+
+- the twelve column rules sweep down the page on load (`scaleY`, staggered 40 ms);
+- a three-layer line-art drawing in the masthead draws itself with
+  `stroke-dashoffset` and drifts with the pointer (parallax, depths 8/16/30 px per
+  layer, eased in a `requestAnimationFrame` loop — no scroll listeners on the art);
+- section hairlines extend, sections and cards rise as they enter
+  (`IntersectionObserver`, cards picked up again after every filter change);
+- the coverage ribbon grows its segments into place;
+- a hairline in the left gutter tracks reading progress;
+- `prefers-reduced-motion: reduce` turns every one of these off and shows the
+  drawing finished. Nothing in the motion layer touches the data on the page.
+
+Screenshots: [`docs/previews/dark-top.png`](docs/previews/dark-top.png),
+[`dark-grid.png`](docs/previews/dark-grid.png),
+[`dark-owner.png`](docs/previews/dark-owner.png),
+[`dark-menu.png`](docs/previews/dark-menu.png),
+[`dark-mobile.png`](docs/previews/dark-mobile.png).
+
 ## Hosting on GitHub Pages
 
 The published site is **fully static** — one HTML page, `sources.json`, the

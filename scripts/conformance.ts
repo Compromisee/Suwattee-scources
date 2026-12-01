@@ -109,12 +109,25 @@ async function main() {
     if (seenPaths.has(entry.path)) report(slug, "list-format", `duplicate path ${entry.path}`);
     seenPaths.add(entry.path);
 
-    // docs: source-lists — the artifact and its thumbnail must resolve
-    const artifact = path.join(dist, "sources", `${entry.path}.stt`);
+    // docs: source-lists — the artifact and its thumbnail must resolve.
+    // `path` now names the published JavaScript (see scripts/publish-bundles.mjs);
+    // the toolchain's own `.stt` is checked alongside it.
+    // The list built by `suwatte build` names `<slug>`; assemble-site.mjs then
+    // rewrites it to the published `<slug>.js`. Both are accepted here.
+    const artifact = path.join(dist, "sources", entry.path);
     try {
       await stat(artifact);
     } catch {
-      report(slug, "artifact", `dist/sources/${entry.path}.stt is missing`);
+      try {
+        await stat(`${artifact}.js`);
+      } catch {
+        report(slug, "artifact", `dist/sources/${entry.path} is missing`);
+      }
+    }
+    try {
+      await stat(path.join(dist, "sources", `${slug}.module.js`));
+    } catch {
+      report(slug, "artifact", `dist/sources/${slug}.module.js is missing`);
     }
     if (entry.thumbnail) {
       try {
@@ -124,9 +137,11 @@ async function main() {
       }
     }
 
-    // docs: directives — the emitted banner, not the file that was written
+    // docs: directives — the emitted banner, not the file that was written.
+    // `path` is a one-line shim, so the directive is read from the bundle it
+    // re-exports: that is the file the app evaluates.
     try {
-      const handle = await readFile(artifact);
+      const handle = await readFile(path.join(dist, "sources", `${slug}.module.js`));
       const head = handle.subarray(0, DIRECTIVE_WINDOW).toString("utf8");
       if (!/"use httpclient"|'use httpclient'/.test(head)) {
         report(slug, "directive", "use httpclient is not in the first 512 bytes");

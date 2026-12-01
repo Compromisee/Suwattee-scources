@@ -233,6 +233,23 @@
     footerLeft: document.getElementById("footer-left"),
   };
 
+  /** A tag on a card that is also the genre filter: click to filter by it. */
+  function genreTag(genre) {
+    var tag = el("button", "tag tag--button", genre);
+    tag.type = "button";
+    tag.title = "Show only sources tagged " + genre;
+    tag.dataset.genre = genre;
+    tag.addEventListener("click", function () {
+      var key = String(genre).toLowerCase();
+      if (state.genres.indexOf(key) === -1) state.genres.push(key);
+      renderGenreChips();
+      render();
+      var chips = document.getElementById("genre-chips");
+      if (chips) chips.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+    return tag;
+  }
+
   function initialsOf(source) {
     var parts = String(source.name || source.id || "?")
       .replace(/[^A-Za-z0-9 ]/g, " ")
@@ -491,11 +508,24 @@
       tags.appendChild(el("span", "tag tag--lang", code === "pt-br" ? "pt-BR" : code));
     });
     if ((source.genres || []).length) {
-      source.genres.slice(0, 5).forEach(function (genre) {
-        tags.appendChild(el("span", "tag", genre));
+      // Every genre is a button: tapping one filters the listing, so the tags on
+      // a card double as the filter control for the vocabulary it publishes.
+      var shown = wrapper.dataset.tags === "all" ? source.genres.length : Math.min(4, source.genres.length);
+      source.genres.slice(0, shown).forEach(function (genre) {
+        tags.appendChild(genreTag(genre));
       });
-      var rest = source.genres.length - 5;
-      if (rest > 0) tags.appendChild(el("span", "tag tag--muted", "+" + rest));
+      var rest = source.genres.length - shown;
+      if (rest > 0) {
+        var moreTags = el("button", "tag tag--muted tag--button", "+" + rest + " more");
+        moreTags.type = "button";
+        moreTags.title = "Show every genre this source publishes";
+        moreTags.addEventListener("click", function () {
+          wrapper.dataset.tags = "all";
+          tags.innerHTML = "";
+          source.genres.forEach(function (genre) { tags.appendChild(genreTag(genre)); });
+        });
+        tags.appendChild(moreTags);
+      }
     } else if (!(source.types || []).length) {
       tags.appendChild(el("span", "tag tag--muted", source.genresNote || "Genres load with search"));
     }
@@ -577,6 +607,10 @@
     dl.appendChild(el("dd", "", source.id));
     dl.appendChild(el("dt", "", "path"));
     dl.appendChild(el("dd", "", source.path || source.id));
+    if (source.bundle) {
+      dl.appendChild(el("dt", "", "bundle"));
+      dl.appendChild(el("dd", "", source.bundle));
+    }
     dl.appendChild(el("dt", "", "languages"));
     dl.appendChild(el("dd", "", (source.languages || []).join(", ") || "—"));
     featureCol.appendChild(dl);
@@ -609,7 +643,7 @@
     if ((source.genres || []).length) {
       genreCol.appendChild(el("h4", "", "Genres (" + source.genres.length + ")"));
       var genreWrap = el("div", "card__meta");
-      source.genres.forEach(function (genre) { genreWrap.appendChild(el("span", "tag", genre)); });
+      source.genres.forEach(function (genre) { genreWrap.appendChild(genreTag(genre)); });
       genreCol.appendChild(genreWrap);
     } else {
       genreCol.appendChild(el("h4", "", "Genres"));
@@ -741,8 +775,8 @@
    * language in the dropdown — the picture is also a control.
    */
   var RIBBON_INKS = [
-    "#14130f", "#2b2a24", "#3f3d35", "#57544a", "#6d6a5f",
-    "#7d7a6f", "#918d81", "#a5a194", "#b6b2a5", "#c8c4b7", "#d9d5cb",
+    "#f3f1ec", "#d8d4cb", "#beb9ae", "#a6a196", "#8e8a80",
+    "#7b776e", "#6a665e", "#58554f", "#474540", "#3a3835", "#2d2c2a",
   ];
 
   function renderRibbon() {

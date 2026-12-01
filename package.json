@@ -8,7 +8,7 @@
     "listId": "com.github.compromisee.sources"
   },
   "scripts": {
-    "build": "suwatte build && node scripts/emit-capabilities.mjs && tsx scripts/conformance.ts && node scripts/assemble-site.mjs",
+    "build": "suwatte build && node scripts/publish-bundles.mjs && node scripts/emit-capabilities.mjs && tsx scripts/conformance.ts && node scripts/assemble-site.mjs",
     "preview": "python3 -m http.server 4173 --directory dist --bind 0.0.0.0",
     "serve": "suwatte serve",
     "typecheck": "tsc --noEmit",
@@ -16,7 +16,9 @@
     "check:manhwaread": "tsx scripts/manhwaread-check.ts",
     "check": "tsc --noEmit && tsx scripts/conformance.ts && tsx scripts/verify-sources.ts",
     "conformance": "tsx scripts/conformance.ts",
-    "verify:sources": "tsx scripts/verify-sources.ts"
+    "verify:sources": "tsx scripts/verify-sources.ts",
+    "verify:published": "tsx scripts/verify-published.ts",
+    "genres": "tsx scripts/fetch-genres.ts"
   },
   "dependencies": {
     "@suwatte/toolchain": "^1.0.0",

@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Compromisee's Sources</title>
     <meta name="description" content="A Suwatte source list. Tap any source to add it straight to the Suwatte app." />
-    <meta name="theme-color" content="#f2f1ed" />
+    <meta name="theme-color" content="#0b0b0c" />
     <meta property="og:title" content="Suwatte Source List" />
     <meta property="og:description" content="Tap a source to install it in Suwatte." />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314130f'/%3E%3Cpath d='M8 10h16M8 16h10M8 22h13' stroke='%23f2f1ed' stroke-width='2'/%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Cpath d='M8 10h16M8 16h10M8 22h13' stroke='%23ff7a55' stroke-width='2'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="./main.css" />
+    <link rel="stylesheet" href="./motion.css" />
   </head>
   <body>
     <div class="shell">
@@ -20,6 +21,36 @@
 
       <!-- ── masthead ────────────────────────────────────────────────────── -->
       <header class="masthead">
+        <!-- ── line art: drawn on load, drifts with the pointer ─────────────── -->
+        <div class="art" aria-hidden="true">
+          <div class="art__layer art__layer--far" data-depth="8">
+            <svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice">
+              <polyline class="drift" points="0,540 180,470 360,505 540,392 720,438 900,320 1080,352 1200,296" />
+              <polyline points="0,620 160,588 340,604 520,540 700,566 880,496 1060,520 1200,470" />
+            </svg>
+          </div>
+          <div class="art__layer art__layer--mid" data-depth="16">
+            <svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice">
+              <rect x="80" y="120" width="1040" height="520" />
+              <line x1="80" y1="230" x2="1120" y2="230" />
+              <line x1="80" y1="430" x2="1120" y2="430" />
+              <line x1="420" y1="120" x2="420" y2="640" />
+              <line x1="800" y1="120" x2="800" y2="640" />
+              <circle cx="600" cy="380" r="190" />
+              <circle cx="600" cy="380" r="96" />
+            </svg>
+          </div>
+          <div class="art__layer art__layer--near" data-depth="30">
+            <svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice">
+              <path d="M980 96c60 44 96 116 96 196 0 132-106 238-238 238-58 0-111-21-152-56" />
+              <path d="M120 660c74-8 120-40 150-96 26-48 62-74 116-78" />
+              <polyline points="946,246 1010,246 1010,182" />
+              <line x1="110" y1="90" x2="250" y2="90" />
+              <line x1="110" y1="118" x2="196" y2="118" />
+            </svg>
+          </div>
+        </div>
+
         <div class="topline">
           <span class="mono">Suwatte&nbsp;/&nbsp;Source index</span>
           <span class="topline__fill" aria-hidden="true"></span>
@@ -103,7 +134,7 @@
           <li>
             <span class="spec__num mono">05</span>
             <a class="spec__title" href="https://www.suwatte.app/developers/source-lists/" target="_blank" rel="noopener noreferrer">Source list</a>
-            <span class="spec__body">Every necessary field in <code>sources.json</code>, <code>version</code> as a number, and every artifact and thumbnail resolvable at <code>&lt;list&gt;/sources/…</code> and <code>&lt;list&gt;/assets/…</code>.</span>
+            <span class="spec__body">Every necessary field in <code>sources.json</code>, <code>version</code> as a number, every <code>path</code> published as JavaScript at <code>&lt;list&gt;/sources/…</code>, and a thumbnail for every entry at <code>&lt;list&gt;/assets/…</code> — checked by fetching all 164 paths and evaluating each bundle.</span>
             <span class="spec__state mono" data-check="list"></span>
           </li>
           <li>
@@ -224,13 +255,22 @@
         </div>
         <div class="panel__col">
           <p class="label">Handoff</p>
-          <h2 class="panel__title">How the redirect works</h2>
+          <h2 class="panel__title">How an install works</h2>
           <p>
             Every button on this page is a plain link into the app:
             <code>suwatte://AddSourceFromList</code> for a single source and
             <code>suwatte://AddSourceList</code> for the whole list. iOS opens
             Suwatte and asks you to confirm the install. If nothing happens, open
             this page in Safari on the device that has Suwatte.
+          </p>
+          <p>
+            Bundles are published as <code>.js</code>, not as the toolchain's
+            <code>.stt</code> name: static hosts hand an unknown extension back as
+            HTML, which is what makes an install fail with
+            <code>Unexpected token '&lt;'</code>. Each entry's <code>path</code> points
+            at a one-line module that re-exports its minified bundle, and the
+            extension-less form sits beside it for an app that appends
+            <code>.stt</code>.
           </p>
           <p>
             Licences: <code>MIT</code> for this repository's own sources,
@@ -257,5 +297,6 @@
 
     <script src="./catalog-data.js"></script>
     <script src="./catalog.js"></script>
+    <script src="./motion.js"></script>
   </body>
 </html>

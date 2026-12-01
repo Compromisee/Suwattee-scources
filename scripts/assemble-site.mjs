@@ -30,6 +30,17 @@ async function main() {
   }
 
   const catalog = await readJson(path.join(dist, "sources.json"));
+  // Install fix. The toolchain writes dist/sources/<slug>.stt, and some hosts
+  // (GitHub Pages and several CDNs) serve an unknown extension as
+  // application/octet-stream or as HTML. Suwatte then evaluates a page of markup
+  // and reports SyntaxError "Unexpected token '<'". The bundles are plain
+  // JavaScript, so they are published as .js — a type every host knows.
+  //
+  // Two forms are kept: the default is a static-import shim (no parsing cost),
+  // and ?module is the bundle itself for anything that wants one file.
+  const bundleFiles = (await readdir(path.join(dist, "sources"))).filter((f) => f.endsWith(".module.js"));
+  const bundleFor = (slug) => (bundleFiles.includes(`${slug}.module.js`) ? `${slug}.js` : null);
+
   const meta = existsSync(path.join(web, "sources.meta.json"))
     ? await readJson(path.join(web, "sources.meta.json"))
     : {};
@@ -67,6 +78,8 @@ async function main() {
       // Browsers cannot render JXL; imported sources keep their .jxl for the
       // app and use a generated PNG of the same name on the page.
       logo: extra.logo && logoData[extra.logo] ? extra.logo : null,
+      // Every entry names a thumbnail below assets/, as the docs require.
+      thumbnail: source.thumbnail ?? (thumbnailData[`${source.path}.png`] ? `${source.path}.png` : null),
       logoData: (extra.logo && logoData[extra.logo]) || undefined,
       // Sources with a real logo render it instead, so their thumbnail is not
       // inlined — it stays on disk for the app and keeps the page light.
@@ -84,8 +97,25 @@ async function main() {
       genres: extra.genres ?? [],
       attribution: extra.attribution ?? [],
       cloudflare: extra.cloudflare,
+      bundle: bundleFor(source.path),
+      legacyPath: source.path,
     };
   });
+
+  // The list the app installs. Rewrite each path to the .js bundle that exists,
+  // and give every entry a thumbnail, so nothing in the app can resolve to a
+  // file that is not there.
+  const installable = {
+    ...catalog,
+    sources: catalog.sources.map((source) => ({
+      ...source,
+      path: bundleFor(source.path) ?? source.path,
+      thumbnail:
+        source.thumbnail ??
+        (existsSync(path.join(assets, `${source.path}.png`)) ? `${source.path}.png` : undefined),
+    })),
+  };
+  await writeFile(path.join(dist, "sources.json"), JSON.stringify(installable), "utf8");
 
   // The conformance gate writes its verdict next to the catalog, so the page can
   // state the same numbers it passed with.
@@ -103,10 +133,12 @@ async function main() {
     sources,
   };
 
-  const [template, css, js] = await Promise.all([
+  const [template, css, motionCss, js, motionJs] = await Promise.all([
     read(path.join(web, "index.html")),
     read(path.join(web, "main.css")),
+    read(path.join(web, "motion.css")),
     read(path.join(web, "catalog.js")),
+    read(path.join(web, "motion.js")),
   ]);
 
   const dataScript = `<script>window.CATALOG = ${JSON.stringify(siteData)};</script>`;
@@ -118,11 +150,33 @@ async function main() {
       `<style>\n${css}\n</style>`
     )
     .replace(
+      '<link rel="stylesheet" href="./motion.css" />',
+      `<style>\n${motionCss}\n</style>`
+    )
+    .replace(
       '<script src="./catalog-data.js"></script>\n    <script src="./catalog.js"></script>',
       `${dataScript}\n    <script>\n${js}\n</script>`
+    )
+    .replace(
+      '<script src="./motion.js"></script>',
+      `<script>\n${motionJs}\n</script>`
     );
 
   await mkdir(path.join(dist, "assets"), { recursive: true });
+
+  // The install bundles have to sit at <list>/sources/<path>, so the whole
+  // dist/sources folder is published next to the list.
+  await mkdir(path.join(root, "docs", "sources"), { recursive: true });
+  for (const file of await readdir(path.join(dist, "sources"))) {
+    // Publish the JavaScript the app installs. The toolchain's own `.stt` files
+    // stay in dist/ for audits; the shim's sibling `.js.stt` covers an app that
+    // still appends the extension.
+    // <slug>.js is the shim the list points at, <slug>.module.js is the bundle it
+    // re-exports, <slug>.js.stt is the same shim for an app that appends the
+    // extension. The toolchain's own <slug>.stt stays in dist/ only.
+    if (!/\.js$/.test(file) && !file.endsWith(".js.stt")) continue;
+    await copyFile(path.join(dist, "sources", file), path.join(root, "docs", "sources", file));
+  }
 
   // GitHub Pages serves project sites from /<repo>/, so nothing may be rooted.
   const pagesCopy = inline
@@ -136,6 +190,8 @@ async function main() {
     writeFile(path.join(docs, "index.html"), pagesCopy, "utf8"),
     writeFile(path.join(docs, "main.css"), css, "utf8"),
     writeFile(path.join(docs, "catalog.js"), js, "utf8"),
+    writeFile(path.join(docs, "motion.css"), motionCss, "utf8"),
+    writeFile(path.join(docs, "motion.js"), motionJs, "utf8"),
     writeFile(path.join(docs, "catalog-data.js"), `window.CATALOG = ${JSON.stringify(siteData)};\n`, "utf8"),
     copyFile(path.join(dist, "sources.json"), path.join(docs, "sources.json")),
     writeFile(path.join(docs, ".nojekyll"), "", "utf8"),
@@ -161,6 +217,8 @@ async function main() {
     writeFile(path.join(dist, "index.html"), inline, "utf8"),
     writeFile(path.join(dist, "main.css"), css, "utf8"),
     writeFile(path.join(dist, "catalog.js"), js, "utf8"),
+    writeFile(path.join(dist, "motion.css"), motionCss, "utf8"),
+    writeFile(path.join(dist, "motion.js"), motionJs, "utf8"),
     writeFile(path.join(dist, "catalog-data.js"), `window.CATALOG = ${JSON.stringify(siteData)};\n`, "utf8"),
   ]);
 
