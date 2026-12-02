@@ -31,6 +31,7 @@ import {
   SearchResponse,
   TagEntry,
 } from "./types";
+import { QueryBuilder } from "../../support/compat";
 
 export interface SearchBody {
   title?: string;
@@ -77,7 +78,7 @@ export class KaganeApi {
   // ================================ Search =================================
 
   async search(body: SearchBody, page: number, sort?: string): Promise<SearchResponse> {
-    const params = new URLSearchParams();
+    const params = new QueryBuilder();
     params.set("page", String(page - 1));
     params.set("size", String(PAGE_SIZE));
     if (sort) params.set("sort", sort);

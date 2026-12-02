@@ -16,9 +16,11 @@ import {
   ContentType,
   Delegate,
   HomePage,
+  ItemPageResponse,
   Item,
   ItemListRequest,
   LabeledOption,
+  PageSectionStyle,
   PagedItemList,
   ReadingMode,
   SearchRequest,
@@ -27,6 +29,9 @@ import {
 } from "@suwatte/toolchain";
 
 import type { SuwatteConfiguration } from "../../support/config";
+
+/** The composed home page the app opens on. */
+const HOME_KEY = "home";
 
 const API_URL = "https://api.mangadex.org";
 const SITE_URL = "https://mangadex.org";
@@ -112,20 +117,59 @@ export default class MangaDex implements Delegate {
     };
   }
 
+  /**
+   * A composed home page, the shape the biggest lists in the ecosystem ship: the
+   * app opens on sections, each resolved on demand from a different MangaDex
+   * ordering, and Popular / Latest stay available as ordinary feeds.
+   */
   async getHomePage(): Promise<HomePage> {
     return {
       feeds: [
+        { id: HOME_KEY, title: "Home", content: { page: HOME_KEY } },
         { id: "popular", title: "Popular", content: { list: { key: "popular" } } },
         { id: "latest", title: "Latest Updates", content: { list: { key: "latest" } } },
+        { id: "rating", title: "Top Rated", content: { list: { key: "rating" } } },
+        { id: "new", title: "New Titles", content: { list: { key: "new" } } },
       ],
     };
+  }
+
+  async getItemPage(key: string): Promise<ItemPageResponse> {
+    if (key !== HOME_KEY) throw new Error(`Unknown page: ${key}`);
+    return {
+      sections: [
+        { id: "home-popular", title: "Most Followed", style: PageSectionStyle.HIGHLIGHT },
+        { id: "home-updated", title: "Recently Updated", style: PageSectionStyle.DETAIL_HORIZONTAL },
+        { id: "home-rating", title: "Highest Rated", style: PageSectionStyle.GRID },
+        { id: "home-new", title: "Just Added", style: PageSectionStyle.LIST },
+        { id: "home-latest", title: "Latest Uploads", style: PageSectionStyle.GALLERY },
+      ],
+      isLastPage: true,
+    };
+  }
+
+  /** One home-page section, resolved on demand. */
+  async getPageSectionItems(sectionKey: string, pageKey: string): Promise<Item[]> {
+    if (pageKey !== HOME_KEY) throw new Error(`Unsupported page key: ${pageKey}`);
+    const key =
+      sectionKey === "home-popular"
+        ? "popular"
+        : sectionKey === "home-rating"
+          ? "rating"
+          : sectionKey === "home-new"
+            ? "new"
+            : "latest";
+    const list = await this.getItemList({ key }, 1);
+    return list.items;
   }
 
   async getSortOptions(): Promise<SortOptions> {
     return {
       options: [
-        { id: "popular", title: "Popular" },
-        { id: "latest", title: "Latest" },
+        { id: "popular", title: "Most followed" },
+        { id: "latest", title: "Latest uploads" },
+        { id: "rating", title: "Highest rated" },
+        { id: "new", title: "Newly added" },
       ],
       disableOrdering: true,
     };
@@ -138,13 +182,24 @@ export default class MangaDex implements Delegate {
   }
 
   async getItemList(request: ItemListRequest, page: number): Promise<PagedItemList> {
-    const params = new URLSearchParams();
+    const params = new QueryBuilder();
     params.set("limit", String(PAGE_SIZE));
     params.set("offset", String((page - 1) * PAGE_SIZE));
     params.append("includes[]", "cover_art");
     RATINGS.forEach((rating) => params.append("contentRating[]", rating));
-    if (request.key === "latest") params.set("order[latestUploadedChapter]", "desc");
-    else params.set("order[followedCount]", "desc");
+    switch (request.key) {
+      case "latest":
+        params.set("order[latestUploadedChapter]", "desc");
+        break;
+      case "rating":
+        params.set("order[rating]", "desc");
+        break;
+      case "new":
+        params.set("order[createdAt]", "desc");
+        break;
+      default:
+        params.set("order[followedCount]", "desc");
+    }
     return this.fetchManga(params);
   }
 
@@ -152,7 +207,7 @@ export default class MangaDex implements Delegate {
     const filters = (request.filters ?? {}) as { languages?: string | string[] };
     const requested = filters.languages;
     if (typeof requested === "string" && requested) this.language = requested;
-    const params = new URLSearchParams();
+    const params = new QueryBuilder();
     params.set("title", request.query ?? "");
     params.set("limit", String(PAGE_SIZE));
     params.set("offset", String((page - 1) * PAGE_SIZE));
@@ -161,7 +216,7 @@ export default class MangaDex implements Delegate {
     return this.fetchManga(params);
   }
 
-  private async fetchManga(params: URLSearchParams): Promise<PagedItemList> {
+  private async fetchManga(params: QueryBuilder): Promise<PagedItemList> {
     const response = await this.client.get(`${API_URL}/manga?${params.toString()}`);
     const payload = await response.json<{ data?: MdManga[]; total?: number }>();
     const items: Item[] = (payload.data ?? []).map((manga) => {
@@ -226,7 +281,7 @@ export default class MangaDex implements Delegate {
   }
 
   async getChapters(contentId: string): Promise<Chapter[]> {
-    const params = new URLSearchParams();
+    const params = new QueryBuilder();
     params.set("limit", "500");
     params.set("translatedLanguage[]", this.language);
     params.append("contentRating[]", RATINGS[0]);
@@ -270,3 +325,4 @@ export default class MangaDex implements Delegate {
 }
 
 import { SearchFilter, SelectFilter } from "@suwatte/toolchain";
+import { QueryBuilder } from "../../support/compat";

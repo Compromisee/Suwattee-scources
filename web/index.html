@@ -88,6 +88,11 @@
               manhua and novels, with the genres, filters and 18+ switch the app
               actually uses.
             </p>
+            <p class="hero__ticker" aria-hidden="true">
+              <span class="hero__ticker-label mono">now serving</span>
+              <span class="hero__ticker-track" id="hero-ticker"></span>
+            </p>
+
             <div class="cta">
               <button id="add-all" class="btn btn--primary" type="button">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
@@ -101,6 +106,56 @@
           </div>
         </div>
       </header>
+
+      <!-- ── live home screens ──────────────────────────────────────────── -->
+      <section class="stage" id="stage" aria-label="Home screens, captured from the sources">
+        <div class="stage__head">
+          <span class="mono">Home screens, captured live</span>
+          <span class="stage__fill" aria-hidden="true"></span>
+          <span class="mono mono--muted" id="stage-caption"></span>
+        </div>
+
+        <div class="stage__grid">
+          <!-- a phone: scrolls by itself, filled from the selected source -->
+          <figure class="phone" id="phone">
+            <div class="phone__notch" aria-hidden="true"></div>
+            <div class="phone__screen">
+              <div class="phone__bar">
+                <span class="phone__title" id="phone-title">Home</span>
+                <span class="phone__live mono">live</span>
+              </div>
+              <div class="phone__body" id="phone-body"></div>
+              <div class="phone__nav" aria-hidden="true">
+                <span class="phone__nav-item phone__nav-item--on">Home</span>
+                <span class="phone__nav-item">Browse</span>
+                <span class="phone__nav-item">Library</span>
+                <span class="phone__nav-item">Search</span>
+              </div>
+            </div>
+            <figcaption class="phone__caption mono" id="phone-caption">
+              Every row below is that source's own <code>getHomePage()</code>, captured
+              during the build.
+            </figcaption>
+          </figure>
+
+          <div class="stage__side">
+            <p class="stage__copy">
+              The app opens a source on its <strong>home page feed</strong>: the source
+              answers with sections, the app asks for each section in turn, and the
+              screen fills. This list's sources answer with a composed page —
+              <code>HIGHLIGHT</code>, <code>GRID</code>, <code>DETAIL_HORIZONTAL</code>,
+              <code>LIST</code> and <code>GALLERY</code> sections — so the first thing you
+              see is a real home screen, not one long list.
+            </p>
+            <ul class="stage__rules">
+              <li><span class="mono">feed</span> <code>getHomePage()</code> → feeds, one of them <code>{ page }</code></li>
+              <li><span class="mono">layout</span> <code>getItemPage(key)</code> → ordered sections + styles</li>
+              <li><span class="mono">fill</span> <code>getPageSectionItems(section, key)</code> → rows, on demand</li>
+            </ul>
+            <div class="stage__pick" id="stage-pick" role="tablist" aria-label="Pick a source to preview"></div>
+          </div>
+        </div>
+      </section>
 
       <!-- ── spec conformance ───────────────────────────────────────────── -->
       <section class="spec" id="spec" aria-label="Suwatte spec conformance">
@@ -139,6 +194,12 @@
             <a class="spec__title" href="https://www.suwatte.app/developers/source-lists/" target="_blank" rel="noopener noreferrer">Source list</a>
             <span class="spec__body">Every necessary field in <code>sources.json</code>, <code>version</code> as a number, every <code>path</code> published as JavaScript at <code>&lt;list&gt;/sources/…</code>, and a thumbnail for every entry at <code>&lt;list&gt;/assets/…</code> — checked by fetching all 164 paths and evaluating each bundle.</span>
             <span class="spec__state mono" data-check="list"></span>
+          </li>
+          <li>
+            <span class="spec__num mono">07</span>
+            <a class="spec__title" href="https://www.suwatte.app/developers/source-pages/" target="_blank" rel="noopener noreferrer">Home page</a>
+            <span class="spec__body">A composed feed: <code>getHomePage()</code> names a <code>{ page }</code>, <code>getItemPage(key)</code> returns ordered sections with styles, <code>getPageSectionItems()</code> fills each one on demand. Verified by walking that sequence against every published bundle.</span>
+            <span class="spec__state mono" data-check="home"></span>
           </li>
           <li>
             <span class="spec__num mono">06</span>

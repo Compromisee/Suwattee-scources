@@ -18,9 +18,11 @@ import {
   ContentRating,
   Delegate,
   HomePage,
+  ItemPageResponse,
   ItemListRequest,
   LabeledOption,
   Item,
+  PageSectionStyle,
   PagedItemList,
   PickerFilter,
   SearchFilter,
@@ -32,6 +34,7 @@ import {
 } from "@suwatte/toolchain";
 
 import type { SuwatteConfiguration } from "../../support/config";
+import { pathOf, QueryBuilder } from "../../support/compat";
 
 import {
   hasNextPage,
@@ -97,6 +100,17 @@ const SORTS: LabeledOption[] = [
   { id: "title", title: "Title" },
 ];
 
+/** The composed home page and its sections. */
+const HOME_KEY = "home";
+
+const HOME_SECTIONS = {
+  featured: "home-latest",
+  popular: "home-popular",
+  updated: "home-updated",
+  continue: "home-chapters",
+  browse: "home-browse",
+} as const;
+
 const FEEDS = [
   { id: "popular", title: "Popular" },
   { id: "latest", title: "Latest Updates" },
@@ -147,14 +161,70 @@ export class MangaThemesiaSource implements Delegate {
     };
   }
 
+  /**
+   * The home page is a *page feed* plus the plain lists, the shape the biggest
+   * lists in the ecosystem use: the app opens on a composed page of sections and
+   * still offers Popular and Latest as ordinary feeds.
+   *
+   * `content: { page: HOME_KEY }` tells the app to call `getItemPage` for the
+   * layout and then `getPageSectionItems` for each section, so the sections can
+   * resolve lazily and in parallel rather than blocking the first paint.
+   */
   async getHomePage(): Promise<HomePage> {
     return {
-      feeds: FEEDS.map((feed) => ({
-        id: feed.id,
-        title: feed.title,
-        content: { list: { key: feed.id } },
-      })),
+      feeds: [
+        { id: HOME_KEY, title: "Home", content: { page: HOME_KEY } },
+        ...FEEDS.map((feed) => ({
+          id: feed.id,
+          title: feed.title,
+          content: { list: { key: feed.id } },
+        })),
+      ],
     };
+  }
+
+  async getItemPage(key: string): Promise<ItemPageResponse> {
+    if (key !== HOME_KEY) throw new Error(`Unknown page: ${key}`);
+    return {
+      sections: [
+        { id: HOME_SECTIONS.featured, title: "Latest Releases", style: PageSectionStyle.HIGHLIGHT },
+        { id: HOME_SECTIONS.popular, title: "Most Popular", style: PageSectionStyle.GRID },
+        {
+          id: HOME_SECTIONS.updated,
+          title: "Recently Updated",
+          style: PageSectionStyle.DETAIL_HORIZONTAL,
+        },
+        { id: HOME_SECTIONS.continue, title: "Fresh Chapters", style: PageSectionStyle.LIST },
+        { id: HOME_SECTIONS.browse, title: "Browse Everything", style: PageSectionStyle.GALLERY },
+      ],
+      isLastPage: true,
+    };
+  }
+
+  /** Resolve one section of the home page. Called once per section, on demand. */
+  async getPageSectionItems(sectionKey: string, pageKey: string): Promise<Item[]> {
+    if (pageKey !== HOME_KEY) throw new Error(`Unsupported page key: ${pageKey}`);
+    const request: ItemListRequest & { sort?: { key: string } } = { key: "latest" };
+    switch (sectionKey) {
+      case HOME_SECTIONS.featured:
+        request.key = "latest";
+        break;
+      case HOME_SECTIONS.popular:
+        request.key = "popular";
+        break;
+      case HOME_SECTIONS.updated:
+      case HOME_SECTIONS.continue:
+        request.key = "latest";
+        break;
+      case HOME_SECTIONS.browse:
+        request.key = "popular";
+        break;
+      default:
+        throw new Error(`Unknown page section: ${sectionKey}`);
+    }
+    // One page each: the home page should not page through a catalogue.
+    const list = await this.getItemList(request, 1);
+    return list.items;
   }
 
   async getItemList(request: ItemListRequest, page: number): Promise<PagedItemList> {
@@ -205,7 +275,7 @@ export class MangaThemesiaSource implements Delegate {
    * `chapter`/`bolum` segment) is a chapter, oldest first.
    */
   protected siblingChapterLinks(html: string, id: string, language: string): Chapter[] {
-    const seriesPath = new URL(this.seriesUrl(id)).pathname.replace(/\/+$/, "");
+    const seriesPath = pathOf(this.seriesUrl(id)).replace(/\/+$/, "");
     const found = new Map<string, Chapter>();
     for (const match of html.matchAll(/href="([^"#?]+)"/g)) {
       const href = match[1];
@@ -385,7 +455,7 @@ export class MangaThemesiaSource implements Delegate {
     const status = filters.status?.trim();
     const type = filters.type?.trim();
     const pagePath = page > 1 ? `page/${page}/` : "";
-    const params = new URLSearchParams();
+    const params = new QueryBuilder();
     const sort = request.sort?.key ?? fallbackSort;
     if (sort === "latest") params.set("order", "update");
     else if (sort === "title") params.set("order", "title");
@@ -395,7 +465,7 @@ export class MangaThemesiaSource implements Delegate {
     const suffix = `?${params.toString()}`;
 
     if (query) {
-      const queryParams = new URLSearchParams();
+      const queryParams = new QueryBuilder();
       queryParams.set(this.config.searchParam ?? "s", query);
       if (status) queryParams.set("status", status);
       const searchBase = this.config.searchPath ?? "/";

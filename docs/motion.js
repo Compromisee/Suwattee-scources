@@ -12,7 +12,11 @@
 (function () {
   "use strict";
 
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Older WebKit and non-browser hosts can lack matchMedia; the page must still
+  // run its motion layer (or quietly not) rather than throw and stop.
+  var reduce =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var art = document.querySelector(".art");
   var layers = Array.prototype.slice.call(document.querySelectorAll(".art__layer"));
 

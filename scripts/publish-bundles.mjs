@@ -7,38 +7,131 @@
  *   <address>/assets/<thumbnail>
  * so both the artifact and the thumbnail have to exist at those exact paths.
  *
- * For every source this writes two files with identical, complete content — the
- * bundle, minified:
+ * Because `docs/sources/` is generated (and git-ignored — 70 MB of the workspace
+ * budget), this pass also publishes `docs/assets/`: the app thumbnails and site
+ * logos the list points at, so a checkout with no build still installs.
  *
- *   sources/<slug>.stt   what `<path>.stt` resolves to (the documented shape)
- *   sources/<slug>       for a client that uses `path` verbatim
+ * One file per source: `sources/<slug>.stt`, which is what `<path>.stt` resolves
+ * to. It is the whole bundle, minified — not a re-export shim — so a client that
+ * evaluates what it downloads finds `SourcePackage` in the first file it opens.
  *
- * Both are the whole bundle, not a re-export shim: a client that evaluates what
- * it downloads must find `SourcePackage` in the first file it opens, whatever
- * its JavaScriptCore does with module syntax.
+ * The page's previews come from the same pass: `<slug>.json` carries the
+ * installed source's own `getHomePage()` answer and a first page of each feed,
+ * so the site can show the real home screens instead of a mock-up. A bundle that
+ * cannot be walked simply has no preview file.
  */
-import { readdir, readFile, writeFile, mkdir, rm } from "node:fs/promises";
+import { copyFile, readdir, readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { transform } from "esbuild";
+import { installEmulatorGlobals } from "@suwatte/toolchain/emulator";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const from = path.join(root, "dist", "sources");
-const to = path.join(root, "assets", "publish");
+// Written straight into the published folder: docs/ is what gets committed, so
+// the bundles are never duplicated under dist/ as well.
+const to = path.join(root, "docs", "sources");
+
+const publishAssets = async () => {
+  const assetsTo = path.join(root, "docs", "assets");
+  const assetsFrom = path.join(root, "assets");
+  await mkdir(assetsTo, { recursive: true });
+  for (const file of existsSync(assetsFrom) ? await readdir(assetsFrom) : []) {
+    if (!/\.(png|jpe?g|webp|svg)$/i.test(file)) continue;
+    await copyFile(path.join(assetsFrom, file), path.join(assetsTo, file));
+  }
+  const logosFrom = path.join(assetsFrom, "logos");
+  if (existsSync(logosFrom)) {
+    await mkdir(path.join(assetsTo, "logos"), { recursive: true });
+    for (const file of await readdir(logosFrom)) {
+      if (!file.endsWith(".png")) continue;
+      await copyFile(path.join(logosFrom, file), path.join(assetsTo, "logos", file));
+    }
+  }
+};
 
 if (!existsSync(from)) {
-  console.error("dist/sources is missing — run `suwatte build` first.");
-  process.exit(1);
+  // A checkout with no build still installs the list, and the site still renders
+  // every icon: publish the assets on their own and leave the bundles alone.
+  console.log("dist/sources is missing (bundles not rebuilt) — publishing icons only.");
+  await publishAssets();
+  process.exit(0);
 }
 
 await rm(to, { recursive: true, force: true });
 await mkdir(to, { recursive: true });
 
+// The icons the list resolves at <list>/assets/<thumbnail>. Copied from the
+// source of truth in assets/ so the published folder is self-contained.
+await publishAssets();
+
 // `.stt` only — the `.js*` names are written here on a previous run.
 const bundles = (await readdir(from)).filter((file) => file.endsWith(".stt") && !file.includes(".js."));
 let bytesIn = 0;
 let bytesOut = 0;
+
+installEmulatorGlobals();
+const previews = {};
+const PREVIEW_WIDTH = 240;
+
+/** The installed source's own home screen, for the page to draw. */
+async function previewOf(code) {
+  const keepAlive = setInterval(() => undefined, 1000);
+  try {
+    const exported = new Function(`${code}\nreturn SourcePackage;`)();
+    const source = exported.bootstrap();
+    const home = await Promise.race([
+      Promise.resolve(source.getHomePage?.()),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("getHomePage timed out")), 15_000)),
+    ]);
+    const feeds = (home?.feeds ?? []).slice(0, 4);
+    if (!feeds.length) return null;
+
+    const out = [];
+    for (const feed of feeds) {
+      let items = [];
+      let sections = [];
+      if (feed.content?.list) {
+        const list = await Promise.race([
+          Promise.resolve(source.getItemList(feed.content.list, 1)),
+          new Promise((_, reject) => setTimeout(() => reject(new Error("list timed out")), 15_000)),
+        ]).catch(() => null);
+        items = list?.items ?? [];
+      } else if (feed.content?.page) {
+        // A composed page: show the sections' titles and the first section's
+        // items, which is what the app puts above the fold.
+        const page = await Promise.race([
+          Promise.resolve(source.getItemPage?.(feed.content.page)),
+          new Promise((_, reject) => setTimeout(() => reject(new Error("page timed out")), 15_000)),
+        ]).catch(() => null);
+        sections = page?.sections?.map((section) => section.title).slice(0, 5) ?? [];
+        const first = page?.sections?.[0];
+        if (first) {
+          const resolved = await Promise.race([
+            Promise.resolve(source.getPageSectionItems?.(first.id, feed.content.page)),
+            new Promise((_, reject) => setTimeout(() => reject(new Error("section timed out")), 15_000)),
+          ]).catch(() => null);
+          items = resolved ?? [];
+        }
+      }
+      out.push({
+        title: feed.title,
+        composed: Boolean(feed.content?.page),
+        sections: sections.length ? sections : undefined,
+        items: items.slice(0, 8).map((item) => ({
+          title: String(item.title ?? "").slice(0, 90),
+          cover: item.cover ? String(item.cover) : null,
+        })),
+      });
+    }
+    return { feeds: out.filter((feed) => feed.items?.length || feed.sections?.length) };
+  } catch {
+    return null;
+  } finally {
+    clearInterval(keepAlive);
+  }
+}
 
 for (const file of bundles) {
   const slug = file.replace(/\.stt$/, "");
@@ -63,10 +156,21 @@ for (const file of bundles) {
   }
   bytesOut += code.length;
 
+  // One minified file per source. Pages gzips it on the wire itself, so a
+  // pre-compressed copy would only spend the repository's size budget.
+  // (The preview for the page is written below, next to the bundle.)
   await writeFile(path.join(to, `${slug}.stt`), code, "utf8");
-  await writeFile(path.join(to, slug), code, "utf8");
+
+  const preview = await previewOf(code);
+  if (preview) {
+    previews[slug] = preview;
+    await writeFile(path.join(to, `${slug}.json`), JSON.stringify(preview), "utf8");
+  }
 }
 
 console.log(
-  `Published ${bundles.length} bundle(s) as <slug>.stt and <slug>: ${(bytesIn / 1e6).toFixed(1)} MB → ${(bytesOut / 1e6).toFixed(1)} MB per name.`
+  `Published ${bundles.length} bundle(s) as <slug>.stt: ${(bytesIn / 1e6).toFixed(1)} MB → ${(bytesOut / 1e6).toFixed(1)} MB.`
+);
+console.log(
+  `Home previews: ${Object.keys(previews).length}/${bundles.length} source(s) answered their own home feed.`
 );

@@ -4,3 +4,7 @@ __temp__/
 .DS_Store
 # generated screenshots, not part of the published site
 docs/previews/
+screenshots/
+# Generated source bundles: `npm run build` regenerates them, and 164 of them are
+# 70 MB of the 128 MB workspace budget. They are deployed by CI, not committed.
+docs/sources/

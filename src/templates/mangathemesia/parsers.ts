@@ -17,6 +17,7 @@ import {
 } from "@suwatte/toolchain";
 import { load } from "cheerio";
 
+import { pathOf } from "../../support/compat";
 import { absoluteUrl, nonEmpty, parseChapterNumber, parseDate, parseVolume, toId } from "./utils";
 
 const LISTING_SELECTOR =
@@ -287,14 +288,7 @@ export function parseChapters(html: string, base: string, language: string): Cha
     const seen = new Set<string>();
     // Sibling links under the series path (`/manhwa/x/chapter-2/`) or a shared
     // `chapter`/`bolum` path segment — any anchor that is not the series itself.
-    const slugPath = (() => {
-      try {
-        const url = new URL(base);
-        return url.pathname.replace(/\/+$/, "");
-      } catch {
-        return "";
-      }
-    })();
+    const slugPath = pathOf(base).replace(/\/+$/, "");
     void slugPath;
     $("a[href]").each((_: number, element: any) => {
       const node = $(element);

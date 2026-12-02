@@ -6,9 +6,12 @@ import {
   Content,
   Delegate,
   HomePage,
+  ItemPageResponse,
   HomePageFeed,
+  Item,
   ItemListRequest,
   LabeledOption,
+  PageSectionStyle,
   PagedItemList,
   PickerFilter,
   SearchFilter,
@@ -23,6 +26,9 @@ import {
 } from "@suwatte/toolchain";
 
 import type { SuwatteConfiguration } from "../../support/config";
+
+/** The composed home page the app opens on. */
+const HOME_KEY = "home";
 
 import {
   BASE_URL,
@@ -85,10 +91,14 @@ export default class LNORI implements Delegate {
       content: { list: { key: feed.id } },
     }));
 
+    // The composed page comes first: the app opens on it and resolves each
+    // section on demand (see `getItemPage` / `getPageSectionItems`).
+    feeds.unshift({ id: HOME_KEY, title: "Home", content: { page: HOME_KEY } });
+
     try {
       const seasonal = parseSeasonal(await this.fetchHtml("/"));
       if (seasonal && seasonal.items.length > 0) {
-        feeds.unshift({
+        feeds.splice(1, 0, {
           id: FEED_SEASONAL,
           title: seasonal.title,
           content: { list: { key: FEED_SEASONAL } },
@@ -99,6 +109,34 @@ export default class LNORI implements Delegate {
     }
 
     return { feeds };
+  }
+
+  async getItemPage(key: string): Promise<ItemPageResponse> {
+    if (key !== HOME_KEY) throw new Error(`Unknown page: ${key}`);
+    return {
+      sections: [
+        { id: "home-seasonal", title: "This Season", style: PageSectionStyle.HIGHLIGHT },
+        { id: "home-popular", title: "Popular Light Novels", style: PageSectionStyle.DETAIL_HORIZONTAL },
+        { id: "home-newest", title: "Newest Releases", style: PageSectionStyle.GRID },
+        { id: "home-volumes", title: "Longest Running", style: PageSectionStyle.LIST },
+      ],
+      isLastPage: true,
+    };
+  }
+
+  /** One home-page section, resolved on demand. */
+  async getPageSectionItems(sectionKey: string, pageKey: string): Promise<Item[]> {
+    if (pageKey !== HOME_KEY) throw new Error(`Unsupported page key: ${pageKey}`);
+    const key =
+      sectionKey === "home-seasonal"
+        ? FEED_SEASONAL
+        : sectionKey === "home-newest"
+          ? "newest"
+          : sectionKey === "home-volumes"
+            ? "most_volumes"
+            : "popular";
+    const list = await this.getItemList({ key }, 1);
+    return list.items;
   }
 
   // ============================== Item List ===============================

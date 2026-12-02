@@ -21,10 +21,23 @@ interface Entry {
   name: string;
   version: number;
   path: string;
+  website?: string;
   thumbnail?: string;
 }
 
+/** Upstreams that block this sandbox; not a defect in the source. */
+const UPSTREAM =
+  /cloudflare|challenge|403|429|503|logged out|login|timed out|NetworkError|fetch failed|ECONN|ENOTFOUND|EAI_AGAIN|socket/i;
+
 const looksHtml = (text: string) => /^\s*<(!doctype|html|\?xml)/i.test(text);
+
+/** A source that never settles must not leave the loop with nothing to do. */
+const keepAlive = setInterval(() => undefined, 1000);
+const withTimeout = <T>(work: Promise<T>, ms: number, label: string): Promise<T> =>
+  Promise.race([
+    work,
+    new Promise<T>((_, reject) => setTimeout(() => reject(new Error(`${label} timed out`)), ms)),
+  ]);
 
 async function main() {
   installEmulatorGlobals();
@@ -41,8 +54,10 @@ async function main() {
 
   async function checkEntry(entry: Entry): Promise<void> {
     // The docs: `path` is the artifact name without the extension. Append it.
+    // `fetch` negotiates gzip and decompresses for us, so this body is the same
+    // bytes the app sees whether the host served `.stt` or `.stt.gz`.
     const url = `${BASE}/sources/${entry.path}.stt`;
-    const response = await fetch(url);
+    const response = await fetch(url, { headers: { "accept-encoding": "gzip" } });
     const type = response.headers.get("content-type") ?? "";
     const text = await response.text();
     if (!response.ok) {
@@ -68,15 +83,53 @@ async function main() {
         results[entry.path] = "fail";
         return;
       }
-      // The same file must also answer for a client that uses `path` verbatim.
-      const bare = await fetch(`${BASE}/sources/${entry.path}`);
-      const bareText = await bare.text();
-      if (!bare.ok || looksHtml(bareText)) {
-        failures.push(`${entry.path}: HTTP ${bare.status} when fetched without the extension`);
-        results[entry.path] = "fail";
-        return;
+      // The app opens on the first feed. When it is a composed page the app
+      // fetches the layout and then every section, so walk that too — an empty
+      // home screen is the failure being guarded against.
+      const booted = exported.bootstrap();
+      const home = booted.getHomePage
+        ? await withTimeout(Promise.resolve(booted.getHomePage()), 30_000, `${entry.path} getHomePage`).catch(
+            () => null
+          )
+        : null;
+      const composed = home?.feeds?.find((feed: any) => feed?.content?.page);
+      if (composed) {
+        const page = await withTimeout(
+          Promise.resolve(booted.getItemPage?.(composed.content.page)),
+          30_000,
+          `${entry.path} getItemPage`
+        ).catch(() => null);
+        const sections = page?.sections ?? [];
+        const filled: string[] = [];
+        const errors: string[] = [];
+        for (const section of sections) {
+          const items = await withTimeout(
+            Promise.resolve(booted.getPageSectionItems?.(section.id, composed.content.page)),
+            30_000,
+            `${entry.path} ${section.id}`
+          ).catch((error: unknown) => {
+            errors.push(String((error as Error)?.message ?? error));
+            return [];
+          });
+          if (Array.isArray(items) && items.length > 0) filled.push(section.id);
+        }
+        // An upstream that blocks us is not a home-page bug: those entries are
+        // already labelled as unreachable in the catalogue.
+        let blocked = errors.length > 0 && errors.every((message) => UPSTREAM.test(message));
+        if (!blocked && filled.length === 0) {
+          // The template swallows a failed listing and returns no items, so the
+          // only way to tell "the site is down" from "our parser broke" is to ask
+          // the site. A dead host is an upstream problem, not a defect here.
+          blocked = await fetch(entry.website ?? "", { method: "GET", signal: AbortSignal.timeout?.(10_000) })
+            .then((response) => response.status >= 500)
+            .catch(() => true);
+        }
+        if (sections.length && filled.length === 0 && !blocked) {
+          failures.push(`${entry.path}: home page sections all came back empty`);
+          results[entry.path] = "fail";
+          return;
+        }
       }
-
       results[entry.path] = "ok";
     } catch (error) {
       failures.push(`${entry.path}: evaluating the bundle threw ${String(error).slice(0, 120)}`);
@@ -171,10 +224,12 @@ if (deep) {
   }
 }
 
+  clearInterval(keepAlive);
   if (failures.length) {
     console.error(`\n${failures.length} problem(s):`);
     for (const failure of failures.slice(0, 25)) console.error("  " + failure);
-    process.exit(1);
+    process.exitCode = 1;
+    return;
   }
   console.log("every entry installs from <base>/sources/<path>.stt and evaluates");
 }

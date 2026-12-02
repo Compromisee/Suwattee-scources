@@ -39,6 +39,7 @@ import { load } from "cheerio";
 
 import { BASE_URL, SORT_OPTIONS, STATUS_OPTIONS, USER_AGENT } from "./constants";
 import { info } from "./info";
+import { QueryBuilder } from "../../support/compat";
 
 const PAGE_SIZE = 24;
 
@@ -231,13 +232,12 @@ export default class WeebCentral implements Delegate {
     options: { text?: string; sort?: string; status?: string },
     page: number
   ): Promise<PagedItemList> {
-    const params = new URLSearchParams({
-      limit: String(PAGE_SIZE),
-      offset: String((page - 1) * PAGE_SIZE),
-      display_mode: "Full Display",
-      sort: options.sort ?? "Popularity",
-      order: "Descending",
-    });
+    const params = new QueryBuilder()
+      .set("limit", PAGE_SIZE)
+      .set("offset", (page - 1) * PAGE_SIZE)
+      .set("display_mode", "Full Display")
+      .set("sort", options.sort ?? "Popularity")
+      .set("order", "Descending");
     if (options.text) params.set("text", options.text.replace(/[!#:()]/g, " ").trim());
     if (options.status) params.set("included_status", options.status);
 

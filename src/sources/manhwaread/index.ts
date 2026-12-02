@@ -64,6 +64,7 @@ import {
   toChapters,
 } from "./parsers";
 import { normaliseSlug } from "./utils";
+import { QueryBuilder } from "../../support/compat";
 
 /** The advanced-search form ships every option, so it is read once per session. */
 const FILTER_TTL_MS = 30 * 60 * 1000;
@@ -324,7 +325,7 @@ export default class ManhwaRead implements Delegate {
     params: Record<string, string | string[]>,
     page: number
   ): Promise<PagedItemList> {
-    const query = new URLSearchParams();
+    const query = new QueryBuilder();
     for (const [key, value] of Object.entries(params)) {
       if (Array.isArray(value)) {
         value.forEach((entry) => query.append(key, entry));

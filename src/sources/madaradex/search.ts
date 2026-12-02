@@ -12,6 +12,7 @@ import { SearchRequest } from "@suwatte/toolchain";
 
 import { BASE_URL, ORDERS } from "./constants";
 import { absoluteUrl } from "./utils";
+import { QueryBuilder } from "../../support/compat";
 
 interface Filters {
   genres?: { include?: string[]; exclude?: string[] };
@@ -46,7 +47,7 @@ export function buildListingPath(
   const status = filters.status?.trim();
 
   const pagePath = page > 1 ? `page/${page}/` : "";
-  const params = new URLSearchParams();
+  const params = new QueryBuilder();
   params.set("m_orderby", order);
   if (status) params.set("status", status);
   if (query) {

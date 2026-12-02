@@ -17,9 +17,11 @@ import {
   ContentRating,
   Delegate,
   HomePage,
+  ItemPageResponse,
   ItemListRequest,
   LabeledOption,
   Item,
+  PageSectionStyle,
   PagedItemList,
   PickerFilter,
   SearchFilter,
@@ -31,6 +33,7 @@ import {
 } from "@suwatte/toolchain";
 
 import type { SuwatteConfiguration } from "../../support/config";
+import { QueryBuilder } from "../../support/compat";
 
 import {
   hasNextPage,
@@ -94,6 +97,16 @@ const ORDER_BY: Record<string, string> = {
   alphabet: "alphabet",
 };
 
+const HOME_KEY = "home";
+
+const HOME_SECTIONS = {
+  featured: "home-latest",
+  popular: "home-popular",
+  updated: "home-updated",
+  chapters: "home-chapters",
+  browse: "home-browse",
+} as const;
+
 const FEEDS = [
   { id: "popular", title: "Popular" },
   { id: "latest", title: "Latest Updates" },
@@ -147,14 +160,55 @@ export class MadaraSource implements Delegate {
 
   // =============================== Home Page ===============================
 
+  /**
+   * A composed home page plus the plain lists — the shape the biggest lists in
+   * the ecosystem ship. `content: { page }` makes the app call `getItemPage` for
+   * the layout, then `getPageSectionItems` per section, so sections resolve
+   * lazily instead of blocking the first paint.
+   */
   async getHomePage(): Promise<HomePage> {
     return {
-      feeds: FEEDS.map((feed) => ({
-        id: feed.id,
-        title: feed.title,
-        content: { list: { key: feed.id } },
-      })),
+      feeds: [
+        { id: HOME_KEY, title: "Home", content: { page: HOME_KEY } },
+        ...FEEDS.map((feed) => ({
+          id: feed.id,
+          title: feed.title,
+          content: { list: { key: feed.id } },
+        })),
+      ],
     };
+  }
+
+  async getItemPage(key: string): Promise<ItemPageResponse> {
+    if (key !== HOME_KEY) throw new Error(`Unknown page: ${key}`);
+    return {
+      sections: [
+        { id: HOME_SECTIONS.featured, title: "Latest Releases", style: PageSectionStyle.HIGHLIGHT },
+        { id: HOME_SECTIONS.popular, title: "Most Popular", style: PageSectionStyle.GRID },
+        {
+          id: HOME_SECTIONS.updated,
+          title: "Recently Updated",
+          style: PageSectionStyle.DETAIL_HORIZONTAL,
+        },
+        { id: HOME_SECTIONS.chapters, title: "Fresh Chapters", style: PageSectionStyle.LIST },
+        { id: HOME_SECTIONS.browse, title: "Browse Everything", style: PageSectionStyle.GALLERY },
+      ],
+      isLastPage: true,
+    };
+  }
+
+  /** Resolve one home-page section. Called once per section, on demand. */
+  async getPageSectionItems(sectionKey: string, pageKey: string): Promise<Item[]> {
+    if (pageKey !== HOME_KEY) throw new Error(`Unsupported page key: ${pageKey}`);
+    const key =
+      sectionKey === HOME_SECTIONS.popular || sectionKey === HOME_SECTIONS.browse
+        ? "popular"
+        : "latest";
+    if (!Object.values(HOME_SECTIONS).includes(sectionKey as never)) {
+      throw new Error(`Unknown page section: ${sectionKey}`);
+    }
+    const list = await this.getItemList({ key }, 1);
+    return list.items;
   }
 
   // ============================== Item Lists ===============================
@@ -347,7 +401,7 @@ export class MadaraSource implements Delegate {
     const status = filters.status?.trim();
 
     const pagePath = page > 1 ? `page/${page}/` : "";
-    const params = new URLSearchParams();
+    const params = new QueryBuilder();
     params.set("m_orderby", order);
     if (status) params.set("status", status);
     if (query) {

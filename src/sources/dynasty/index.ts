@@ -28,6 +28,7 @@ import {
 import { load } from "cheerio";
 
 import type { SuwatteConfiguration } from "../../support/config";
+import { QueryBuilder, resolveUrl } from "../../support/compat";
 
 const BASE_URL = "https://dynasty-scans.com";
 const UNSAFE = /^(nsfw|hentai|pornographic|smut)$/i;
@@ -85,7 +86,7 @@ export default class DynastyReader implements Delegate {
   }
 
   private async search(query: string, page: number, sort: string): Promise<PagedItemList> {
-    const params = new URLSearchParams();
+    const params = new QueryBuilder();
     params.set("q", query);
     params.set("page", String(page));
     params.append("classes[]", "Series");
@@ -109,7 +110,7 @@ export default class DynastyReader implements Delegate {
       items.push({
         id,
         title: link.text().replace(/\s+/g, " ").trim() || id,
-        coverImage: image ? new URL(image, BASE_URL).href : undefined,
+        coverImage: image ? resolveUrl(image, BASE_URL) : undefined,
         webUrl: `${BASE_URL}/series/${id}`,
         rating: ContentRating.SUGGESTIVE,
       } as Item);
@@ -131,7 +132,7 @@ export default class DynastyReader implements Delegate {
 
     return {
       title,
-      coverImage: cover ? new URL(cover, BASE_URL).href : "",
+      coverImage: cover ? resolveUrl(cover, BASE_URL) : "",
       summary: summary || undefined,
       webUrl: `${BASE_URL}/series/${id}`,
       status: ContentStatus.ONGOING,
@@ -191,7 +192,7 @@ export default class DynastyReader implements Delegate {
     const urls = pages
       .map((page) => page.image)
       .filter((image): image is string => Boolean(image))
-      .map((image) => new URL(image, BASE_URL).href);
+      .map((image) => resolveUrl(image, BASE_URL));
     if (urls.length === 0) throw new ChapterUnavailableError("This chapter has no readable pages.");
     return urls.map((url) => ({ url }));
   }

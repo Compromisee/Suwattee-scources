@@ -16,7 +16,10 @@ import {
   ContentRating,
   Delegate,
   HomePage,
+  Item,
+  ItemPageResponse,
   ItemListRequest,
+  PageSectionStyle,
   PagedItemList,
   PickerFilter,
   SearchFilter,
@@ -52,6 +55,8 @@ import {
 } from "./parsers";
 import { buildListingPath } from "./search";
 import { absoluteUrl, seriesUrl, slugFromId } from "./utils";
+
+const HOME_KEY = "home";
 
 const FEEDS = [
   { id: "popular", title: "Popular" },
@@ -102,14 +107,39 @@ export default class MadaraDex implements Delegate {
 
   // =============================== Home Page ===============================
 
+  /** Composed home page, plus the plain list feeds (see templates/madara). */
   async getHomePage(): Promise<HomePage> {
     return {
-      feeds: FEEDS.map((feed) => ({
-        id: feed.id,
-        title: feed.title,
-        content: { list: { key: feed.id } },
-      })),
+      feeds: [
+        { id: HOME_KEY, title: "Home", content: { page: HOME_KEY } },
+        ...FEEDS.map((feed) => ({
+          id: feed.id,
+          title: feed.title,
+          content: { list: { key: feed.id } },
+        })),
+      ],
     };
+  }
+
+  async getItemPage(key: string): Promise<ItemPageResponse> {
+    if (key !== HOME_KEY) throw new Error(`Unknown page: ${key}`);
+    return {
+      sections: [
+        { id: "home-latest", title: "Latest Releases", style: PageSectionStyle.HIGHLIGHT },
+        { id: "home-popular", title: "Most Popular", style: PageSectionStyle.GRID },
+        { id: "home-updated", title: "Recently Updated", style: PageSectionStyle.DETAIL_HORIZONTAL },
+        { id: "home-browse", title: "Browse Everything", style: PageSectionStyle.GALLERY },
+      ],
+      isLastPage: true,
+    };
+  }
+
+  async getPageSectionItems(sectionKey: string, pageKey: string): Promise<Item[]> {
+    if (pageKey !== HOME_KEY) throw new Error(`Unsupported page key: ${pageKey}`);
+    if (!sectionKey.startsWith("home-")) throw new Error(`Unknown page section: ${sectionKey}`);
+    const key = sectionKey === "home-popular" || sectionKey === "home-browse" ? "popular" : "latest";
+    const list = await this.getItemList({ key }, 1);
+    return list.items;
   }
 
   // ============================== Item Lists ===============================

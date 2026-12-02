@@ -123,11 +123,36 @@ animates:
 - `prefers-reduced-motion: reduce` turns every one of these off and shows the
   drawing finished. Nothing in the motion layer touches the data on the page.
 
-Screenshots: [`docs/previews/dark-top.png`](docs/previews/dark-top.png),
-[`dark-grid.png`](docs/previews/dark-grid.png),
-[`dark-owner.png`](docs/previews/dark-owner.png),
-[`dark-menu.png`](docs/previews/dark-menu.png),
-[`dark-mobile.png`](docs/previews/dark-mobile.png).
+### The home screen, and where it came from
+
+The page opens on a **phone drawn in hairlines, filled with a real home feed**.
+It is not a mock-up: during `npm run build`, `scripts/publish-bundles.mjs` boots
+each published bundle, calls its own `getHomePage()` (and the first page of each
+feed, or the first section of a composed page) and writes
+`docs/sources/<slug>.json`. `scripts/assemble-site.mjs` folds those captures into
+`window.CATALOG.previews`, so the phone plays back what the source actually
+returned over HTTP — 149 of 164 sources answered with rows during the last build;
+the rest are the ones their upstreams block (Cloudflare, sign-in) and are labelled
+as such.
+
+The technique itself is Bergelmir's — the largest Suwatte list, 113 sources at
+`bergelmir.mantton.com`, installed by 83 people per wotaku.wiki. Reading its
+published bundles shows the shape it uses for every source: `getHomePage()`
+returns a **page feed** (`content: { page }`) plus plain list feeds, and the app
+then asks for the **layout** (`getItemPage(key)` → ordered sections with a
+`PageSectionStyle`) and fills each section on demand
+(`getPageSectionItems(sectionKey, pageKey)`). Its AniList source, for example,
+declares `HIGHLIGHT` → `GRID` → `GRID` → `LIST` → `DETAIL_VERTICAL`; its Asura
+Scans source uses `HIGHLIGHT` → `DETAIL_HORIZONTAL` → `DEFAULT` → `GALLERY`.
+
+That is now what the templates here do: `src/templates/mangathemesia` and
+`src/templates/madara` (plus `mangadex`, `madaradex` and `lnori`) ship a composed
+`home` feed with five styled sections and resolve each one lazily instead of
+returning one flat list. `scripts/verify-home.ts` and `verify-published.ts` walk
+that exact sequence — page, sections, rows — so an empty home screen fails the
+build rather than shipping.
+
+Screenshots live in `screenshots/` (generated, not part of the published site).
 
 ## Hosting on GitHub Pages
 
@@ -447,6 +472,9 @@ identify them.
 ```bash
 npx tsx scripts/smoke.ts madaradex solo
 npx tsx scripts/smoke.ts comix full
+npx tsx scripts/verify-home.ts mangadex  # feed → layout → every section, over the source's own class
+npx tsx scripts/verify-jscore.ts mangadex # the same bundle with URLSearchParams/atob/… deleted
+node scripts/page-check.mjs              # renders docs/index.html and reports what it built
 npx tsx scripts/smoke.ts kagane solo    # expected: CloudflareError until the app solves the check
 npx tsx scripts/smoke.ts chikari solo   # imported source, verified live
 npx tsx scripts/smoke.ts atsumaru solo  # expected: CloudflareError from this network
@@ -478,6 +506,10 @@ a failure names the exact call that broke.
 - **Kagane** can only be read after the in-app verification (Cloudflare's managed
   challenge), and page images are signed per chapter, so a token can expire
   mid-chapter; the source re-mints it on the next request.
+- **The page cannot fetch covers.** The home previews ship titles and section
+  names only. Covers come from the sources' own CDNs, which send no CORS headers,
+  and a static page has no server to proxy them — so the phone draws its art in
+  hairlines instead of inventing images.
 - Sources are unauthenticated: no account features, no reading progress sync back
   to the sites, and no downloads beyond what Suwatte itself caches.
 

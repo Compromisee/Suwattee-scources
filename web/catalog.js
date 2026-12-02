@@ -869,9 +869,24 @@
       cloudflare: "cloudflare",
       list: "list",
       badges: "badges",
+      // Not a conformance rule: this one is measured here, from the previews the
+      // build captured by calling each source's own home page.
+      home: "home",
     };
 
+    var homeFeeds = sources.filter(function (source) {
+      var preview = previewOf(source);
+      return preview && (preview.feeds || []).some(function (feed) {
+        return (feed.items || []).length > 0;
+      });
+    }).length;
+
     Array.prototype.forEach.call(states, function (node) {
+      if (node.dataset.check === "home") {
+        node.dataset.fail = "partial";
+        node.textContent = homeFeeds + " / " + sources.length + " answer now";
+        return;
+      }
       var key = checks[node.dataset.check] || node.dataset.check;
       var failures = failedRules[key] || 0;
       node.dataset.fail = failures > 0 ? "true" : "false";
@@ -1178,6 +1193,175 @@
 
   // -------------------------------- wiring --------------------------------
 
+  /* ── the live home screen ────────────────────────────────────────────────
+     What the phone shows is not a mock-up: it is the source's own
+     `getHomePage()` answer, captured at build time into
+     `sources/<slug>.json` and shipped in window.CATALOG.previews. */
+
+  var STYLES = {
+    HIGHLIGHT: "highlight",
+    GRID: "grid",
+    DETAIL_HORIZONTAL: "detail",
+    LIST: "list",
+    GALLERY: "gallery",
+  };
+
+  function previewOf(source) {
+    var all = data.previews || {};
+    return all[source.path] || all[source.sourceId] || (source && source.preview) || null;
+  }
+
+  /** Sources worth putting in the phone: ones with real rows in a preview. */
+  function stageSources() {
+    return sources
+      .filter(function (source) {
+        var preview = previewOf(source);
+        return preview && (preview.feeds || []).some(function (feed) {
+          return (feed.items || []).length > 0;
+        });
+      })
+      .sort(function (a, b) {
+        // Composed pages first: those are the ones with section styles to show.
+        var ranked = function (source) {
+          var preview = previewOf(source) || {};
+          var hasSections = (preview.feeds || []).some(function (feed) {
+            return (feed.sections || []).length > 0;
+          });
+          var order = { live: 0, imported: 1, partial: 2, offline: 3 };
+          return (hasSections ? 0 : 10) + (order[source.status] || 3);
+        };
+        return ranked(a) - ranked(b) || a.name.localeCompare(b.name);
+      });
+  }
+
+  function stagePickRow(source) {
+    var button = el("button", "stage__chip");
+    button.type = "button";
+    button.setAttribute("role", "tab");
+    button.dataset.slug = source.path;
+    button.appendChild(logoNode(source));
+    button.appendChild(el("span", "stage__chip-name", source.name));
+    button.addEventListener("click", function () {
+      paintPhone(source);
+    });
+    return button;
+  }
+
+  /** Draw one source's captured home screen inside the phone. */
+  function paintPhone(source) {
+    var preview = previewOf(source);
+    var body = document.getElementById("phone-body");
+    var title = document.getElementById("phone-title");
+    var caption = document.getElementById("phone-caption");
+    if (!body || !preview) return;
+
+    body.innerHTML = "";
+    var feed = (preview.feeds || []).find(function (entry) {
+      return (entry.items || []).length > 0;
+    });
+    if (!feed) {
+      body.appendChild(el("p", "phone__empty mono", "This source has no home feed right now."));
+      return;
+    }
+
+    if (title) title.textContent = feed.title || "Home";
+
+    // Section titles the source declares, as the app would render them.
+    var declared = (preview.feeds || []).reduce(function (list, entry) {
+      return entry.sections ? list.concat(entry.sections) : list;
+    }, []);
+    if (declared.length) {
+      var rail = el("div", "phone__rail");
+      rail.appendChild(el("span", "phone__rail-head mono", "SECTIONS"));
+      declared.slice(0, 4).forEach(function (name, index) {
+        var chip = el("span", "phone__rail-chip mono");
+        chip.appendChild(document.createTextNode(name));
+        chip.dataset.style = Object.keys(STYLES)[index % 5];
+        rail.appendChild(chip);
+      });
+      body.appendChild(rail);
+    }
+
+    // The rows. First block is the HIGHLIGHT section: one tall card, then a
+    // grid, then a list — the same progression the real page uses.
+    var items = feed.items || [];
+    var hero = el("div", "phone__hero");
+    if (items[0]) {
+      hero.appendChild(el("div", "phone__hero-art"));
+      var heroText = el("div", "phone__hero-text");
+      heroText.appendChild(el("span", "phone__kicker mono", source.name));
+      heroText.appendChild(el("strong", "phone__hero-title", items[0].title));
+      hero.appendChild(heroText);
+    }
+    body.appendChild(hero);
+
+    var grid = el("div", "phone__grid");
+    items.slice(1, 5).forEach(function (item) {
+      var tile = el("div", "phone__tile");
+      tile.appendChild(el("div", "phone__tile-art"));
+      tile.appendChild(el("span", "phone__tile-title", item.title));
+      grid.appendChild(tile);
+    });
+    if (grid.children.length) body.appendChild(grid);
+
+    var list = el("div", "phone__list");
+    items.slice(5, 8).forEach(function (item, index) {
+      var row = el("div", "phone__row");
+      row.appendChild(el("span", "phone__row-index mono", "0" + (index + 1)));
+      row.appendChild(el("span", "phone__row-title", item.title));
+      list.appendChild(row);
+    });
+    if (list.children.length) body.appendChild(list);
+
+    if (caption) {
+      caption.innerHTML =
+        "<code>getHomePage()</code> from <strong>" + source.name + "</strong> — " +
+        items.length + " row(s) captured over HTTP during the build.";
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll(".stage__chip"), function (chip) {
+      chip.setAttribute("aria-selected", chip.dataset.slug === source.path ? "true" : "false");
+    });
+    body.classList.remove("phone__body--enter");
+    void body.offsetWidth;
+    body.classList.add("phone__body--enter");
+  }
+
+  /** A hairline ticker of real source names under the headline. */
+  function renderTicker() {
+    var track = document.getElementById("hero-ticker");
+    if (!track) return;
+    var names = stageSources().slice(0, 24).map(function (source) {
+      return source.name;
+    });
+    if (!names.length) {
+      names = sources.slice(0, 24).map(function (source) {
+        return source.name;
+      });
+    }
+    var run = names.concat(names);
+    run.forEach(function (name) {
+      track.appendChild(el("span", "hero__ticker-item", name));
+    });
+    if (track.parentNode) track.parentNode.style.setProperty("--ticker-count", names.length);
+  }
+
+  function renderStage() {
+    var pick = document.getElementById("stage-pick");
+    var caption = document.getElementById("stage-caption");
+    var able = stageSources();
+    var withPreview = Object.keys(data.previews || {}).length;
+    if (caption) {
+      caption.textContent = able.length + " sources resolve a live home feed · " + withPreview + " captured";
+    }
+    if (!pick) return;
+    pick.innerHTML = "";
+    able.slice(0, 10).forEach(function (source) {
+      pick.appendChild(stagePickRow(source));
+    });
+    if (able.length) paintPhone(able[0]);
+  }
+
   function init() {
     elements.listName.textContent = data.listName || "Suwatte Source List";
     document.title = (data.listName || "Suwatte Source List") + " · Suwatte";
@@ -1206,6 +1390,8 @@
     renderSpec();
     renderOwner();
     renderRibbon();
+    renderTicker();
+    renderStage();
     render();
 
     elements.search.addEventListener("input", function (event) {

@@ -40,6 +40,7 @@ import {
   TYPE_OPTIONS,
 } from "./constants";
 import { info } from "./info";
+import { QueryBuilder } from "../../support/compat";
 
 type ApiSeries = {
   id: number;
@@ -303,8 +304,10 @@ export default class AsuraScans implements Delegate {
   }
 
   private async get<T>(path: string, params: Record<string, string> = {}): Promise<T> {
-    const query = new URLSearchParams(params).toString();
-    const url = query.length > 0 ? `${path}?${query}` : path;
+    const query = new QueryBuilder();
+    for (const [key, value] of Object.entries(params)) query.set(key, value);
+    const search = query.toString();
+    const url = search.length > 0 ? `${path}?${search}` : path;
     const response = await this.client.get(url);
     if (!response.ok) {
       throw new Error(`Asura Scans answered ${response.status} for ${url}`);

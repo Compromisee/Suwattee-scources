@@ -64,6 +64,20 @@ async function main() {
     thumbnailData[file] = `data:${mime};base64,${bytes.toString("base64")}`;
   }
 
+  // Home previews: each published source's own home feed, captured during the
+  // build (`scripts/publish-bundles.mjs`). Titles only — the app resolves covers
+  // at read time and the page must stay a static file with no third-party calls.
+  const previewDir = path.join(root, "docs", "sources");
+  const previews = {};
+  for (const file of existsSync(previewDir) ? await readdir(previewDir) : []) {
+    if (!file.endsWith(".json")) continue;
+    try {
+      previews[file.replace(/\.json$/, "")] = JSON.parse(await read(path.join(previewDir, file)));
+    } catch {
+      // A half-written preview is simply not shown.
+    }
+  }
+
   const sources = (catalog.sources ?? []).map((source) => {
     const extra = meta[source.path] ?? meta[source.sourceId] ?? {};
     return {
@@ -99,6 +113,7 @@ async function main() {
       attribution: extra.attribution ?? [],
       cloudflare: extra.cloudflare,
       bundle: `sources/${source.path}.stt`,
+      preview: previews[source.path] ?? null,
     };
   });
 
@@ -128,6 +143,9 @@ async function main() {
     // The folder that holds the list, not the .json. The app appends
     // /sources.json, /sources/<path>.stt and /assets/<thumbnail> to it.
     listUrl: process.env.CATALOG_LIST_URL ?? "",
+    // Every source's captured home feed, keyed by slug — the page's own home
+    // screen is built from these, so what it shows is what the app shows.
+    previews,
     redirectBase: process.env.CATALOG_REDIRECT_BASE ?? "",
     sources,
   };
@@ -163,17 +181,10 @@ async function main() {
 
   await mkdir(path.join(dist, "assets"), { recursive: true });
 
-  // The install bundles sit at <list>/sources/<path>, next to the list. They are
-  // written under both <slug>.stt and <slug>.js by publish-bundles.mjs.
-  const published = path.join(root, "assets", "publish");
-  await rm(path.join(dist, "sources"), { recursive: true, force: true });
-  await rm(path.join(root, "docs", "sources"), { recursive: true, force: true });
-  await mkdir(path.join(dist, "sources"), { recursive: true });
-  await mkdir(path.join(root, "docs", "sources"), { recursive: true });
-  for (const file of existsSync(published) ? await readdir(published) : []) {
-    await copyFile(path.join(published, file), path.join(dist, "sources", file));
-    await copyFile(path.join(published, file), path.join(root, "docs", "sources", file));
-  }
+  // The install bundles sit at <list>/sources/<path>, next to the list;
+  // publish-bundles.mjs writes them into docs/sources/ directly, under both
+  // <slug>.stt and <slug>. Nothing is copied from there, so the published folder
+  // is not duplicated (the workspace has a size budget).
 
   // GitHub Pages serves project sites from /<repo>/, so nothing may be rooted.
   const pagesCopy = inline

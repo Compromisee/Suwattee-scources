@@ -27,6 +27,7 @@ import {
 } from "@suwatte/toolchain";
 
 import type { SuwatteConfiguration } from "../../support/config";
+import { pathOf, queryString } from "../../support/compat";
 
 const BASE_URL = "https://omegascans.org";
 const API_URL = "https://api.omegascans.org";
@@ -115,7 +116,6 @@ export default class OmegaScans implements Delegate {
   }
 
   private async query(params: Record<string, string | number>): Promise<PagedItemList> {
-    const url = new URL("/query", API_URL);
     const defaults: Record<string, string | number> = {
       adult: "true",
       page: 1,
@@ -125,10 +125,8 @@ export default class OmegaScans implements Delegate {
       light: "true",
       ...params,
     };
-    for (const [key, value] of Object.entries(defaults)) {
-      url.searchParams.set(key, String(value));
-    }
-    const response = await this.client.get(url.toString());
+    const url = `${API_URL}/query${queryString(defaults)}`;
+    const response = await this.client.get(url);
     const payload = await response.json<{ data?: ApiSeries[]; meta?: { last_page?: number } }>();
     const items: Item[] = (payload.data ?? []).map((series) => ({
       id: series.series_slug,
@@ -185,11 +183,12 @@ export default class OmegaScans implements Delegate {
   private async fetchChapters(slug: string, knownId?: string): Promise<Chapter[]> {
     const id = knownId ?? (await this.seriesPage(slug)).id;
     if (!id) throw new ChapterUnavailableError(`Omega Scans did not expose a series id for ${slug}.`);
-    const url = new URL("/chapter/query", API_URL);
-    url.searchParams.set("page", "1");
-    url.searchParams.set("perPage", "10000");
-    url.searchParams.set("series_id", id);
-    const response = await this.client.get(url.toString());
+    const url = `${API_URL}/chapter/query${queryString({
+      page: "1",
+      perPage: "10000",
+      series_id: id,
+    })}`;
+    const response = await this.client.get(url);
     const payload = await response.json<{ data?: ApiChapter[] }>();
     return (payload.data ?? [])
       .map((entry, index) => {
