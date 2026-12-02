@@ -11,7 +11,7 @@
  * Everything written here is static: no server, no worker, no redirects. The
  * only network request the page makes is to the raw sources.json the app reads.
  */
-import { readFile, writeFile, copyFile, mkdir, readdir } from "node:fs/promises";
+import { readFile, writeFile, copyFile, mkdir, readdir, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -30,16 +30,17 @@ async function main() {
   }
 
   const catalog = await readJson(path.join(dist, "sources.json"));
-  // Install fix. The toolchain writes dist/sources/<slug>.stt, and some hosts
-  // (GitHub Pages and several CDNs) serve an unknown extension as
-  // application/octet-stream or as HTML. Suwatte then evaluates a page of markup
-  // and reports SyntaxError "Unexpected token '<'". The bundles are plain
-  // JavaScript, so they are published as .js — a type every host knows.
-  //
-  // Two forms are kept: the default is a static-import shim (no parsing cost),
-  // and ?module is the bundle itself for anything that wants one file.
-  const bundleFiles = (await readdir(path.join(dist, "sources"))).filter((f) => f.endsWith(".module.js"));
-  const bundleFor = (slug) => (bundleFiles.includes(`${slug}.module.js`) ? `${slug}.js` : null);
+  // Install layout, per the docs: a list is a directory. The app fetches
+  // <address>/sources.json, then <address>/sources/<path>.stt and
+  // <address>/assets/<thumbnail>. publish-bundles.mjs has already written each
+  // bundle under both `<slug>.stt` and `<slug>.js`, and the icons are rewritten
+  // to PNG below, so every name in the list resolves at those two places.
+  const listedThumbnail = (slug) =>
+    existsSync(path.join(assets, `${slug}.png`))
+      ? `${slug}.png`
+      : existsSync(path.join(assets, "logos", `${slug}.png`))
+        ? `logos/${slug}.png`
+        : null;
 
   const meta = existsSync(path.join(web, "sources.meta.json"))
     ? await readJson(path.join(web, "sources.meta.json"))
@@ -97,22 +98,18 @@ async function main() {
       genres: extra.genres ?? [],
       attribution: extra.attribution ?? [],
       cloudflare: extra.cloudflare,
-      bundle: bundleFor(source.path),
-      legacyPath: source.path,
+      bundle: `sources/${source.path}.stt`,
     };
   });
 
-  // The list the app installs. Rewrite each path to the .js bundle that exists,
-  // and give every entry a thumbnail, so nothing in the app can resolve to a
-  // file that is not there.
+  // The list the app installs. `path` stays the artifact name the toolchain
+  // wrote (the docs' shape: no extension); every entry names an icon that exists
+  // as a PNG, so the app never asks for a .jxl it cannot decode.
   const installable = {
     ...catalog,
     sources: catalog.sources.map((source) => ({
       ...source,
-      path: bundleFor(source.path) ?? source.path,
-      thumbnail:
-        source.thumbnail ??
-        (existsSync(path.join(assets, `${source.path}.png`)) ? `${source.path}.png` : undefined),
+      thumbnail: listedThumbnail(source.path) ?? source.thumbnail,
     })),
   };
   await writeFile(path.join(dist, "sources.json"), JSON.stringify(installable), "utf8");
@@ -128,6 +125,8 @@ async function main() {
     listName: catalog.listName ?? "Suwatte Source List",
     generatedAt: catalog.generatedAt,
     catalogVersion: catalog.catalogVersion,
+    // The folder that holds the list, not the .json. The app appends
+    // /sources.json, /sources/<path>.stt and /assets/<thumbnail> to it.
     listUrl: process.env.CATALOG_LIST_URL ?? "",
     redirectBase: process.env.CATALOG_REDIRECT_BASE ?? "",
     sources,
@@ -164,18 +163,16 @@ async function main() {
 
   await mkdir(path.join(dist, "assets"), { recursive: true });
 
-  // The install bundles have to sit at <list>/sources/<path>, so the whole
-  // dist/sources folder is published next to the list.
+  // The install bundles sit at <list>/sources/<path>, next to the list. They are
+  // written under both <slug>.stt and <slug>.js by publish-bundles.mjs.
+  const published = path.join(root, "assets", "publish");
+  await rm(path.join(dist, "sources"), { recursive: true, force: true });
+  await rm(path.join(root, "docs", "sources"), { recursive: true, force: true });
+  await mkdir(path.join(dist, "sources"), { recursive: true });
   await mkdir(path.join(root, "docs", "sources"), { recursive: true });
-  for (const file of await readdir(path.join(dist, "sources"))) {
-    // Publish the JavaScript the app installs. The toolchain's own `.stt` files
-    // stay in dist/ for audits; the shim's sibling `.js.stt` covers an app that
-    // still appends the extension.
-    // <slug>.js is the shim the list points at, <slug>.module.js is the bundle it
-    // re-exports, <slug>.js.stt is the same shim for an app that appends the
-    // extension. The toolchain's own <slug>.stt stays in dist/ only.
-    if (!/\.js$/.test(file) && !file.endsWith(".js.stt")) continue;
-    await copyFile(path.join(dist, "sources", file), path.join(root, "docs", "sources", file));
+  for (const file of existsSync(published) ? await readdir(published) : []) {
+    await copyFile(path.join(published, file), path.join(dist, "sources", file));
+    await copyFile(path.join(published, file), path.join(root, "docs", "sources", file));
   }
 
   // GitHub Pages serves project sites from /<repo>/, so nothing may be rooted.

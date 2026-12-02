@@ -8,12 +8,23 @@
 
   // ------------------------------ deep links ------------------------------
 
+  /**
+   * The address Suwatte wants: the *directory* that holds `sources.json`, not the
+   * file. The app appends `/sources.json`, `/sources/<path>.stt` and
+   * `/assets/<thumbnail>` to whatever is saved, so a list address ending in
+   * `sources.json` makes every bundle resolve to `sources.json/sources/…` — which
+   * answers with a 404 page, i.e. `Unexpected token '<'`, and no icons.
+   */
   function listUrl() {
-    if (data.listUrl) return data.listUrl;
-    var base = window.location.href.split("#")[0].split("?")[0];
-    base = base.replace(/index\.html$/i, "");
+    var base = data.listUrl || window.location.href.split("#")[0].split("?")[0];
+    base = base.replace(/index\.html$/i, "").replace(/sources\.json$/i, "");
     if (!/\/$/.test(base)) base += "/";
-    return base + "sources.json";
+    return base;
+  }
+
+  /** The JSON file itself, for the footer link and for "open in a browser". */
+  function listJsonUrl() {
+    return listUrl() + "sources.json";
   }
 
   function sourceDeepLink(source) {
@@ -1176,6 +1187,7 @@
     }
     elements.listLink.href = "./sources.json";
     elements.listLink.textContent = "sources.json";
+    elements.listLink.textContent = "sources.json";
     if (data.redirectBase) elements.redirectNote.hidden = false;
 
     if (elements.asideCount) elements.asideCount.textContent = sources.length;
@@ -1243,7 +1255,7 @@
       openApp(listDeepLink(), "Adding this list");
     });
     elements.copyList.addEventListener("click", function () {
-      copy(listUrl(), "List URL copied. Paste it in Suwatte under Settings → Sources.");
+      copy(listUrl(), "List address copied — the folder, not the .json. Paste it in Suwatte under Settings → Sources → Add source list.");
     });
   }
 

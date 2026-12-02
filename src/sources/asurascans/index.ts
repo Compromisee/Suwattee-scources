@@ -165,8 +165,10 @@ export default class AsuraScans implements Delegate {
 
   async getContent(contentId: string): Promise<Content> {
     const slug = normaliseId(contentId);
-    const payload = await this.get<{ series?: ApiSeries } & ApiSeries>(`/api/series/${slug}`);
-    const series = payload.series ?? payload;
+    const payload = await this.get<{ series?: ApiSeries | null } & ApiSeries>(`/api/series/${slug}`);
+    // The API answers 200 with `series: null` for a slug it has just renamed, so
+    // the title is looked up by search before it is called missing.
+    const series = payload.series ?? (await this.findSeriesBySlug(slug));
     if (!series?.title) throw new Error("Asura Scans did not return this title.");
 
     const genres: Tag[] = (series.genres ?? []).map((genre) => ({
@@ -278,6 +280,15 @@ export default class AsuraScans implements Delegate {
         items.length === 0 ||
         (typeof total === "number" ? page * perPage >= total : payload.meta?.has_more === false),
     };
+  }
+
+  /** `/api/series/<slug>` returns null for some titles; the search index has them. */
+  private async findSeriesBySlug(slug: string): Promise<ApiSeries | undefined> {
+    const payload = await this.get<{ data?: ApiSeries[] }>("/api/series", {
+      search: slug.replace(/-/g, " "),
+    });
+    const rows = payload.data ?? [];
+    return rows.find((row) => row.slug === slug) ?? rows[0];
   }
 
   private async genres(): Promise<{ id: string; title: string }[]> {

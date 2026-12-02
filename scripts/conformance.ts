@@ -112,23 +112,21 @@ async function main() {
     // docs: source-lists — the artifact and its thumbnail must resolve.
     // `path` now names the published JavaScript (see scripts/publish-bundles.mjs);
     // the toolchain's own `.stt` is checked alongside it.
-    // The list built by `suwatte build` names `<slug>`; assemble-site.mjs then
-    // rewrites it to the published `<slug>.js`. Both are accepted here.
+    // The list built by `suwatte build` names `<slug>`; assemble-site.mjs leaves
+    // it alone and publish-bundles.mjs writes both `<slug>.stt` and `<slug>.js`,
+    // so `<path>.stt` and `<path>` both resolve the way the docs describe.
     const artifact = path.join(dist, "sources", entry.path);
-    try {
-      await stat(artifact);
-    } catch {
+    let published = false;
+    for (const candidate of [artifact, `${artifact}.stt`, `${artifact}.js`]) {
       try {
-        await stat(`${artifact}.js`);
+        await stat(candidate);
+        published = true;
+        break;
       } catch {
-        report(slug, "artifact", `dist/sources/${entry.path} is missing`);
+        /* try the next published name */
       }
     }
-    try {
-      await stat(path.join(dist, "sources", `${slug}.module.js`));
-    } catch {
-      report(slug, "artifact", `dist/sources/${slug}.module.js is missing`);
-    }
+    if (!published) report(slug, "artifact", `dist/sources/${entry.path} is missing`);
     if (entry.thumbnail) {
       try {
         await stat(path.join(dist, "assets", entry.thumbnail));
@@ -141,7 +139,7 @@ async function main() {
     // `path` is a one-line shim, so the directive is read from the bundle it
     // re-exports: that is the file the app evaluates.
     try {
-      const handle = await readFile(path.join(dist, "sources", `${slug}.module.js`));
+      const handle = await readFile(path.join(dist, "sources", `${slug}.stt`));
       const head = handle.subarray(0, DIRECTIVE_WINDOW).toString("utf8");
       if (!/"use httpclient"|'use httpclient'/.test(head)) {
         report(slug, "directive", "use httpclient is not in the first 512 bytes");

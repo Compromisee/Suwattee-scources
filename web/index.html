@@ -72,8 +72,11 @@
             <div class="aside__block">
               <p class="label label--tight">Install</p>
               <p class="aside__note">
-                Buttons hand off to the Suwatte app on iPhone and iPad. Nothing is
-                hosted here but this page and one JSON file.
+                Buttons hand off to the Suwatte app on iPhone and iPad. The list is a
+                folder: the app reads <code>sources.json</code>, the bundles in
+                <code>sources/</code> and the icons in <code>assets/</code> from the
+                same address — so the address to save is this page's folder, not
+                the <code>.json</code> file.
               </p>
             </div>
           </div>
@@ -264,13 +267,15 @@
             this page in Safari on the device that has Suwatte.
           </p>
           <p>
-            Bundles are published as <code>.js</code>, not as the toolchain's
-            <code>.stt</code> name: static hosts hand an unknown extension back as
-            HTML, which is what makes an install fail with
-            <code>Unexpected token '&lt;'</code>. Each entry's <code>path</code> points
-            at a one-line module that re-exports its minified bundle, and the
-            extension-less form sits beside it for an app that appends
-            <code>.stt</code>.
+            The address you save is the folder, not <code>sources.json</code>. The
+            app appends <code>/sources.json</code>, <code>/sources/&lt;path&gt;.stt</code>
+            and <code>/assets/&lt;thumbnail&gt;</code> to it, so a saved address ending
+            in <code>.json</code> makes every bundle resolve to
+            <code>sources.json/sources/…</code> — a 404 page, which the app reports as
+            <code>Unexpected token '&lt;'</code>, and no icons. Every bundle here is
+            published under both <code>&lt;path&gt;.stt</code> and
+            <code>&lt;path&gt;</code>, and every icon is a PNG at
+            <code>assets/&lt;thumbnail&gt;</code>.
           </p>
           <p>
             Licences: <code>MIT</code> for this repository's own sources,

@@ -57,25 +57,48 @@ npm run check            # tsc + the docs conformance gate + the live source swe
 npm run preview          # serve dist/ on http://localhost:4173
 ```
 
-## Why the bundles are published as `.js`
+## How an install resolves (and why `.json` in the address breaks it)
 
-A `.stt` file is plain JavaScript, but GitHub Pages and most CDNs serve an unknown
-extension as `application/octet-stream`, or hand back the 404 page. Suwatte
-evaluates what it downloads, so the app reported
-`SyntaxError: Unexpected token '<'` on every install. `scripts/publish-bundles.mjs`
-therefore writes, next to each bundle:
+A source list is a **folder**, not a file. Given a base address the app fetches:
 
-| file | what it is |
+```
+<address>/sources.json
+<address>/sources/<path>.stt
+<address>/assets/<thumbnail>
+```
+
+So the address to save in Suwatte is
+
+```
+https://<owner>.github.io/<repo>/          ← save this
+https://<owner>.github.io/<repo>/sources.json   ← not this
+```
+
+A saved address ending in `sources.json` makes the app request
+`…/sources.json/sources/<path>.stt`, which answers with the 404 page — surfaced as
+`SyntaxError: Unexpected token '<'` — and `…/sources.json/assets/…` for icons, which
+is why no icons appeared. The page's *Copy list URL* and *Add the list* buttons now
+copy the folder, and the address is derived from the page URL (or pinned by
+`CATALOG_LIST_URL` in CI), so it is right on any host.
+
+Each artifact is published under **both** names, with identical, complete content:
+
+| file | meaning |
 | --- | --- |
-| `<slug>.js` | one line: `export * from "./<slug>.module.js"` — this is what `sources.json`'s `path` names |
-| `<slug>.module.js` | the toolchain bundle, minified with esbuild (128.0 MB → 68.8 MB), `"use httpclient"` still first |
-| `<slug>.js.stt` | the same shim, for an app that appends the extension |
+| `sources/<slug>.stt` | what `<path>.stt` resolves to — the documented shape |
+| `sources/<slug>` | what `<path>` resolves to, for a client that uses it verbatim |
 
-`npm run verify:published` starts from the served `sources.json` and, for every
-entry, fetches the path, follows the shim, evaluates the bundle and checks that
-`SourcePackage.SourceMetadata` matches the list entry, that `bootstrap()` exists,
-and that the entry's thumbnail resolves. `--deep` additionally walks eight
-sources through the published bundles (feed → chapters → pages).
+Both are the minified bundle (128.0 MB → 68.8 MB), with `"use httpclient"` still
+inside the first 512 bytes. Icons are PNG at `assets/<thumbnail>` for every entry —
+the imported `.jxl` files stay in `assets/` for the app but are never named in the
+list, since no browser or icon loader decodes JXL.
+
+`npm run verify:published` does exactly what the app does against a running static
+server: fetch `<base>/sources.json`, then for **every** entry fetch
+`<base>/sources/<path>.stt`, reject HTML, evaluate the bundle, check
+`SourcePackage.SourceMetadata` against the entry, check `bootstrap()`, check the
+extension-less name answers too, and check every thumbnail is a PNG. `--deep` walks
+eight sources through those published bundles (feed → chapters → pages).
 
 ## Why every entry now has a thumbnail
 
