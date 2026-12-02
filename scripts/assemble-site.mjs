@@ -120,14 +120,51 @@ async function main() {
   // The list the app installs. `path` stays the artifact name the toolchain
   // wrote (the docs' shape: no extension); every entry names an icon that exists
   // as a PNG, so the app never asks for a .jxl it cannot decode.
+  /** Compromisee's sources: credited to a Compromisee repository on their card. */
+  const isOwned = (path) => {
+    const extra = meta[path] ?? {};
+    return (extra.attribution ?? []).some((credit) =>
+      String(credit.url ?? "").toLowerCase().includes("/compromisee")
+    );
+  };
+
   const installable = {
     ...catalog,
-    sources: catalog.sources.map((source) => ({
-      ...source,
-      thumbnail: listedThumbnail(source.path) ?? source.thumbnail,
-    })),
+    // This list is Compromisee's. Everything else in the repo's src/ stays
+    // buildable, but only these entries are published to the app.
+    sources: catalog.sources
+      .filter((source) => isOwned(source.path))
+      .map((source) => ({
+        ...source,
+        thumbnail: listedThumbnail(source.path) ?? source.thumbnail,
+      })),
   };
   await writeFile(path.join(dist, "sources.json"), JSON.stringify(installable), "utf8");
+  // One list per language, in a folder of its own. The app groups a list's
+  // runners by nothing but their language field, so a folder is the only way to
+  // get "English sources", "Thai sources", … as separate groups in the app.
+  // Same entries as the main list, so an install from either place is identical.
+  const docs = path.join(root, "docs");
+  const LANGUAGES = {};
+  for (const source of installable.sources) {
+    for (const code of source.languages ?? []) {
+      (LANGUAGES[code] ??= []).push(source);
+    }
+  }
+  for (const [code, members] of Object.entries(LANGUAGES)) {
+    const slug = String(code).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    const folder = path.join(dist, "lang", slug);
+    await mkdir(folder, { recursive: true });
+    const list = {
+      ...installable,
+      listName: `${installable.listName ?? "Sources"} — ${code}`,
+      sources: members,
+    };
+    for (const out of [folder, path.join(docs, "lang", slug)]) {
+      await mkdir(out, { recursive: true });
+      await writeFile(path.join(out, "sources.json"), JSON.stringify(list), "utf8");
+    }
+  }
 
   // The conformance gate writes its verdict next to the catalog, so the page can
   // state the same numbers it passed with.
@@ -191,7 +228,6 @@ async function main() {
     .replace(/(href|src)="\/assets\//g, '$1="./assets/')
     .replace(/(href|src)="\/main\.css"/g, '$1="./main.css"');
 
-  const docs = path.join(root, "docs");
   await mkdir(path.join(docs, "assets", "logos"), { recursive: true });
 
   await Promise.all([

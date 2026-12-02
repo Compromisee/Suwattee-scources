@@ -21,17 +21,40 @@
  * cannot be walked simply has no preview file.
  */
 import { copyFile, readdir, readFile, writeFile, mkdir, rm } from "node:fs/promises";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { transform } from "esbuild";
 import { installEmulatorGlobals } from "@suwatte/toolchain/emulator";
 
+const run = promisify(execFile);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const from = path.join(root, "dist", "sources");
 // Written straight into the published folder: docs/ is what gets committed, so
 // the bundles are never duplicated under dist/ as well.
 const to = path.join(root, "docs", "sources");
+
+/** A PNG every icon loader can decode: 8-bit RGB, no palette, no alpha, no APNG. */
+const flattenIcon = async (file, to) => {
+  const { stdout } = await run("python3", [
+    "-c",
+    [
+      "import sys",
+      "from PIL import Image",
+      "src, dst = sys.argv[1], sys.argv[2]",
+      "im = Image.open(src)",
+      "if im.format == 'PNG' and im.mode == 'RGB' and im.info.get('interlace') in (None, 0) and not im.info.get('loop'):",
+      "    im.save(dst, 'PNG', optimize=True)",
+      "else:",
+      "    im.convert('RGB').save(dst, 'PNG', optimize=True)",
+    ].join("\n"),
+    file,
+    to,
+  ]);
+  return stdout;
+};
 
 const publishAssets = async () => {
   const assetsTo = path.join(root, "docs", "assets");
@@ -39,6 +62,14 @@ const publishAssets = async () => {
   await mkdir(assetsTo, { recursive: true });
   for (const file of existsSync(assetsFrom) ? await readdir(assetsFrom) : []) {
     if (!/\.(png|jpe?g|webp|svg)$/i.test(file)) continue;
+    if (file.endsWith(".png")) {
+      // Re-encode rather than copy: Nuke, which the app renders icons with, is
+      // fussy about palette/alpha PNGs and shows its placeholder instead.
+      await flattenIcon(path.join(assetsFrom, file), path.join(assetsTo, file)).catch(() =>
+        copyFile(path.join(assetsFrom, file), path.join(assetsTo, file))
+      );
+      continue;
+    }
     await copyFile(path.join(assetsFrom, file), path.join(assetsTo, file));
   }
   const logosFrom = path.join(assetsFrom, "logos");
@@ -51,6 +82,24 @@ const publishAssets = async () => {
   }
 };
 
+// `--previews-only`: re-walk the bundles that are already published and rewrite
+// their home previews, without touching the bundles themselves. That is all it
+// takes to refresh the page after a change to what a preview carries.
+if (process.argv.includes("--previews-only")) {
+  installEmulatorGlobals();
+  const published = (await readdir(to)).filter((file) => file.endsWith(".stt"));
+  let written = 0;
+  for (const file of published) {
+    const slug = file.replace(/\.stt$/, "");
+    const preview = await previewOf(await readFile(path.join(to, file), "utf8"));
+    if (!preview) continue;
+    await writeFile(path.join(to, `${slug}.json`), JSON.stringify(preview), "utf8");
+    written += 1;
+  }
+  console.log(`Previews: ${written}/${published.length} source(s) re-walked.`);
+  process.exit(0);
+}
+
 if (!existsSync(from)) {
   // A checkout with no build still installs the list, and the site still renders
   // every icon: publish the assets on their own and leave the bundles alone.
@@ -59,21 +108,44 @@ if (!existsSync(from)) {
   process.exit(0);
 }
 
+// Icons first, then the bundles: `assets/` and `sources/` are siblings under
+// docs/, and staging the icons after the wipe keeps a stale run from deleting
+// the icons a previous make-icons.py pass produced.
+await publishAssets();
 await rm(to, { recursive: true, force: true });
 await mkdir(to, { recursive: true });
 
-// The icons the list resolves at <list>/assets/<thumbnail>. Copied from the
-// source of truth in assets/ so the published folder is self-contained.
-await publishAssets();
+// The list is Compromisee's, so only those bundles are published. Everything else
+// stays in dist/ for anyone building the full catalogue locally.
+const meta = JSON.parse(await readFile(path.join(root, "web", "sources.meta.json"), "utf8"));
+const isOwned = (slug) =>
+  ((meta[slug] ?? {}).attribution ?? []).some((credit) =>
+    String(credit.url ?? "").toLowerCase().includes("/compromisee")
+  );
 
 // `.stt` only — the `.js*` names are written here on a previous run.
-const bundles = (await readdir(from)).filter((file) => file.endsWith(".stt") && !file.includes(".js."));
+const bundles = (await readdir(from)).filter(
+  (file) => file.endsWith(".stt") && !file.includes(".js.") && isOwned(file.replace(/\.stt$/, ""))
+);
 let bytesIn = 0;
 let bytesOut = 0;
 
 installEmulatorGlobals();
 const previews = {};
 const PREVIEW_WIDTH = 240;
+
+/** Chapter counts for a few titles: the app's own getChapters, or nothing. */
+async function chapterCounts(source, items) {
+  if (typeof source.getChapters !== "function") return [];
+  return Promise.all(
+    items.map((item) =>
+      Promise.race([
+        Promise.resolve(source.getChapters(item.id)).then((chapters) => chapters?.length ?? null),
+        new Promise((resolve) => setTimeout(() => resolve(null), 12_000)),
+      ]).catch(() => null)
+    )
+  );
+}
 
 /** The installed source's own home screen, for the page to draw. */
 async function previewOf(code) {
@@ -119,10 +191,13 @@ async function previewOf(code) {
         title: feed.title,
         composed: Boolean(feed.content?.page),
         sections: sections.length ? sections : undefined,
+        // Chapter counts for the first few titles: the page's chapter-range
+        // filter is built from real numbers, not guesses.
         items: items.slice(0, 8).map((item) => ({
           title: String(item.title ?? "").slice(0, 90),
           cover: item.cover ? String(item.cover) : null,
         })),
+        chapterCounts: await chapterCounts(source, items.slice(0, 3)),
       });
     }
     return { feeds: out.filter((feed) => feed.items?.length || feed.sections?.length) };

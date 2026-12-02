@@ -23,6 +23,7 @@ interface Entry {
   path: string;
   website?: string;
   thumbnail?: string;
+  languages?: string[];
 }
 
 /** Upstreams that block this sandbox; not a defect in the source. */
@@ -150,6 +151,31 @@ async function main() {
     })
   );
 
+  // Language lists: each one must exist and only carry its own language, or the
+  // group in the app is a group of the wrong runners.
+  const languages = new Set<string>();
+  for (const entry of entries as any[]) for (const code of entry.languages ?? []) languages.add(code);
+  let languageLists = 0;
+  for (const code of languages) {
+    const slug = code.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    const response = await fetch(`${BASE}/lang/${slug}/sources.json`);
+    if (!response.ok) {
+      failures.push(`lang/${slug}/sources.json → HTTP ${response.status}`);
+      continue;
+    }
+    const list = JSON.parse(await response.text());
+    const expected = (entries as any[]).filter((entry) => (entry.languages ?? []).includes(code)).length;
+    if ((list.sources ?? []).length !== expected) {
+      failures.push(
+        `lang/${slug}: ${(list.sources ?? []).length} entries, expected ${expected}`
+      );
+      continue;
+    }
+    const stray = (list.sources ?? []).find((entry: any) => !(entry.languages ?? []).includes(code));
+    if (stray) failures.push(`lang/${slug}: carries ${stray.path}, which is not ${code}`);
+    else languageLists += 1;
+  }
+
   // Icons: <base>/assets/<thumbnail>, and it has to be a PNG the app can decode.
   for (const entry of entries) {
     if (!entry.thumbnail) {
@@ -159,14 +185,38 @@ async function main() {
     const response = await fetch(`${BASE}/assets/${entry.thumbnail}`);
     const bytes = new Uint8Array(await response.arrayBuffer());
     const isPng = bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
-    if (!response.ok) failures.push(`${entry.path}: thumbnail ${entry.thumbnail} → HTTP ${response.status}`);
-    else if (!isPng) failures.push(`${entry.path}: thumbnail ${entry.thumbnail} is not a PNG`);
+    // A PNG header is not enough: the app shrinks the icon into a 40pt tile, so
+    // a 1-pixel or palette-with-alpha image "resolves" and still shows nothing.
+    if (!response.ok) {
+      failures.push(`${entry.path}: thumbnail ${entry.thumbnail} → HTTP ${response.status}`);
+      continue;
+    }
+    if (!isPng) {
+      failures.push(`${entry.path}: thumbnail ${entry.thumbnail} is not a PNG`);
+      continue;
+    }
+    if (bytes.length < 800) {
+      failures.push(`${entry.path}: thumbnail ${entry.thumbnail} is only ${bytes.length} bytes`);
+      continue;
+    }
+    const width = (bytes[16] << 24) | (bytes[17] << 16) | (bytes[18] << 8) | bytes[19];
+    const height = (bytes[20] << 24) | (bytes[21] << 16) | (bytes[22] << 8) | bytes[23];
+    const bitDepth = bytes[24];
+    const colourType = bytes[25];
+    if (width < 128 || height < 128) {
+      failures.push(`${entry.path}: icon is ${width}x${height}, too small to read at 40pt`);
+    } else if (bitDepth !== 8 || (colourType !== 2 && colourType !== 6)) {
+      failures.push(`${entry.path}: icon is bit depth ${bitDepth}, colour type ${colourType}`);
+    }
   }
 
   const ok = Object.values(results).filter((value) => value === "ok").length;
   console.log(`base: ${BASE}`);
   console.log(`list: ${list.listName} — ${entries.length} entries, ${ok} installed from <base>/sources/<path>.stt`);
-  console.log(`icons: ${entries.filter((entry) => entry.thumbnail).length}/${entries.length} resolve as PNGs`);
+  console.log(
+    `icons: ${entries.filter((entry) => entry.thumbnail).length}/${entries.length} resolve as PNGs, 256px, 8-bit RGB`
+  );
+  console.log(`language lists: ${languageLists}/${languages.size} resolve and carry only their own language`);
 
 if (deep) {
   // Eight sources across the four templates, walked the way verify-sources.ts

@@ -210,80 +210,58 @@
         </ul>
       </section>
 
-      <!-- ── compromisee sources ────────────────────────────────────────── -->
-      <section class="owner" id="owner" aria-label="Compromisee's sources">
-        <div class="owner__head">
-          <span class="mono">Compromisee's sources</span>
-          <span class="owner__fill" aria-hidden="true"></span>
-          <span class="mono mono--muted" id="owner-caption"></span>
+      <!-- ── filters, at the top, for every source in this list ─────────── -->
+      <section class="filters" id="filters" aria-label="Search and filters">
+        <div class="filters__head">
+          <span class="mono">Search &amp; filter</span>
+          <span class="filters__fill" aria-hidden="true"></span>
+          <span class="mono mono--muted" id="filters-caption"></span>
         </div>
-        <div class="owner__grid">
-          <p class="owner__copy">
-            This list is <strong>Compromisee's</strong>: the sources ported from
-            <a href="https://github.com/Compromisee/Inkget-sources" target="_blank" rel="noopener noreferrer">Compromisee/Inkget-sources</a>
-            (MIT) run here on the Suwatte delegate contract, and every one of them
-            is credited on its own card.
-          </p>
-          <ul class="owner__list" id="owner-list"></ul>
-        </div>
-        <div class="owner__tail">
-          <button class="owner__filter link mono" id="owner-filter" type="button">
-            Show only Compromisee's sources
-          </button>
-        </div>
-      </section>
 
-      <!-- ── coverage ribbon ────────────────────────────────────────────── -->
-      <section class="ribbon" aria-label="Coverage by language">
-        <div class="ribbon__head">
-          <span class="mono">Coverage by language</span>
-          <span class="ribbon__fill" aria-hidden="true"></span>
-          <span class="mono mono--muted" id="ribbon-caption"></span>
-        </div>
-        <div class="ribbon__bar" id="ribbon"></div>
-        <ul class="ribbon__legend" id="ribbon-legend"></ul>
-      </section>
-
-      <!-- ── figures ─────────────────────────────────────────────────────── -->
-      <section class="figures" aria-label="Figures">
-        <dl class="stats" id="stats"></dl>
-      </section>
-
-      <aside class="provenance" id="provenance" aria-label="Provenance">
-        <div class="provenance__text">
-          <strong id="provenance-title">Mixed provenance</strong>
-          <span id="provenance-body">
-            Some sources here are imported from other repositories. Every row is
-            labelled and links its upstream project.
-          </span>
-        </div>
-        <a class="provenance__link" id="provenance-link" href="#attribution">Read the credits</a>
-      </aside>
-
-      <!-- ── controls ────────────────────────────────────────────────────── -->
-      <section class="toolbar" aria-label="Filters">
-        <label class="field field--search">
+        <label class="field field--search filters__search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-          <input id="search" type="search" placeholder="Search sources, sites, languages or genres" autocomplete="off" />
+          <input id="search" type="search" placeholder="Search titles, sites, genres, tags or features" autocomplete="off" />
+          <kbd class="mono">/</kbd>
         </label>
 
-        <div class="field" data-select-mount="status"></div>
-        <div class="field" data-select-mount="kind"></div>
-        <div class="field" data-select-mount="type"></div>
-        <div class="field" data-select-mount="language"></div>
-        <div class="field" data-select-mount="sort"></div>
-      </section>
-
-      <section class="genres" aria-label="Genres">
-        <div class="genres__head">
-          <span class="label">Genres</span>
-          <button id="clear-genres" class="link mono" type="button" hidden>Clear</button>
-          <span class="genres__fill" aria-hidden="true"></span>
-          <button class="chip chip--toggle" id="adult-toggle" type="button" aria-pressed="false">
-            18+ only
-          </button>
+        <div class="filters__row">
+          <div class="field" data-select-mount="status"></div>
+          <div class="field" data-select-mount="kind"></div>
+          <div class="field" data-select-mount="type"></div>
+          <div class="field" data-select-mount="language"></div>
+          <div class="field" data-select-mount="feature"></div>
+          <div class="field" data-select-mount="sort"></div>
         </div>
-        <div class="chips" id="genre-chips"></div>
+
+        <!-- chapter range: how many chapters a source carries -->
+        <div class="filters__range">
+          <span class="label">Chapters</span>
+          <label class="range">
+            <span class="mono">min</span>
+            <input id="chapter-min" type="number" min="0" step="1" inputmode="numeric" placeholder="0" />
+          </label>
+          <label class="range">
+            <span class="mono">max</span>
+            <input id="chapter-max" type="number" min="0" step="1" inputmode="numeric" placeholder="∞" />
+          </label>
+          <span class="filters__range-note mono" id="chapter-note"></span>
+          <span class="filters__fill" aria-hidden="true"></span>
+          <button class="chip chip--toggle" id="adult-toggle" type="button" aria-pressed="false">18+ only</button>
+        </div>
+
+        <div class="filters__tags">
+          <div class="filters__tags-head">
+            <span class="label">Tags &amp; genres</span>
+            <span class="filters__tagmode mono" id="tag-mode-note"></span>
+            <button id="tag-mode" class="link mono" type="button">Match: all</button>
+            <button id="clear-genres" class="link mono" type="button" hidden>Clear</button>
+            <span class="filters__fill" aria-hidden="true"></span>
+            <label class="filters__find">
+              <input id="tag-search" type="search" placeholder="Find a tag" autocomplete="off" />
+            </label>
+          </div>
+          <div class="chips chips--tags" id="genre-chips"></div>
+        </div>
       </section>
 
       <div class="results" id="results">

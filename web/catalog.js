@@ -4,7 +4,7 @@
   "use strict";
 
   var data = window.CATALOG || { sources: [] };
-  var sources = data.sources || [];
+  var allSources = data.sources || [];
 
   // ------------------------------ deep links ------------------------------
 
@@ -129,25 +129,6 @@
    * The page carries code from more than one project, so the provenance line is
    * explicit: how many sources are imported, from where, and under what licence.
    */
-  function renderProvenance() {
-    var imported = importedCount();
-    var title = document.getElementById("provenance-title");
-    var body = document.getElementById("provenance-body");
-    var link = document.getElementById("provenance-link");
-    if (!title || !body) return;
-
-    if (imported === 0) {
-      title.textContent = "Original sources";
-      body.textContent = "Every source on this page was written for this repository.";
-      if (link) link.hidden = true;
-      return;
-    }
-
-    title.textContent = imported + " of " + sources.length + " sources are imported";
-    body.textContent =
-      "Imported verbatim from ld3z/suwatte-sources (GPL-3.0) — look for the “Imported” badge and the upstream link on each card. The rest are original or ported.";
-    if (link) link.hidden = false;
-  }
 
   /** Every distinct upstream project, grouped by URL, with what it contributed. */
   function renderAttributionList() {
@@ -199,16 +180,31 @@
 
   var PAGE = 40;
 
+  /** Which sources this page shows: Compromisee's, and nothing else. */
+  function fromCompromisee(source) {
+    return (source.attribution || []).some(function (credit) {
+      return String(credit.url || "").toLowerCase().indexOf("/compromisee") !== -1 ||
+        String(credit.url || "").toLowerCase().indexOf("compromisee/") !== -1;
+    });
+  }
+
+  var sources = allSources.filter(fromCompromisee);
+
   var state = {
     query: "",
     type: "all",
     kind: "all",
     status: "all",
     language: "all",
+    multi: false,
     sort: "name",
     genres: [],
     adultOnly: false,
-    compromisee: false,
+    feature: "all",
+    chapterMin: "",
+    chapterMax: "",
+    tagMode: "all",
+    adultOnly: false,
     shown: PAGE,
   };
 
@@ -235,9 +231,6 @@
     redirectNote: document.getElementById("redirect-note"),
     specStatus: document.getElementById("spec-status"),
     specStamp: document.getElementById("spec-stamp"),
-    ribbon: document.getElementById("ribbon"),
-    ribbonLegend: document.getElementById("ribbon-legend"),
-    ribbonCaption: document.getElementById("ribbon-caption"),
     asideCount: document.getElementById("aside-count"),
     asidePorted: document.getElementById("aside-ported"),
     asideImported: document.getElementById("aside-imported"),
@@ -256,7 +249,9 @@
       renderGenreChips();
       render();
       var chips = document.getElementById("genre-chips");
-      if (chips) chips.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      if (chips && typeof chips.scrollIntoView === "function") {
+        chips.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
     });
     return tag;
   }
@@ -299,6 +294,52 @@
     return list.map(function (code) { return String(code).toLowerCase(); });
   }
 
+  /** "All languages" and "Multi-language" are buckets, not codes. */
+  var ALL_LANGUAGES = "all";
+  var MULTI_LANGUAGES = "multi";
+
+  function isMulti(source) {
+    return languagesOf(source).length > 1;
+  }
+
+  /** Every language a source speaks, in the language grouping. */
+  function languageGroups() {
+    var groups = [];
+    allLanguages().forEach(function (entry) {
+      groups.push({
+        code: entry.code,
+        label: entry.label,
+        sources: sources.filter(function (source) {
+          return languagesOf(source).indexOf(entry.code) !== -1;
+        }),
+      });
+    });
+
+    var multi = sources.filter(isMulti);
+    if (multi.length) {
+      groups.push({
+        code: MULTI_LANGUAGES,
+        label: "Multi-language",
+        sources: multi,
+        bucket: true,
+      });
+    }
+    return groups;
+  }
+
+  /** The language a source is filed under, for its card. */
+  function primaryLanguage(source) {
+    var own = languagesOf(source);
+    if (own.length > 1) return MULTI_LANGUAGES;
+    return own[0] || "en";
+  }
+
+  function groupLabel(code) {
+    if (code === ALL_LANGUAGES) return "All languages";
+    if (code === MULTI_LANGUAGES) return "Multi-language";
+    return languageLabel(code);
+  }
+
   function allLanguages() {
     var counts = {};
     sources.forEach(function (source) {
@@ -313,12 +354,38 @@
       .map(function (code) { return { code: code, count: counts[code], label: languageLabel(code) }; });
   }
 
+  /** Every tag a source carries: genres plus its feature tags, lowercased. */
+  function tagsOf(source) {
+    return (source.genres || [])
+      .concat(source.features || [])
+      .map(function (tag) { return String(tag).toLowerCase(); });
+  }
+
+  /**
+   * How many chapters a source carries, from its captured home preview: the
+   * longest chapter count seen in the rows the build read. 0 when the preview
+   * has none — the range filter then treats it as "unknown", not as empty.
+   */
+  function chaptersOf(source) {
+    var preview = (data.previews || {})[source.path] || source.preview;
+    if (!preview || !preview.feeds) return 0;
+    var most = 0;
+    preview.feeds.forEach(function (feed) {
+      (feed.chapterCounts || []).forEach(function (count) {
+        var number = Number(count || 0);
+        if (number > most) most = number;
+      });
+    });
+    return most;
+  }
+
+  /** Genres first, then the feature tags — one vocabulary, as the repo has it. */
   function allGenres() {
     var seen = {};
     var out = [];
     sources.forEach(function (source) {
-      (source.genres || []).forEach(function (genre) {
-        var key = genre.toLowerCase();
+      (source.genres || []).concat(source.features || []).forEach(function (genre) {
+        var key = String(genre).toLowerCase();
         if (seen[key]) return;
         seen[key] = true;
         out.push(genre);
@@ -348,43 +415,6 @@
   var INKGET_URL = "https://github.com/Compromisee/Inkget-sources";
 
   /** True when a source carries a credit pointing at Compromisee's Inkget repo. */
-  function fromCompromisee(source) {
-    return (source.attribution || []).some(function (credit) {
-      return String(credit.url || "").indexOf("Compromisee/Inkget-sources") !== -1 ||
-        String(credit.url || "").toLowerCase().indexOf("/compromisee") !== -1;
-    });
-  }
-
-  function renderOwner() {
-    var list = document.getElementById("owner-list");
-    var caption = document.getElementById("owner-caption");
-    var filter = document.getElementById("owner-filter");
-    if (!list || !caption) return;
-
-    var owned = sources.filter(fromCompromisee);
-    caption.textContent = owned.length + " of " + sources.length + " SOURCES \u00b7 MIT";
-    list.innerHTML = "";
-    owned
-      .slice()
-      .sort(function (a, b) { return a.name.localeCompare(b.name); })
-      .forEach(function (source) {
-        var item = document.createElement("li");
-        item.textContent = source.name;
-        list.appendChild(item);
-      });
-
-    if (filter) {
-      filter.addEventListener("click", function () {
-        state.compromisee = !state.compromisee;
-        filter.setAttribute("aria-pressed", state.compromisee ? "true" : "false");
-        filter.textContent = state.compromisee
-          ? "Showing only Compromisee's sources \u2014 show everything"
-          : "Show only Compromisee's sources";
-        state.shown = PAGE;
-        render();
-      });
-    }
-  }
 
   function matches(source) {
     var query = state.query.trim().toLowerCase();
@@ -396,14 +426,22 @@
     }
     if (state.type !== "all" && (source.types || []).indexOf(state.type) === -1) return false;
     if (state.language !== "all" && languagesOf(source).indexOf(state.language) === -1) return false;
+    if (state.multi && !isMulti(source)) return false;
     if (state.kind === "novel" && !isNovel(source)) return false;
     if (state.kind === "manga" && isNovel(source)) return false;
     if (state.adultOnly && !(source.adult || source.rating === 2)) return false;
     if (state.status !== "all" && source.status !== state.status) return false;
-    if (state.compromisee && !fromCompromisee(source)) return false;
+    if (state.feature !== "all" && (source.features || []).indexOf(state.feature) === -1) return false;
+    var chapters = chaptersOf(source);
+    var min = state.chapterMin === "" ? null : Number(state.chapterMin);
+    var max = state.chapterMax === "" ? null : Number(state.chapterMax);
+    if (min !== null && !(chapters >= min)) return false;
+    if (max !== null && !(chapters <= max)) return false;
     if (state.genres.length > 0) {
-      var genres = (source.genres || []).map(function (genre) { return genre.toLowerCase(); });
-      var hit = state.genres.every(function (genre) { return genres.indexOf(genre) !== -1; });
+      var tags = tagsOf(source);
+      var hit = state.tagMode === "any"
+        ? state.genres.some(function (genre) { return tags.indexOf(genre) !== -1; })
+        : state.genres.every(function (genre) { return tags.indexOf(genre) !== -1; });
       if (!hit) return false;
     }
     return true;
@@ -511,6 +549,21 @@
 
     var note = el("p", "card__note", source.summary || source.statusNote || "");
 
+    // Facts the build measured, not claims: how many chapters the source
+    // answered for its top titles, and how many tags it publishes.
+    var facts = el("div", "card__facts");
+    var chapterCount = chaptersOf(source);
+    if (chapterCount > 0) {
+      facts.appendChild(el("span", "card__fact mono", chapterCount + " chapters read"));
+    }
+    if ((source.genres || []).length) {
+      facts.appendChild(el("span", "card__fact mono", (source.genres || []).length + " tags"));
+    }
+    if ((source.features || []).length) {
+      facts.appendChild(el("span", "card__fact mono", (source.features || []).length + " capabilities"));
+    }
+    if (facts.children.length) wrapper.appendChild(facts);
+
     var tags = el("div", "card__tags");
     if (!isNovel(source)) {
       (source.types || []).forEach(function (type) { tags.appendChild(el("span", "tag tag--type", type)); });
@@ -521,8 +574,9 @@
     if ((source.genres || []).length) {
       // Every genre is a button: tapping one filters the listing, so the tags on
       // a card double as the filter control for the vocabulary it publishes.
-      var shown = wrapper.dataset.tags === "all" ? source.genres.length : Math.min(4, source.genres.length);
-      source.genres.slice(0, shown).forEach(function (genre) {
+      var vocabulary = (source.genres || []).concat([]);
+      var shown = wrapper.dataset.tags === "all" ? vocabulary.length : Math.min(4, vocabulary.length);
+      vocabulary.slice(0, shown).forEach(function (genre) {
         tags.appendChild(genreTag(genre));
       });
       var rest = source.genres.length - shown;
@@ -669,28 +723,89 @@
     return wrapper;
   }
 
+  /** The listing, filed by language: a heading per language, then its sources. */
+  var SHELF = 12;
+  var expandedShelves = {};
+
+  function groupedBoard(visible) {
+    var board = document.createDocumentFragment();
+    var index = 0;
+    var single = state.language !== "all" || state.multi;
+
+    languageGroups().forEach(function (group) {
+      var members = group.sources.filter(function (source) {
+        return visible.indexOf(source) !== -1;
+      });
+      if (!members.length) return;
+      var limit = single ? state.shown : expandedShelves[group.code] ? members.length : SHELF;
+      var shownHere = members.slice(0, limit);
+
+      var section = el("section", "langgroup");
+      section.dataset.lang = group.code;
+      section.setAttribute("aria-label", group.label + " sources");
+
+      var head = el("div", "langgroup__head");
+      head.appendChild(el("h2", "langgroup__title", group.label));
+      head.appendChild(el("span", "langgroup__count mono", members.length + (members.length === 1 ? " source" : " sources")));
+      if (group.bucket) head.appendChild(el("span", "langgroup__tag mono", "group"));
+      head.appendChild(el("span", "langgroup__fill", ""));
+      // A filter button, not just a heading: tapping a language narrows to it.
+      var only = el("button", "link mono langgroup__only", "Only these");
+      only.type = "button";
+      only.addEventListener("click", function () {
+        expandedShelves = {};
+        if (group.code === MULTI_LANGUAGES) {
+          state.multi = !state.multi;
+                render();
+          return;
+        }
+        var next = group.code === ALL_LANGUAGES ? "all" : group.code;
+        selects.language.set(next);
+        state.language = next;
+                render();
+      });
+      head.appendChild(only);
+      section.appendChild(head);
+
+      var grid = el("div", "grid");
+      shownHere.forEach(function (source) {
+        grid.appendChild(card(source, index++));
+      });
+      section.appendChild(grid);
+
+      // Each shelf carries its own folding, so a big language never starves the
+      // ones below it. Filtering to one language hands that back to "Load more".
+      var hiddenHere = members.length - shownHere.length;
+      if (hiddenHere > 0 && !single) {
+        var reveal = el("button", "langgroup__fold link mono", "Show " + hiddenHere + " more " + group.label + " source" + (hiddenHere === 1 ? "" : "s"));
+        reveal.type = "button";
+        reveal.addEventListener("click", function () {
+          expandedShelves[group.code] = true;
+          render(false);
+        });
+        section.appendChild(reveal);
+      }
+      board.appendChild(section);
+    });
+    return board;
+  }
+
   function render(resetWindow) {
     if (resetWindow !== false) state.shown = PAGE;
 
     var visible = sorted(sources.filter(matches));
-    var windowed = visible.slice(0, state.shown);
 
-    var fragment = document.createDocumentFragment();
-    windowed.forEach(function (source, index) {
-      fragment.appendChild(card(source, index));
-    });
     elements.grid.innerHTML = "";
-    elements.grid.appendChild(fragment);
-
-    elements.empty.hidden = visible.length > 0;
+    elements.grid.appendChild(groupedBoard(visible));
+    var shownNow = elements.grid.querySelectorAll(".card").length;
 
     if (elements.resultsCount) {
       var noun = visible.length === 1 ? "source" : "sources";
       var text;
       if (visible.length === sources.length) {
-        text = "All " + visible.length + " " + noun;
+        text = "All " + visible.length + " " + noun + " in " + languageGroups().length + " language shelves";
       } else {
-        text = "Showing " + Math.min(windowed.length, visible.length) + " of " + visible.length +
+        text = "Showing " + Math.min(shownNow, visible.length) + " of " + visible.length +
           " matching " + noun + " \u00b7 " + sources.length + " total";
       }
       elements.resultsCount.innerHTML = text.replace(/(\d+)/g, "<b>$1</b>");
@@ -701,7 +816,7 @@
     }
 
     if (elements.moreWrap) {
-      var remaining = visible.length - windowed.length;
+      var remaining = visible.length - shownNow;
       elements.moreWrap.hidden = remaining <= 0;
       if (remaining > 0) {
         elements.more.textContent = "Load " + Math.min(PAGE, remaining) + " more";
@@ -717,18 +832,24 @@
         state.kind !== "all" ||
         state.status !== "all" ||
         state.language !== "all" ||
+        state.multi ||
+        state.feature !== "all" ||
+        state.chapterMin !== "" ||
+        state.chapterMax !== "" ||
         state.genres.length ||
-        state.adultOnly ||
-        state.compromisee
+        state.adultOnly
     );
   }
 
   var showAllGenres = false;
 
-  function renderGenreChips() {
+  function renderGenreChips(filter) {
     elements.genreChips.innerHTML = "";
-    var genres = allGenres();
-    var visible = showAllGenres ? genres : genres.slice(0, 22);
+    var needle = String(filter || "").trim().toLowerCase();
+    var genres = allGenres().filter(function (genre) {
+      return !needle || genre.toLowerCase().indexOf(needle) !== -1;
+    });
+    var visible = showAllGenres || needle ? genres : genres.slice(0, 22);
     visible.forEach(function (genre) {
       var chip = el("button", "chip", genre);
       chip.type = "button";
@@ -760,81 +881,13 @@
     }
   }
 
-  function renderStats() {
-    var adult = sources.filter(function (source) { return source.adult || source.rating === 2; }).length;
-    var gated = sources.filter(function (source) { return source.status === "cloudflare"; }).length;
-    var stats = [
-      ["Sources", String(sources.length)],
-      ["Genres", String(allGenres().length)],
-      ["Languages", String(allLanguages().length)],
-      ["Types", String(allTypes().length)],
-      ["18+ sources", String(adult)],
-      ["Behind Cloudflare", String(gated)],
-    ];
-    elements.stats.innerHTML = "";
-    stats.forEach(function (pair) {
-      var block = el("div");
-      block.appendChild(el("dt", "", pair[0]));
-      block.appendChild(el("dd", "", pair[1]));
-      elements.stats.appendChild(block);
-    });
-  }
 
   /**
    * The coverage ribbon: one solid segment per language, sized by how many
    * sources publish in it. Clicking a segment is the same as picking that
    * language in the dropdown — the picture is also a control.
    */
-  var RIBBON_INKS = [
-    "#f3f1ec", "#d8d4cb", "#beb9ae", "#a6a196", "#8e8a80",
-    "#7b776e", "#6a665e", "#58554f", "#474540", "#3a3835", "#2d2c2a",
-  ];
 
-  function renderRibbon() {
-    var bar = elements.ribbon;
-    if (!bar) return;
-
-    var languages = allLanguages();
-    bar.innerHTML = "";
-    var legend = elements.ribbonLegend;
-    if (legend) legend.innerHTML = "";
-
-    languages.forEach(function (entry, index) {
-      var ink = RIBBON_INKS[index % RIBBON_INKS.length];
-      var segment = el("div", "ribbon__seg");
-      segment.style.flex = entry.count + " 1 0";
-      segment.style.background = ink;
-      segment.title = entry.label + " — " + entry.count + " sources";
-      segment.dataset.lang = entry.code;
-      segment.dataset.on = state.language === entry.code ? "true" : "false";
-      bar.appendChild(segment);
-
-      if (legend) {
-        var item = document.createElement("li");
-        var button = el("button");
-        button.type = "button";
-        var swatch = el("span", "ribbon__swatch");
-        swatch.style.background = ink;
-        button.appendChild(swatch);
-        button.appendChild(document.createTextNode(entry.label));
-        button.appendChild(el("b", "", String(entry.count)));
-        button.addEventListener("click", function () {
-          var next = state.language === entry.code ? "all" : entry.code;
-          selects.language.set(next);
-          state.language = next;
-          renderRibbon();
-          render();
-        });
-        item.appendChild(button);
-        legend.appendChild(item);
-      }
-    });
-
-    if (elements.ribbonCaption) {
-      elements.ribbonCaption.textContent =
-        languages.length + " languages \u00b7 " + sources.length + " sources";
-    }
-  }
 
   /**
    * The conformance gate (scripts/conformance.ts) writes its verdict next to the
@@ -1158,6 +1211,27 @@
       },
     });
 
+    var featureCounts = {};
+    sources.forEach(function (source) {
+      (source.features || []).forEach(function (feature) {
+        featureCounts[feature] = (featureCounts[feature] || 0) + 1;
+      });
+    });
+    selects.feature = createSelect(document.querySelector('[data-select-mount="feature"]'), {
+      key: "feature",
+      label: "Feature",
+      value: "all",
+      items: [{ value: "all", label: "Any feature", count: sources.length }].concat(
+        Object.keys(featureCounts).sort().map(function (feature) {
+          return { value: feature, label: feature, count: featureCounts[feature] };
+        })
+      ),
+      onChange: function (value) {
+        state.feature = value;
+        render();
+      },
+    });
+
     selects.language = createSelect(document.querySelector('[data-select-mount="language"]'), {
       key: "language",
       label: "Language",
@@ -1169,8 +1243,7 @@
       ),
       onChange: function (value) {
         state.language = value;
-        renderRibbon();
-        render();
+            render();
       },
     });
 
@@ -1346,13 +1419,23 @@
     if (track.parentNode) track.parentNode.style.setProperty("--ticker-count", names.length);
   }
 
+  /** The "All languages" chip behaves like a reset, not like a shelf. */
+  function allLanguagesGroup() {
+    return { code: ALL_LANGUAGES, label: "All languages", sources: sources.slice(), bucket: true };
+  }
+
+  /** One chip per language shelf: the fastest way to jump between groups. */
+
+  /** The per-language lists, with the address to save for each. */
+
   function renderStage() {
     var pick = document.getElementById("stage-pick");
     var caption = document.getElementById("stage-caption");
     var able = stageSources();
     var withPreview = Object.keys(data.previews || {}).length;
     if (caption) {
-      caption.textContent = able.length + " sources resolve a live home feed · " + withPreview + " captured";
+      caption.textContent =
+        able.length + "/" + sources.length + " sources answered their home feed in this build";
     }
     if (!pick) return;
     pick.innerHTML = "";
@@ -1383,13 +1466,9 @@
     }
 
     buildSelects();
-    renderProvenance();
     renderAttributionList();
     renderGenreChips();
-    renderStats();
     renderSpec();
-    renderOwner();
-    renderRibbon();
     renderTicker();
     renderStage();
     render();
@@ -1398,6 +1477,73 @@
       state.query = event.target.value || "";
       render();
     });
+
+    // "/" focuses search, Escape clears it: the page is a catalogue, and the
+    // keyboard is the fastest filter there is.
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "/" && document.activeElement !== elements.search) {
+        var tag = document.activeElement && document.activeElement.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+        event.preventDefault();
+        elements.search.focus();
+      }
+      if (event.key === "Escape" && document.activeElement === elements.search) {
+        state.query = "";
+        elements.search.value = "";
+        render();
+      }
+    });
+
+    // Chapter range.
+    var chapterMin = document.getElementById("chapter-min");
+    var chapterMax = document.getElementById("chapter-max");
+    var chapterNote = document.getElementById("chapter-note");
+    function readRange() {
+      state.chapterMin = chapterMin && chapterMin.value !== "" ? chapterMin.value : "";
+      state.chapterMax = chapterMax && chapterMax.value !== "" ? chapterMax.value : "";
+      if (chapterNote) {
+        var known = sources.filter(function (source) { return chaptersOf(source) > 0; }).length;
+        chapterNote.textContent =
+          state.chapterMin === "" && state.chapterMax === ""
+            ? known + " of " + sources.length + " report a chapter count"
+            : "filtering on " + known + " counted sources";
+      }
+      render();
+    }
+    if (chapterMin) chapterMin.addEventListener("input", readRange);
+    if (chapterMax) chapterMax.addEventListener("input", readRange);
+    readRange();
+
+    // Tag match mode: all (AND) or any (OR) — the repo's own search does AND.
+    var tagMode = document.getElementById("tag-mode");
+    var tagModeNote = document.getElementById("tag-mode-note");
+    function paintTagMode() {
+      if (tagMode) tagMode.textContent = "Match: " + (state.tagMode === "any" ? "any" : "all");
+      if (tagModeNote) {
+        tagModeNote.textContent =
+          state.genres.length > 0
+            ? state.genres.length + " selected \u00b7 " + (state.tagMode === "any" ? "any of them" : "all of them")
+            : "";
+      }
+    }
+    if (tagMode) {
+      tagMode.addEventListener("click", function () {
+        state.tagMode = state.tagMode === "any" ? "all" : "any";
+        paintTagMode();
+        renderGenreChips();
+        render();
+      });
+    }
+    paintTagMode();
+
+    // Find a tag.
+    var tagSearch = document.getElementById("tag-search");
+    if (tagSearch) {
+      tagSearch.addEventListener("input", function () {
+        showAllGenres = true;
+        renderGenreChips(tagSearch.value);
+      });
+    }
     elements.adultToggle.addEventListener("click", function () {
       state.adultOnly = !state.adultOnly;
       elements.adultToggle.setAttribute("aria-pressed", state.adultOnly ? "true" : "false");
@@ -1416,19 +1562,25 @@
         state.kind = "all";
         state.status = "all";
         state.language = "all";
+        state.multi = false;
         state.genres = [];
+        state.feature = "all";
+        state.chapterMin = "";
+        state.chapterMax = "";
         state.adultOnly = false;
         elements.search.value = "";
+        if (chapterMin) chapterMin.value = "";
+        if (chapterMax) chapterMax.value = "";
         elements.adultToggle.setAttribute("aria-pressed", "false");
         elements.clearGenres.hidden = true;
         selects.status.set("all");
         selects.kind.set("all");
         selects.type.set("all");
         selects.language.set("all");
+        selects.feature.set("all");
         selects.sort.set("name");
         renderGenreChips();
-        renderRibbon();
-        render();
+            render();
       });
     }
     if (elements.more) {

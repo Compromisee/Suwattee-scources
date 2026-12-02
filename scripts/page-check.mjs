@@ -35,6 +35,10 @@ const report = {
   phoneRows: count(".phone__row"),
   phoneSections: count(".phone__rail-chip"),
   cards: count(".card"),
+  languageShelves: count(".langgroup"),
+  filterSelects: count(".select__button"),
+  chapterInputs: count("#chapter-min, #chapter-max"),
+  cardsTotal: document.querySelectorAll(".card").length,
   stats: count(".stats > *"),
   specRows: count(".spec__list > li"),
   genres: count(".chips .chip"),
@@ -42,5 +46,13 @@ const report = {
 };
 
 console.log(JSON.stringify(report, null, 2));
-const broken = errors.length || report.cards === 0 || report.phoneTiles === 0 || report.ticker === 0;
+const broken =
+  errors.length ||
+  report.cards === 0 ||
+  report.phoneTiles === 0 ||
+  report.ticker === 0 ||
+  report.languageShelves === 0 ||
+  report.filterSelects < 5 ||
+  report.chapterInputs !== 2 ||
+  report.cardsTotal === 0;
 process.exit(broken ? 1 : 0);
