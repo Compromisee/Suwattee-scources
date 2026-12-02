@@ -88,10 +88,12 @@
               manhua and novels, with the genres, filters and 18+ switch the app
               actually uses.
             </p>
-            <p class="hero__ticker" aria-hidden="true">
+            <div class="hero__ticker" aria-hidden="true">
               <span class="hero__ticker-label mono">now serving</span>
-              <span class="hero__ticker-track" id="hero-ticker"></span>
-            </p>
+              <span class="hero__ticker-window">
+                <span class="hero__ticker-track" id="hero-ticker"></span>
+              </span>
+            </div>
 
             <div class="cta">
               <button id="add-all" class="btn btn--primary" type="button">
@@ -174,7 +176,7 @@
           <li>
             <span class="spec__num mono">02</span>
             <a class="spec__title" href="https://www.suwatte.app/developers/directives/" target="_blank" rel="noopener noreferrer">Directives</a>
-            <span class="spec__body"><code>"use httpclient"</code> sits inside the first 512 bytes of every emitted bundle, checked on <code>dist/sources/*.stt</code> — not on the file that was written.</span>
+            <span class="spec__body"><code>"use httpclient"</code> sits inside the first 512 bytes of every emitted bundle, checked on each bundle in <code>docs/sources/</code> — the file the app evaluates.</span>
             <span class="spec__state mono" data-check="directive"></span>
           </li>
           <li>
@@ -192,7 +194,7 @@
           <li>
             <span class="spec__num mono">05</span>
             <a class="spec__title" href="https://www.suwatte.app/developers/source-lists/" target="_blank" rel="noopener noreferrer">Source list</a>
-            <span class="spec__body">Every necessary field in <code>sources.json</code>, <code>version</code> as a number, every <code>path</code> published as JavaScript at <code>&lt;list&gt;/sources/…</code>, and a thumbnail for every entry at <code>&lt;list&gt;/assets/…</code> — checked by fetching all 164 paths and evaluating each bundle.</span>
+            <span class="spec__body">Every necessary field in <code>sources.json</code>, <code>version</code> as a number, every <code>path</code> published as JavaScript at <code>&lt;list&gt;/sources/…</code>, and a thumbnail for every entry at <code>&lt;list&gt;/assets/…</code> — checked by fetching every published path and evaluating each bundle.</span>
             <span class="spec__state mono" data-check="list"></span>
           </li>
           <li>

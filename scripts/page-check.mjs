@@ -42,6 +42,13 @@ const report = {
   stats: count(".stats > *"),
   specRows: count(".spec__list > li"),
   genres: count(".chips .chip"),
+  // Regression guards for the two bugs the browser hunt found:
+  //   1. cards filed into language shelves were never handed to the
+  //      IntersectionObserver, so every card stayed at opacity 0 (`--motion`).
+  //   2. the ticker track slid under its own "now serving" label (`--ticker`).
+  watchedCards: document.querySelectorAll(".card[data-motion='1']").length,
+  tickerWindow: count(".hero__ticker-window"),
+  conformance: !!document.querySelector(".spec__state")?.textContent?.trim(),
   errors,
 };
 
@@ -54,5 +61,8 @@ const broken =
   report.languageShelves === 0 ||
   report.filterSelects < 5 ||
   report.chapterInputs !== 2 ||
-  report.cardsTotal === 0;
+  report.cardsTotal === 0 ||
+  report.watchedCards !== report.cardsTotal ||
+  report.tickerWindow !== 1 ||
+  !report.conformance;
 process.exit(broken ? 1 : 0);

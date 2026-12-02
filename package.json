@@ -8,20 +8,21 @@
     "listId": "com.github.compromisee.sources"
   },
   "scripts": {
-    "build": "suwatte build && node scripts/publish-bundles.mjs && node scripts/emit-capabilities.mjs && tsx scripts/conformance.ts && node scripts/assemble-site.mjs",
+    "build": "suwatte build && node scripts/publish-bundles.mjs && node scripts/emit-capabilities.mjs && tsx scripts/conformance.ts --published && node scripts/assemble-site.mjs",
     "preview": "python3 -m http.server 4173 --directory docs --bind 0.0.0.0",
     "serve": "python3 -m http.server 4173 --directory docs --bind 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "smoke": "tsx scripts/smoke.ts",
     "check": "tsc --noEmit && tsx scripts/conformance.ts && tsx scripts/verify-sources.ts",
-    "conformance": "tsx scripts/conformance.ts",
+    "conformance": "tsx scripts/conformance.ts --published",
     "verify:sources": "tsx scripts/verify-sources.ts",
     "verify:published": "tsx scripts/verify-published.ts",
     "genres": "tsx scripts/fetch-genres.ts",
     "audit:globals": "tsx scripts/audit-host-globals.ts",
     "verify:jscore": "tsx scripts/verify-jscore.ts",
     "verify:home": "tsx scripts/verify-home.ts",
-    "check:page": "node scripts/page-check.mjs"
+    "check:page": "node scripts/page-check.mjs",
+    "conformance:all": "tsx scripts/conformance.ts"
   },
   "dependencies": {
     "@suwatte/toolchain": "^1.0.0",
@@ -30,6 +31,7 @@
   "devDependencies": {
     "@types/node": "^22.10.0",
     "jsdom": "^25.0.1",
+    "playwright": "^1.65.2",
     "tsx": "^4.23.15",
     "typescript": "^5.7.0"
   },

@@ -15,10 +15,15 @@
  *   6. capability badges are computed from the code, never invented: a source
  *      is checked for the methods the docs say produce each badge.
  *
- *   npx tsx scripts/conformance.ts            # report
- *   npx tsx scripts/conformance.ts --json     # machine-readable
+ *   npx tsx scripts/conformance.ts              # report on every source in dist/
+ *   npx tsx scripts/conformance.ts --json       # machine-readable
+ *   npx tsx scripts/conformance.ts --published  # only the entries this list ships
+ *
+ * `dist/` is deleted after a build (the workspace budget), so the verdict is also
+ * written to `docs/conformance.json`, where the page and `build.sh` read it.
  */
-import { readFile, readdir, stat, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -28,6 +33,20 @@ const sourcesDir = path.join(root, "src", "sources");
 const templatesDir = path.join(root, "src", "templates");
 
 const DIRECTIVE_WINDOW = 512;
+
+/** Does this entry's bundle exist in the published tree? */
+async function isPublished(entry: any): Promise<boolean> {
+  const artifact = path.join(root, "docs", "sources", entry.path);
+  for (const candidate of [artifact, `${artifact}.stt`, `${artifact}.js`]) {
+    try {
+      await stat(candidate);
+      return true;
+    } catch {
+      /* try the next published name */
+    }
+  }
+  return false;
+}
 
 type Finding = {
   slug: string;
@@ -76,8 +95,27 @@ const CAPABILITY_METHODS: Record<string, string[]> = {
 };
 
 async function main() {
-  const catalog = JSON.parse(await readFile(path.join(dist, "sources.json"), "utf8"));
-  const entries: any[] = catalog.sources ?? [];
+  // dist/ is scratch and is deleted after a build to keep the workspace inside
+  // its budget, so read the built catalog when it is there and the published
+  // list otherwise. The published list is what `--published` is about anyway.
+  const catalogPath = path.join(dist, "sources.json");
+  const fallbackPath = path.join(root, "docs", "sources.json");
+  const catalog = JSON.parse(
+    await readFile(existsSync(catalogPath) ? catalogPath : fallbackPath, "utf8")
+  );
+  const all: any[] = catalog.sources ?? [];
+
+  // `--published` answers the question this list actually asks: are the sources
+  // it ships conformant? The 137 sources kept in src/ but not published are not
+  // part of that answer, and reporting them as failures hid the real verdict.
+  const publishedOnly = process.argv.includes("--published");
+  const entries: any[] = [];
+  for (const entry of all) {
+    if (!publishedOnly || (await isPublished(entry))) entries.push(entry);
+  }
+  if (publishedOnly) {
+    console.log(`Conformance scope: ${entries.length} of ${all.length} source(s) — the published list only.`);
+  }
 
   // docs: source-lists — list-level fields
   for (const field of ["catalogVersion", "generatedAt", "listName"]) {
@@ -130,9 +168,10 @@ async function main() {
     if (!published) report(slug, "artifact", `docs/sources/${entry.path} is missing`);
     if (entry.thumbnail) {
       try {
-        await stat(path.join(dist, "assets", entry.thumbnail));
+        // The icon the app fetches lives in docs/assets; dist/ may be gone.
+        await stat(path.join(root, "docs", "assets", entry.thumbnail));
       } catch {
-        report(slug, "artifact", `thumbnail ${entry.thumbnail} is not in dist/assets`, "warn");
+        report(slug, "artifact", `thumbnail ${entry.thumbnail} is not in docs/assets`, "warn");
       }
     }
 
@@ -207,9 +246,11 @@ async function main() {
   const errors = findings.filter((finding) => finding.level === "error");
   const warnings = findings.filter((finding) => finding.level === "warn");
 
-  // The page reports the same numbers, so a reader can see the gate passed.
+  // The page reports the same numbers, so a reader can see the gate passed. It
+  // reads the verdict from docs/, which survives the build; dist/ is scratch.
+  await mkdir(path.join(root, "docs"), { recursive: true });
   await writeFile(
-    path.join(dist, "conformance.json"),
+    path.join(root, "docs", "conformance.json"),
     `${JSON.stringify(
       {
         checkedAt: new Date().toISOString(),

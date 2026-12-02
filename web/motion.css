@@ -793,9 +793,6 @@ body {
   align-items: center;
   gap: 12px;
   max-width: 640px;
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, #000 78%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent);
 }
 
 .hero__ticker-label {
@@ -806,8 +803,20 @@ body {
   flex: none;
 }
 
+/* The track is ~5000px wide; without its own clipping window the first names
+   scroll underneath the "now serving" label and the two overlap. */
+.hero__ticker-window {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, #000 78%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent);
+}
+
 .hero__ticker-track {
   display: flex;
+  width: max-content;
   gap: 22px;
   white-space: nowrap;
   animation: ticker 46s linear infinite;
@@ -935,6 +944,47 @@ body {
 
 .langgroup .card {
   background: var(--paper);
+}
+
+/* Shelf tiles are 300–420px wide, but `.card__row` is a six-column layout whose
+   three fixed columns alone (40 + 104 + 124) plus gaps need ~383px — so the
+   flexible columns collapsed to zero and the tags spilled out over the card
+   edge. Tiles get the same stacked layout the narrow breakpoint uses. */
+.langgroup .card__row {
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "idx id actions"
+    "idx note note"
+    "idx tags tags"
+    "idx state state";
+  row-gap: 10px;
+}
+
+.langgroup .card__note {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.langgroup .card__tags {
+  margin-top: 0;
+}
+
+.langgroup .card__state {
+  grid-area: state;
+  justify-self: start;
+}
+
+/* The expanded panel is a three-column sheet (about / features / genres) sized
+   for a full-width row. Inside a ~340px shelf tile the About column collapsed to
+   one word per line, so a tile stacks it. */
+.langgroup .card[data-open="true"] .card__details {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 18px 0 22px;
+}
+
+.langgroup .card__details h4:not(:first-child) {
+  margin-top: 0;
 }
 
 /* A language chip row: the fast way to jump between shelves. */

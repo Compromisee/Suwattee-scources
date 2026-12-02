@@ -7,7 +7,7 @@ project up next; `README.md` is the public documentation.
 
 | path | size | files | tracked? |
 | --- | --- | --- | --- |
-| whole project (no `node_modules`) | **26 MB** | 1,066 | — |
+| whole project (no `node_modules`) | **27 MB** | 1,067 | — |
 | `docs/` | 16 MB | 656 | shell + published bundles (git-ignored) |
 | `docs/sources/` (generated) | 10 MB | 27 `.stt` + 27 `.json` — exactly the published set | no — `npm run build` rewrites it |
 | `docs/assets/` | 1.8 MB | 176 | yes |
@@ -34,9 +34,12 @@ and `web/catalog.js`.
   (`scripts/fetch-tags.ts`); chapter counts from the build's `getChapters` walk.
 - **Icons:** `scripts/make-icons.py` — real logo where it reads at 40pt, else the
   letter mark; always 256px 8-bit RGB, cropped and filled.
-- **Conformance:** the last full `npm run build` was green (`0 error(s), 0
-  warning(s)`, 164 sources). `dist/` is deleted after a build to keep the
-  workspace small, so re-run `npm run build` before `npm run conformance`.
+- **Conformance:** the gate now runs over the **published** set
+  (`tsx scripts/conformance.ts --published`): `27 of 165`, `0 error(s),
+  0 warning(s)`. It writes its verdict to `docs/conformance.json`, because
+  `dist/` is deleted after a build; the page reads it from there, so the spec
+  band shows real results instead of `spec gate not run`. `--all` scope is still
+  available as `npm run conformance:all`.
 - **Install contract:** save the folder (`…/<repo>/`), app fetches
   `sources.json` → `sources/<path>.stt` → `assets/<thumbnail>`. One file per source.
 - **Runtime compatibility:** `npm run audit:globals` → `0 of 164` bundles touch a
@@ -48,7 +51,13 @@ and `web/catalog.js`.
   shape; see README "The home screen, and where it came from".
 - **Page:** phone preview plays back each source's captured home feed
   (25/27 answered with rows), hairline ticker of real source names, 7-row spec
-  band, grid.
+  band with live verdicts, cards filed into language shelves.
+- **Screenshots:** `screenshots/` was regenerated in headless Chromium
+  (Playwright + `playwright install-deps`) — the jsdom-only check could not see
+  layout, and the browser pass found two real bugs: cards stuck invisible at
+  `opacity: 0` (shelved cards were never handed to the IntersectionObserver) and
+  the hero ticker sliding under its own label. Both fixed, both now gated in
+  `scripts/page-check.mjs` (`watchedCards`, `tickerWindow`).
 
 ## Building / launching without npm
 

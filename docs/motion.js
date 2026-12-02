@@ -154,13 +154,19 @@
 
   /* Cards are rendered by catalog.js, forty at a time and again after every
      filter change, so they are picked up by a mutation observer rather than
-     once at load. */
+     once at load.
+
+     The listing is filed into language shelves, so cards are NOT direct
+     children of #grid — querying `grid.children` found only the shelf
+     wrappers, and every card stayed at `opacity: 0` forever. Look for cards
+     anywhere below the board, and watch the whole subtree so a new shelf or a
+     re-render is picked up too. */
   function watchCards() {
     var grid = document.getElementById("grid");
     if (!grid) return;
 
     function decorate() {
-      Array.prototype.forEach.call(grid.children, function (card) {
+      Array.prototype.forEach.call(grid.querySelectorAll(".card"), function (card) {
         if (card.dataset.motion === "1") return;
         card.dataset.motion = "1";
         observe(card);
@@ -170,7 +176,7 @@
     decorate();
 
     if ("MutationObserver" in window) {
-      new MutationObserver(decorate).observe(grid, { childList: true });
+      new MutationObserver(decorate).observe(grid, { childList: true, subtree: true });
     }
   }
 

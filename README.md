@@ -157,7 +157,9 @@ returning one flat list. `scripts/verify-home.ts` and `verify-published.ts` walk
 that exact sequence — page, sections, rows — so an empty home screen fails the
 build rather than shipping.
 
-Screenshots live in `screenshots/` (generated, not part of the published site).
+Screenshots live in `screenshots/` (generated in headless Chromium, not part of the
+published site): `dark-top`, `dark-grid`, `dark-detail`, `dark-tags`, `dark-spec`,
+`dark-mobile`, plus full-page `preview-desktop` / `preview-mobile`.
 
 ## What this list is
 
@@ -347,7 +349,12 @@ npx tsx scripts/verify-sources.ts [slug]   # does it still read, end to end?
 ```
 
 `verify-sources` walks every source through the official emulator (feed → search
-→ genre → content → chapters → pages) and is the source of truth for each source's status. Sources that stop
+→ genre → content → chapters → pages) and is the source of truth for each source's status.
+
+The conformance gate has two scopes. `npm run conformance` (`--published`) checks
+the sources this list actually ships — that verdict is what the page shows, and it
+is written to `docs/conformance.json` because `dist/` is scratch and gets deleted.
+`npm run conformance:all` checks every source kept in `src/`. Sources that stop
 listing titles are deleted; sources that lose only chapters or pages are marked
 *Partial* with a note saying exactly what works.
 

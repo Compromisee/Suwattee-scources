@@ -168,8 +168,10 @@ async function main() {
 
   // The conformance gate writes its verdict next to the catalog, so the page can
   // state the same numbers it passed with.
-  const conformance = existsSync(path.join(dist, "conformance.json"))
-    ? await readJson(path.join(dist, "conformance.json"))
+  const conformance = existsSync(path.join(root, "docs", "conformance.json"))
+    ? await readJson(path.join(root, "docs", "conformance.json"))
+    : existsSync(path.join(dist, "conformance.json"))
+      ? await readJson(path.join(dist, "conformance.json"))
     : null;
 
   const siteData = {

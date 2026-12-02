@@ -114,10 +114,15 @@ for source in catalog.get("sources", []):
         ),
     })
 
-try:
-    conformance = json.loads(read("dist", "conformance.json"))
-except FileNotFoundError:
-    conformance = None
+# The gate writes its verdict into docs/ because dist/ is scratch (deleted to
+# keep the workspace inside its budget). dist/ is still honoured for a tree that
+# has not been cleaned yet.
+for candidate in (("docs", "conformance.json"), ("dist", "conformance.json")):
+    try:
+        conformance = json.loads(read(*candidate))
+        break
+    except FileNotFoundError:
+        conformance = None
 
 list_url = os.environ.get("CATALOG_LIST_URL", "")
 site = {
