@@ -2,7 +2,7 @@
  "madaradex": {
   "logo": "madaradex",
   "status": "live",
-  "statusNote": "Verified end to end: catalogue, search, chapters and page images.",
+  "statusNote": "Verified end to end against the app runtime. The chapter list is paginated server-side 80 to a page and is now walked in full with one consistent order: Secret Class returns 171 chapters, 1 → 171. Titles come from the card's own labelled link (the anchor text is the 18+ badge, so every title read '18+NSFW'), and the cover comes from the page rail instead of og:image, which is the site logo.",
   "tagline": "Madara-theme reader for MadaraDex",
   "summary": "Reads the theme's own listing, genre, search, chapter and reader pages, and keeps the site's fingerprint cookies fresh so chapter images load.",
   "types": [
@@ -319,7 +319,7 @@
  "chikari": {
   "logo": "chikari",
   "status": "imported",
-  "statusNote": "Imported from ld3z/suwatte-sources (GPL-3.0), unmodified.",
+  "statusNote": "Chapter list sorted ascending (was descending: chapter 248 first, chapter 0 last). Imported from ld3z/suwatte-sources (GPL-3.0), unmodified.",
   "tagline": "Chikari — imported source",
   "summary": "Manga catalogue with tag and genre filters, excluded tags and a content-rating cap over chikari.moe.",
   "types": [
@@ -10876,7 +10876,7 @@
    "Webtoon",
    "Yuri"
   ],
-  "statusNote": "Verified live: 24 titles, chapters and page images.",
+  "statusNote": "Chapter list keeps the site's own oldest-first order instead of being reversed. Verified live: 24 titles, chapters and page images.",
   "tagline": "Avatar-built webtoon reader",
   "summary": "ElfToon renders its series grid client-side; the source reads the series path's own chapter links and the chapter CDN for pages.",
   "attribution": [
@@ -11205,7 +11205,7 @@
    "Webtoon",
    "Yuri"
   ],
-  "statusNote": "Verified live: 34 titles, 40 chapters, 17 page images.",
+  "statusNote": "Verified end to end against the app runtime. The site is a Next.js app, so the chapter list is read from its React payload rather than the rendered rows: Serena returns 183 chapters, 0 → 153, in order (the rendered page is a 20-item slice with one row per source, which is what produced a partial, random order). Synopsis and cover now load.",
   "tagline": "Manhwa and novel catalogue",
   "summary": "Title pages at /title-detail/<id>, chapters at /chapter-detail/<id>, pages from the chapter CDN.",
   "attribution": [
@@ -11271,7 +11271,7 @@
    "Webtoon",
    "Yuri"
   ],
-  "statusNote": "Verified live: 43 titles, 16 chapters, 5 page images.",
+  "statusNote": "Verified end to end against the app runtime. Chapters come from the site's own JSON index (/api/comics/<id>/chapters): 30 chapters, 1 → 30, in order, where the rendered chips gave 1, 2107, 397, 4103.",
   "tagline": "Next.js webtoon reader",
   "summary": "The reader emits every panel as a preload link on the chapter document, which is where the page list comes from.",
   "attribution": [
@@ -11452,7 +11452,7 @@
    "Webtoon",
    "Yuri"
   ],
-  "statusNote": "Verified live: 30 titles, 33 chapters, 27 page images.",
+  "statusNote": "Chapter list no longer picks up other titles' chapter links from the same page. Verified live: 30 titles, 33 chapters, 27 page images.",
   "tagline": "Madara catalogue",
   "summary": "Reads the theme's listing, search, series pages, chapter list and reader.",
   "attribution": [
@@ -11754,7 +11754,7 @@
    "Sexual Violence",
    "Gore"
   ],
-  "statusNote": "Verified live: 24 titles, 14 chapters, 17 page images.",
+  "statusNote": "Chapter list sorted by number then release date, so same-number scanlations group together. Verified live: 24 titles, 14 chapters, 17 page images.",
   "tagline": "The MangaDex API",
   "summary": "Pure JSON: mangadex.org's API serves the catalogue, the chapter feed and the at-home page manifests, filtered to safe and suggestive content.",
   "attribution": [

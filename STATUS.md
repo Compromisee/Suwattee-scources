@@ -109,9 +109,27 @@ Last verified against a local server over `docs/`: `27 entries, 27 installed`,
 `language lists: 5/5 resolve and carry only their own language` (en, es, ja, ko, ru
 — the extra four exist because HentaiEnvy also publishes in those languages).
 
+## Fixed this session (chapter lists, titles, covers, summaries)
+
+Four reported faults, all reproduced in the emulator first, then fixed:
+
+| source | symptom | cause |
+| --- | --- | --- |
+| **BaeToon** | random, partial chapter list; no description | It is a Next.js app. The rendered rows are a 20-item slice with one row *per source* ("C. 153" on comix, the same chapter on kingofshojo), so `C. 153` was read as chapter 153. The full list (Serena: 183) and the synopsis are in the React payload. |
+| **MadaraDex** | every title "18+NSFW"; cover became a placeholder; 80 chapters for every title | The card's anchor wraps the `18+`/NSFW badges, so its text was the badge. `og:image` is `cropped-logo.png`, so the real cover (in the page rail) was skipped. The chapter list is paginated 80/page; page 1 was the only one read. |
+| **WebtoonClub** | chapters 1, 2107, 397, 4103 | The rendered chips run link text and the row's date together ("Latest · Ch. 5" + "4d ago"). The real list is JSON at `/api/comics/<id>/chapters`. |
+| **Manga District / others** | — | Unaffected; its chapters already sorted. |
+
+The sweep that followed found three more ordering bugs in the same list, all
+fixed: `chikari` sorted descending, `elftoon` reversed an already-ascending list,
+`mangadass` picked up other titles' chapter links from the page, and `mangadex`
+interleaved same-number scanlations. All 27 published sources now return a
+chapter list that is ordered by chapter number (`scripts/tmp-wide.ts` walk,
+`unsorted: none`).
+
 ## Open items
 
-- 2 of the published 27 return no home rows from this sandbox because their
+- `manhwatop` and `toonkotsu` return no home rows from this sandbox because their
   upstream blocks it. The app may well load them; the page says `25/27 answered
   their home feed in this build` rather than pretending.
 - Sources behind Cloudflare are marked *Needs verification* on the page; the

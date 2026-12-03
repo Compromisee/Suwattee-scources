@@ -215,9 +215,11 @@ export function parseChapterId(chapterId: string): { number: string; scan?: stri
 
 /** Converts raw chapters into Suwatte chapters, newest first, one per scan group. */
 export function toChapters(rawChapters: ChikariChapter[], slug: string): Chapter[] {
+  // Ascending: the app renders the list top-down, so a descending sort showed
+  // chapter 248 first and chapter 0 last.
   const sorted = rawChapters
     .filter((ch) => typeof ch.number === "number")
-    .sort((a, b) => b.number - a.number);
+    .sort((a, b) => a.number - b.number);
 
   const chapters: Chapter[] = sorted.flatMap((ch) => {
     const base = {

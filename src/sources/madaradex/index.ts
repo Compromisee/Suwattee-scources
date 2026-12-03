@@ -219,7 +219,12 @@ export default class MadaraDex implements Delegate {
     const html = await this.fetchHtml(seriesUrl(id));
 
     const inline = parseChapters(html, id);
-    if (inline.length > 0) return inline;
+    if (inline.length > 0) {
+      // The skin paginates the chapter list server-side, 80 to a page, and says
+      // so ("Page 1 of 3 (171 chapters)"). Reading only what the first page
+      // renders is what capped every title at 80 chapters.
+      return this.allChapterPages(id, html);
+    }
 
     // Themes that lazy-load the chapter list answer over admin-ajax.php with a
     // `data` field holding the markup.
@@ -244,6 +249,44 @@ export default class MadaraDex implements Delegate {
       throw new ChapterUnavailableError("This title has no chapters on MadaraDex yet.");
     }
     return chapters;
+  }
+
+  /**
+   * Walks `?mdxr_chapter_page=N` until the skin's own counter says it is done.
+   *
+   * The pager prints `Page 1 of 3 (171 chapters)` and links the next page, but
+   * a link is only a hint: the loop is bounded by that printed total as well, so
+   * a theme change cannot turn this into an unbounded crawl.
+   */
+  private async allChapterPages(id: string, first: string): Promise<Chapter[]> {
+    const total = Number(/Page\s+\d+\s+of\s+(\d+)/i.exec(first)?.[1] ?? 0);
+
+    /**
+     * One order for every page. The default (newest-first) page 1 holds chapters
+     * 171–92 and its page 2 holds 91–12, so mixing the default order for the
+     * first page with an explicit order for the rest makes the offsets overlap —
+     * which is how a 171-chapter title still came back with 91.
+     */
+    const pageUrl = (page: number) =>
+      `${seriesUrl(id)}?mdxr_chapter_page=${page}&mdxr_chapter_order=number-asc`;
+
+    const merged: Chapter[] = [];
+    const seen = new Set<string>();
+    const pages = total > 0 ? total : 1;
+
+    for (let page = 1; page <= pages; page += 1) {
+      const html = page === 1 ? await this.fetchHtml(pageUrl(1)).catch(() => "") : await this.fetchHtml(pageUrl(page)).catch(() => "");
+      if (!html) break;
+      const rows = parseChapters(html, id).filter((chapter) => !seen.has(chapter.id));
+      if (rows.length === 0) break;
+      rows.forEach((chapter) => seen.add(chapter.id));
+      merged.push(...rows);
+    }
+
+    // Ascending by number, with the reader's own index rebuilt over the result.
+    return merged
+      .sort((a, b) => (a.number ?? 0) - (b.number ?? 0))
+      .map((chapter, index) => ({ ...chapter, index }));
   }
 
   async getChapterPages(_contentId: string, chapterId: string): Promise<{ url: string }[]> {

@@ -78,6 +78,18 @@ export interface MangaThemesiaConfig {
   contentDepth?: number;
   /** Page images live in `src`/`data-src` only — no size suffixes to strip. */
   pageImageAttribute?: "src" | "data-src";
+  /**
+   * The site is a Next.js app: the series page ships its whole chapter list as
+   * React data, not as a chapter list, and the theme's own `C. 153` label would
+   * be read as chapter 153 if the payload is skipped.
+   */
+  nextData?: boolean;
+  /**
+   * Next.js installs also serve their whole chapter list as JSON at
+   * `/api/comics/<numeric comic id>/chapters`. The series page's payload only
+   * carries `first`/`latest` references, so this endpoint is the full list.
+   */
+  chapterApi?: boolean;
 }
 
 export const TYPES: LabeledOption[] = [
@@ -266,7 +278,18 @@ export class MangaThemesiaSource implements Delegate {
   async getContent(contentId: string): Promise<Content> {
     const id = this.normaliseId(contentId);
     const html = await this.fetchHtml(this.seriesUrl(id));
-    return parseContent(html, id, this.config.baseUrl, this.rating);
+    const content = parseContent(html, id, this.config.baseUrl, this.rating);
+    if (!this.config.nextData) return content;
+
+    // The series page carries no `itemprop="description"`; its synopsis lives in
+    // the React payload. Without this every title opened with an empty summary.
+    const data = nextSeriesData(html);
+    return {
+      ...content,
+      title: content.title || data.title || id,
+      summary: content.summary || data.description || undefined,
+      coverImage: content.coverImage || data.cover || "",
+    };
   }
 
   /**
@@ -299,7 +322,50 @@ export class MangaThemesiaSource implements Delegate {
     const html = await this.fetchHtml(this.seriesUrl(id));
     const language = this.config.language ?? "en";
 
-    const inline = parseChapters(html, this.config.baseUrl, language);
+    // A Next.js site ships the full chapter list in its payload, and its visible
+    // rows are a 20-item page of that list with merged per-source entries, so the
+    // payload is the only honest source of "all chapters".
+    if (this.config.nextData) {
+      const fromData = chaptersFromNextData(html, language, this.config.baseUrl);
+      if (fromData.length > 0) return fromData;
+    }
+
+    if (this.config.chapterApi) {
+      // `/api/comics/1086947/chapters` → every chapter, any language of markup.
+      const comicId = nextComicId(html) ?? (/(\d{5,})/.exec(id)?.[1] ?? "");
+      if (comicId) {
+        const response = await this.client
+          .get(`${this.config.baseUrl}/api/comics/${comicId}/chapters`)
+          .catch(() => null);
+        if (response?.ok) {
+          const payload = await response
+            .json<{ chapters?: { chapterNumber?: string | number; title?: string | null; slug?: string; date?: string; pageCount?: number }[] }>()
+            .catch(() => null);
+          const list = payload?.chapters ?? [];
+          if (list.length > 0) {
+            return list
+              .map((entry) => {
+                const number = Number(entry.chapterNumber ?? 0);
+                const slug = entry.slug ?? `chapter-${number}`;
+                const url = `${this.config.baseUrl}/${id.replace(/^\/+|\/+$/g, "")}/${slug}`;
+                return {
+                  id: url,
+                  index: 0,
+                  number,
+                  title: entry.title?.trim() || (number ? `Chapter ${number}` : undefined),
+                  language,
+                  date: entry.date ? new Date(entry.date) : undefined,
+                  webUrl: url,
+                } as Chapter;
+              })
+              .sort((a, b) => (a.number ?? 0) - (b.number ?? 0))
+              .map((chapter, index) => ({ ...chapter, index }));
+          }
+        }
+      }
+    }
+
+    const inline = parseChapters(html, this.config.baseUrl, language, id);
     if (inline.length > 0) return inline;
 
     // Several installs of this theme keep the list empty on the page and load it
@@ -604,4 +670,151 @@ export class MangaThemesiaSource implements Delegate {
       body
     );
   }
+}
+
+// ============================ Next.js payloads ============================
+
+/**
+ * The React flight payload a Next.js page embeds as `self.__next_f.push([1,"…"])`
+ * chunks, concatenated and unescaped. This is the same data the browser hydrates
+ * from, so it is complete where the rendered page is paginated.
+ */
+function nextFlight(html: string): string {
+  const chunks: string[] = [];
+  const pattern = /self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g;
+  for (const match of html.matchAll(pattern)) {
+    try {
+      chunks.push(JSON.parse(match[1]) as string);
+    } catch {
+      // A truncated chunk is not worth failing the whole page over.
+    }
+  }
+  return chunks.join("");
+}
+
+/** The numeric `comicId` the payload attaches to the chapter widget. */
+function nextComicId(html: string): string | undefined {
+  return /"comicId"\s*:\s*(\d+)/.exec(nextFlight(html))?.[1];
+}
+
+interface NextSeries {
+  title?: string;
+  description?: string;
+  cover?: string;
+  chapters: {
+    id?: string | number;
+    /** `153` on one install, `"3.00"` on another. */
+    number?: string | number;
+    /** The other spelling of the same field. */
+    chapterNumber?: string | number;
+    title?: string | null;
+    /** Full path (`/chapter-detail/6b0a…`) or a bare slug (`chapter-3`). */
+    href?: string;
+    slug?: string;
+    datetime?: string;
+    date?: string;
+    pagesCount?: number;
+    sourceName?: string;
+  }[];
+}
+
+/** Reads the series object (title, synopsis, cover, chapters) out of the payload. */
+function nextSeriesData(html: string): NextSeries {
+  const flight = nextFlight(html);
+  const out: NextSeries = { chapters: [] };
+  if (!flight) return out;
+
+  const str = (key: string) => {
+    const match = new RegExp(`"${key}"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)"`).exec(flight);
+    return match ? match[1].replace(/\\"/g, '"').replace(/\\\\/g, "\\") : undefined;
+  };
+  const cover = (() => {
+    const match = /"(?:cover|coverImage|image|thumbnail)"\s*:\s*"((?:[^"\\]|\\.)*\.(?:webp|jpe?g|png)[^"]*)"/i.exec(flight);
+    return match ? match[1].replace(/\\\//g, "/") : undefined;
+  })();
+
+  out.title = str("title");
+  out.description = str("description") ?? str("synopsis");
+
+  // Some installs publish no synopsis in the payload at all — their series page
+  // only carries the SEO description. A one-line summary beats an empty one.
+  if (!out.description) {
+    const meta = /<meta[^>]+(?:name|property)=["'](?:description|og:description)["'][^>]+content=["']([^"']{20,})["']/i.exec(html);
+    if (meta) out.description = meta[1].replace(/\\u0026/g, "&").replace(/\s+/g, " ").trim();
+  }
+  out.cover = cover;
+  if (cover && !/^https?:/i.test(cover)) out.cover = `https://${cover.replace(/^\/+/, "")}`;
+
+  const start = flight.indexOf('"chapters":[');
+  if (start === -1) return out;
+
+  // Walk the array at brace depth so nested `sources` entries stay with their
+  // parent chapter instead of becoming chapters of their own.
+  let depth = 0;
+  let entryStart = -1;
+  for (let index = start + 11; index < flight.length; index += 1) {
+    const char = flight[index];
+    if (char === "{") {
+      if (depth === 0) entryStart = index;
+      depth += 1;
+    } else if (char === "}") {
+      depth -= 1;
+      if (depth === 0 && entryStart !== -1) {
+        const raw = flight.slice(entryStart, index + 1);
+        try {
+          out.chapters.push(JSON.parse(raw));
+        } catch {
+          // Skip a malformed entry; the rest of the list still counts.
+        }
+        entryStart = -1;
+      }
+    } else if (char === "]" && depth === 0) {
+      break;
+    }
+  }
+  return out;
+}
+
+/** One chapter per chapter number: the payload lists every source that hosts it. */
+function chaptersFromNextData(html: string, language: string, base: string): Chapter[] {
+  const data = nextSeriesData(html);
+  if (data.chapters.length === 0) return [];
+
+  const byNumber = new Map<number, Chapter>();
+  for (const entry of data.chapters) {
+    // Four installs, four shapes: a full path, an id, or a bare slug that hangs
+    // off the series' own URL.
+    const href =
+      entry.href ??
+      entry.slug ??
+      (entry.id !== undefined && entry.id !== null && !/^\d+$/.test(String(entry.id))
+        ? `/chapter-detail/${entry.id}`
+        : entry.slug);
+    if (!href) continue;
+    const number =
+      Number(entry.number ?? entry.chapterNumber) ||
+      Number(/(?:chapter|chap\.?|ch\.?|c\.?|episode|ep\.?|#)\s*(\d+(?:\.\d+)?)/i.exec(entry.title ?? "")?.[1]) ||
+      Number(/(\d+(?:\.\d+)?)/.exec(String(entry.slug ?? ""))?.[1]) ||
+      0;
+    const url = href.startsWith("http")
+      ? href
+      : href.startsWith("/")
+        ? `${base.replace(/\/+$/, "")}${href}`
+        : `${base.replace(/\/+$/, "")}/${href.replace(/^\/+/, "")}`;
+    const previous = byNumber.get(number);
+    if (previous) continue;
+    byNumber.set(number, {
+      id: url,
+      index: 0,
+      number,
+      title: entry.title?.trim() || (number ? `Chapter ${number}` : undefined),
+      language: entry.sourceName ? `${language}` : language,
+      date: entry.datetime || entry.date ? new Date(entry.datetime ?? entry.date ?? "") : undefined,
+      webUrl: url,
+    });
+  }
+
+  return [...byNumber.values()]
+    .sort((a, b) => (a.number ?? 0) - (b.number ?? 0))
+    .map((chapter, index) => ({ ...chapter, index }));
 }

@@ -71,6 +71,36 @@ function ownText($: any, element: any): string {
 
 // ================================= Items =================================
 
+/** Normalises whitespace. */
+function cleanLabel(value: string | undefined): string {
+  return (value ?? "").replace(/\s+/g, " ").trim();
+}
+
+/** The card's real title, from its own labelled link or heading. */
+function cardTitle(node: any): string {
+  const labelled = node.find("a[title]").filter((_: number, el: any) => {
+    const title = String(node.find(el).attr?.("title") ?? "");
+    return title.length > 2 && !/^(next|previous|start reading|rating)/i.test(title);
+  }).first();
+  const value = cleanLabel(node.find(labelled).attr("title"));
+  if (value && !/^\d+\+?$/.test(value)) return value;
+  return cleanLabel(node.find("h3 a[title], h4 a[title]").first().attr("title"));
+}
+
+/** `alt="Secret Class (Uncensored) Manhwa cover"` → the title. */
+function coverAlt(node: any): string {
+  return cleanLabel(node.find("img").first().attr("alt")).replace(/\s+(manhwa|manhua|manga|comic)\s+cover$/i, "");
+}
+
+/** Drops the age/uncensored badges a card link carries alongside its text. */
+function stripBadges(text: string): string {
+  return cleanLabel(text)
+    .replace(/^(?:\d+\+|nsfw|uncensored|new|hot|adult|\s)+/i, "")
+    .replace(/\b(nsfw|uncensored|18\+)\b/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function parseListing(html: string, base: string = BASE_URL): Item[] {
   const $ = load(html);
   const seen = new Set<string>();
@@ -86,7 +116,17 @@ export function parseListing(html: string, base: string = BASE_URL): Item[] {
     const id = toId(href, base);
     if (!id || !id.includes("/") || seen.has(id)) return;
 
-    const title = link.text().replace(/\s+/g, " ").trim() || node.find("img").attr("alt") || id;
+    // This skin's card link wraps the `18+` age badge and the NSFW mask, so the
+    // anchor's text string is "18+NSFW" for every title. Prefer, in order, the
+    // card's own labelled title link, the cover's alt text, and only then text.
+    const title =
+      cardTitle(node) ||
+      cleanLabel($( "#mdxr-series-title" ).text()) ||
+      cleanLabel(node.find(".mdxr-popular-title, .mdxr-card-title, h3 a, h4 a").first().text()) ||
+      coverAlt(node) ||
+      cleanLabel(link.attr("title")) ||
+      stripBadges(link.text()) ||
+      id;
     seen.add(id);
     items.push({
       id,
@@ -182,10 +222,19 @@ function genreList($: any): { id: string; title: string }[] {
 export function parseSeriesMeta(html: string): SeriesPageMeta {
   const $ = load(html);
   const title =
-    $("div.post-title h1").first().text().trim() ||
-    $("div.post-title h3").first().text().trim() ||
-    $("meta[property='og:title']").attr("content")?.trim() ||
-    $("h1.entry-title").first().text().trim();
+    cleanLabel($("#mdxr-series-title").text()) ||
+    cleanLabel($("div.post-title h1").first().text()) ||
+    cleanLabel($("div.post-title h3").first().text()) ||
+    cleanLabel($("h1.entry-title").first().text()) ||
+    cleanLabel($("meta[property='og:title']").attr("content"));
+
+  // The skin's page rail holds the real cover; `og:image` is the site logo, so it
+  // is deliberately not a candidate — it is what put a placeholder on every
+  // opened title.
+  const cover =
+    imageFrom($, $(".mdxr-series-cover img, .mdxr-cover-link img, .mdxr-cover").first(), BASE_URL) ??
+    imageFrom($, $("div.summary_image img, .summary_image img").first(), BASE_URL) ??
+    imageFrom($, $("div.post-content_item img").first(), BASE_URL);
 
   const postId =
     $("input.rating-post-id").attr("value") ||
@@ -195,7 +244,7 @@ export function parseSeriesMeta(html: string): SeriesPageMeta {
 
   return {
     title: title ?? "",
-    cover: imageFrom($, $("div.summary_image img").first(), BASE_URL),
+    cover,
     postId: postId ? String(postId).trim() : undefined,
   };
 }
@@ -242,9 +291,10 @@ export function parseContent(html: string, id: string): Content {
       ? ContentType.MANHUA
       : ContentType.MANGA;
 
+  // `og:image` on this skin is `cropped-logo.png`, which is why every opened
+  // title showed a placeholder: the real cover is in the page rail.
   const cover =
     meta.cover ??
-    $("meta[property='og:image']").attr("content") ??
     $("div.summary_image img").first().attr("src") ??
     "";
 

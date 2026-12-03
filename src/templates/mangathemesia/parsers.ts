@@ -228,7 +228,13 @@ export function parseContent(
 
 // ================================ Chapters ================================
 
-export function parseChapters(html: string, base: string, language: string): Chapter[] {
+export function parseChapters(
+  html: string,
+  base: string,
+  language: string,
+  /** The series being read: keeps unrelated titles' chapter links out. */
+  seriesId?: string
+): Chapter[] {
   const $ = load(html);
   const chapters: Chapter[] = [];
 
@@ -260,12 +266,17 @@ export function parseChapters(html: string, base: string, language: string): Cha
   // Some skins ship the list as loose links with no list container at all.
   if (chapters.length === 0) {
     const seen = new Set<string>();
+    // `mangadass` renders chapter links for *other* titles in the same page
+    // ("Chapter 325" of a different manga), which is how a 6-chapter series came
+    // back with 18 chapters ending at 325. Keep the walk on this series' path.
+    const seriesPath = seriesId ? pathOf(seriesId).replace(/\/+$/, "") : "";
     // `/chapter-12`, `-chapter-12`, `/chap-3` and the Turkish `/bolum-4`.
     $("a[href*='-chapter-'], a[href*='/chapter-'], a[href*='/chap-'], a[href*='/bolum-']").each(
       (_: number, element: any) => {
         const node = $(element);
         const href = absoluteUrl(node.attr("href") ?? "", base);
         if (!href || seen.has(href)) return;
+        if (seriesPath && !href.includes(seriesPath)) return;
         const text = node.text().replace(/\s+/g, " ").trim();
         const number = parseChapterNumber(text) ?? parseChapterNumber(href) ?? -1;
         seen.add(href);
@@ -308,7 +319,20 @@ export function parseChapters(html: string, base: string, language: string): Cha
     });
   }
 
-  chapters.reverse();
+  // Order, not assumption. `li.wp-manga-chapter` lists newest-first on most
+  // installs, but the loose-anchor fallback above walks the page's own links,
+  // which two installs (elftoon, mangadass) render oldest-first — reversing those
+  // produced a chapter list that ran 90 → 1. And those pages also carry "Read
+  // First" / "Read Last" buttons ahead of the list, so a first-vs-last comparison
+  // is not a direction either: sort when the numbers are real, otherwise fall
+  // back to the page order.
+  const numbered = chapters.filter((chapter) => chapter.number > 0).length;
+  if (chapters.length > 1 && numbered > chapters.length / 2) {
+    chapters.sort((a, b) => a.number - b.number);
+  } else {
+    const valid = chapters.map((chapter) => chapter.number).filter((number) => number >= 0);
+    if (valid.length > 1 && valid[0] > valid[valid.length - 1]) chapters.reverse();
+  }
   chapters.forEach((chapter, index) => {
     chapter.index = index;
     if (chapter.number < 0 && chapters.length > 1) chapter.number = index + 1;

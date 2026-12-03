@@ -295,6 +295,8 @@ export default class MangaDex implements Delegate {
         id: entry.id,
         index,
         number: Number(attributes.chapter) || index + 1,
+        // Kept only to break ties while sorting, then dropped below.
+        _at: attributes.publishAt ?? "",
         volume: attributes.volume ? Number(attributes.volume) : undefined,
         title: attributes.title || undefined,
         language: attributes.translatedLanguage ?? this.language,
@@ -305,7 +307,16 @@ export default class MangaDex implements Delegate {
     if (chapters.length === 0) {
       throw new ChapterUnavailableError(`MangaDex has no ${this.language} chapters for this title.`);
     }
-    return chapters;
+    // `order[chapter]=asc` is a request, not a guarantee: several scanlators
+    // publish the same chapter number, and the feed interleaves them out of
+    // order (1, 2, 3, 1, 1, 1, 2, 2, …). Sort here, oldest release first per
+    // number, so the list reads 1, 1, 1, 2, 2, 2, 3, …
+    return chapters
+      .sort((a: any, b: any) => a.number - b.number || String(a._at).localeCompare(String(b._at)))
+      .map((chapter: any, index: number) => {
+        const { _at, ...rest } = chapter;
+        return { ...rest, index };
+      });
   }
 
   async getChapterPages(_contentId: string, chapterId: string): Promise<{ url: string }[]> {

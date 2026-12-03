@@ -6,6 +6,11 @@
  * The Inkget adapter for this site, rewritten against the shared MangaThemesia
  * template: same listing → series → chapter → reader walk, expressed in this
  * repository's parsers instead of Inkget's own module contract.
+ * This install is a Next.js app, not the theme's PHP front end: its chapter list
+ * is a 20-item page of a much longer list, rendered from a React payload, with
+ * one row per *source* rather than per chapter ("C. 153" on comix, the same
+ * chapter on kingofshojo). Reading the rendered rows is what produced a random,
+ * partial chapter list, so the payload is read instead (`nextData`).
  * Verified live through the emulator: catalogue, search, chapters, pages.
  */
 import { ContentRating, SourceInfo } from "@suwatte/toolchain";
@@ -27,6 +32,7 @@ const config: MangaThemesiaConfig = {
   seriesPath: "title-detail",
   genrePath: "/genre",
   pageHost: "chikorita.red-and-blue.net",
+  nextData: true,
 };
 
 export default class Source extends MangaThemesiaSource {
