@@ -224,14 +224,16 @@ export default class Source extends MadaraSource {
 
   // ================================ Filters ================================
 
-  getSearchFilters(): Promise<SearchFilter[]> {
-    const genres = (this as any).cachedGenres();
-    return Promise.resolve([
+  async getSearchFilters(): Promise<SearchFilter[]> {
+    // The template reads the site's own genre list; awaiting it is what keeps
+    // this filter from handing the app an empty picker.
+    const genres = await (this as any).cachedGenres();
+    return [
       SearchFilter("genres", "Genres", SelectFilter(genres, false)),
       SearchFilter("type", "Type", PickerFilter(TYPES)),
       SearchFilter("status", "Status", PickerFilter(STATUS_LABELS)),
       SearchFilter("year", "Release year", SelectFilter(YEARS, false)),
-    ]);
+    ];
   }
 }
 

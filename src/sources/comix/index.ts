@@ -36,6 +36,7 @@ import { info } from "./info";
 import {
   allManga,
   chaptersUnavailable,
+  latestChapterOnly,
   detailFromPage,
   feedFromHome,
   latestFromHome,
@@ -155,8 +156,19 @@ export default class Comix implements Delegate {
 
   // ================================ Chapters ===============================
 
-  async getChapters(_contentId: string): Promise<Chapter[]> {
-    chaptersUnavailable();
+  /**
+   * The chapter rows are token-gated (see `chaptersUnavailable`), but the detail
+   * payload still reports the latest chapter, so the tab shows that one entry
+   * instead of nothing. Pages stay unavailable.
+   */
+  async getChapters(contentId: string): Promise<Chapter[]> {
+    const hid = normaliseId(contentId);
+    const html = await this.fetchHtml(`/title/${encodeURIComponent(hid)}`);
+    const data = readInitialData(html);
+    const manga = data ? detailFromPage(data, hid) : null;
+    const chapters = manga ? latestChapterOnly(manga) : null;
+    if (!chapters) chaptersUnavailable();
+    return chapters;
   }
 
   async getChapterPages(_contentId: string, _chapterId: string): Promise<ChapterPage[]> {

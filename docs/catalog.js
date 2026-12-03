@@ -204,6 +204,8 @@
     chapterMin: "",
     chapterMax: "",
     tagMode: "all",
+    tagScope: "all",
+    onlyCounted: false,
     adultOnly: false,
     shown: PAGE,
   };
@@ -379,8 +381,18 @@
     return most;
   }
 
-  /** Genres first, then the feature tags — one vocabulary, as the repo has it. */
-  function allGenres() {
+  /**
+   * The tags on offer. With no scope it is the union of every source's own
+   * vocabulary (they are not standardised — each site names its own tags, and
+   * the union is what the tag filter can match on). With a scope it is exactly
+   * that one source's list, in its own words and its own order, so you can see
+   * what a single site actually publishes.
+   */
+  function allGenres(scope) {
+    if (scope && scope !== "all") {
+      var only = sources.find(function (source) { return source.path === scope; });
+      return only ? (only.genres || []).slice() : [];
+    }
     var seen = {};
     var out = [];
     sources.forEach(function (source) {
@@ -432,11 +444,19 @@
     if (state.adultOnly && !(source.adult || source.rating === 2)) return false;
     if (state.status !== "all" && source.status !== state.status) return false;
     if (state.feature !== "all" && (source.features || []).indexOf(state.feature) === -1) return false;
+    // The chapter range is measured, never guessed: a source whose longest
+    // sampled title falls inside the range matches, and so does one with no
+    // measurement at all — dropping those would silently hide sources the
+    // build simply could not count. `chapter-note` says how many are unmeasured.
     var chapters = chaptersOf(source);
     var min = state.chapterMin === "" ? null : Number(state.chapterMin);
     var max = state.chapterMax === "" ? null : Number(state.chapterMax);
-    if (min !== null && !(chapters >= min)) return false;
-    if (max !== null && !(chapters <= max)) return false;
+    if (chapters > 0) {
+      if (min !== null && chapters < min) return false;
+      if (max !== null && chapters > max) return false;
+    } else if (state.onlyCounted) {
+      return false;
+    }
     if (state.genres.length > 0) {
       var tags = tagsOf(source);
       var hit = state.tagMode === "any"
@@ -846,10 +866,10 @@
   function renderGenreChips(filter) {
     elements.genreChips.innerHTML = "";
     var needle = String(filter || "").trim().toLowerCase();
-    var genres = allGenres().filter(function (genre) {
+    var genres = allGenres(state.tagScope).filter(function (genre) {
       return !needle || genre.toLowerCase().indexOf(needle) !== -1;
     });
-    var visible = showAllGenres || needle ? genres : genres.slice(0, 22);
+    var visible = showAllGenres || needle || state.tagScope !== "all" ? genres : genres.slice(0, 22);
     visible.forEach(function (genre) {
       var chip = el("button", "chip", genre);
       chip.type = "button";
@@ -866,7 +886,7 @@
       elements.genreChips.appendChild(chip);
     });
 
-    if (genres.length > 22) {
+    if (genres.length > 22 && state.tagScope === "all") {
       var more = el(
         "button",
         "chip chip--more",
@@ -1498,20 +1518,44 @@
     var chapterMin = document.getElementById("chapter-min");
     var chapterMax = document.getElementById("chapter-max");
     var chapterNote = document.getElementById("chapter-note");
+    var chapterOnly = document.getElementById("chapter-only");
     function readRange() {
       state.chapterMin = chapterMin && chapterMin.value !== "" ? chapterMin.value : "";
       state.chapterMax = chapterMax && chapterMax.value !== "" ? chapterMax.value : "";
+      state.onlyCounted = Boolean(chapterOnly && chapterOnly.checked);
       if (chapterNote) {
-        var known = sources.filter(function (source) { return chaptersOf(source) > 0; }).length;
-        chapterNote.textContent =
-          state.chapterMin === "" && state.chapterMax === ""
-            ? known + " of " + sources.length + " report a chapter count"
-            : "filtering on " + known + " counted sources";
+        var measured = sources.filter(function (source) { return chaptersOf(source) > 0; });
+        var known = measured.length;
+        var ranged = state.chapterMin !== "" || state.chapterMax !== "";
+        if (!ranged && !state.onlyCounted) {
+          chapterNote.textContent = known + " of " + sources.length + " report a chapter count";
+        } else {
+          var low = state.chapterMin === "" ? 0 : Number(state.chapterMin);
+          var high = state.chapterMax === "" ? Infinity : Number(state.chapterMax);
+          var inside = measured.filter(function (source) {
+            var count = chaptersOf(source);
+            return count >= low && count <= high;
+          }).length;
+          var range =
+            high === Infinity
+              ? "\u2265 " + low
+              : low === 0
+                ? "\u2264 " + high
+                : low + "\u2013" + high;
+          chapterNote.textContent =
+            inside +
+            " of " +
+            known +
+            " counted sources report " +
+            range +
+            (state.onlyCounted ? "" : " \u00b7 " + (sources.length - known) + " uncounted stay visible");
+        }
       }
       render();
     }
     if (chapterMin) chapterMin.addEventListener("input", readRange);
     if (chapterMax) chapterMax.addEventListener("input", readRange);
+    if (chapterOnly) chapterOnly.addEventListener("change", readRange);
     readRange();
 
     // Tag match mode: all (AND) or any (OR) — the repo's own search does AND.
@@ -1536,8 +1580,59 @@
     }
     paintTagMode();
 
-    // Find a tag.
+    // Whose tags to list. Each site names its own tags, so this switch shows one
+    // source's vocabulary on its own before you pick anything from it.
+    var tagScope = document.getElementById("tag-scope");
+    var tagVocab = document.getElementById("tag-vocab");
     var tagSearch = document.getElementById("tag-search");
+    function paintScope() {
+      if (!tagScope) return;
+      var known = sources
+        .filter(function (source) { return (source.genres || []).length > 0; })
+        .sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+      var keepValue = state.tagScope;
+      tagScope.innerHTML = "";
+      var every = el("option", "", "every source \u00b7 " + allGenres().length + " tags");
+      every.value = "all";
+      tagScope.appendChild(every);
+      known.forEach(function (source) {
+        var option = el("option", "", source.name + " \u00b7 " + source.genres.length);
+        option.value = source.path;
+        tagScope.appendChild(option);
+      });
+      tagScope.value = known.some(function (source) { return source.path === keepValue; }) || keepValue === "all" ? keepValue : "all";
+      state.tagScope = tagScope.value;
+      paintVocab();
+    }
+    function paintVocab() {
+      if (!tagVocab) return;
+      if (state.tagScope === "all") {
+        var vocabularies = {};
+        sources.forEach(function (source) {
+          if (!(source.genres || []).length) return;
+          vocabularies[source.genres.join("\u0000")] = true;
+        });
+        tagVocab.textContent =
+          allGenres().length + " tags across " + Object.keys(vocabularies).length + " distinct vocabularies";
+        return;
+      }
+      var only = sources.find(function (source) { return source.path === state.tagScope; });
+      tagVocab.textContent = only
+        ? "as " + only.name + " lists them \u2014 " + (only.genres || []).length + " tags, its own names"
+        : "";
+    }
+    if (tagScope) {
+      tagScope.addEventListener("change", function () {
+        state.tagScope = tagScope.value;
+        showAllGenres = false;
+        paintVocab();
+        renderGenreChips(tagSearch && tagSearch.value);
+      });
+    }
+
+    paintScope();
+
+    // Find a tag.
     if (tagSearch) {
       tagSearch.addEventListener("input", function () {
         showAllGenres = true;
@@ -1567,10 +1662,15 @@
         state.feature = "all";
         state.chapterMin = "";
         state.chapterMax = "";
+        state.tagScope = "all";
+        if (tagScope) tagScope.value = "all";
+        paintVocab();
         state.adultOnly = false;
         elements.search.value = "";
         if (chapterMin) chapterMin.value = "";
         if (chapterMax) chapterMax.value = "";
+        if (chapterOnly) chapterOnly.checked = false;
+        state.onlyCounted = false;
         elements.adultToggle.setAttribute("aria-pressed", "false");
         elements.clearGenres.hidden = true;
         selects.status.set("all");

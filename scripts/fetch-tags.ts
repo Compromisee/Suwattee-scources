@@ -59,11 +59,13 @@ async function main() {
       ]);
       // Short option lists are curated genres; a 5,000-entry tag vocabulary is
       // a tag *directory*, and the page's directory is its own control. Filter
-      // by size so the useful vocabulary wins.
+      // by size so the useful vocabulary wins. The ceiling is 260 because one
+      // source's complete vocabulary is 229 names and it has no other filter
+      // to describe it with (HentaiNexus).
       const candidates = filters
         .filter(keep)
         .map((filter) => optionsOf(filter))
-        .filter((options) => options.length > 0 && options.length <= 200)
+        .filter((options) => options.length > 0 && options.length <= 260)
         .sort((a, b) => a.length - b.length);
 
       const tags: string[] = [];
@@ -71,9 +73,9 @@ async function main() {
         for (const option of options) {
           const label = option.title ?? option.id;
           if (label && !tags.includes(label)) tags.push(label);
-          if (tags.length >= 120) break;
+          if (tags.length >= 260) break;
         }
-        if (tags.length >= 120) break;
+        if (tags.length >= 260) break;
       }
       if (!tags.length) continue;
       const extra = (meta[slug] ??= {});

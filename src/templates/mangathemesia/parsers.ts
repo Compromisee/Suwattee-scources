@@ -18,7 +18,7 @@ import {
 import { load } from "cheerio";
 
 import { pathOf } from "../../support/compat";
-import { absoluteUrl, nonEmpty, parseChapterNumber, parseDate, parseVolume, toId } from "./utils";
+import { absoluteUrl, nonEmpty, parseChapterNumber, parseDate, parseVolume, titleCase, toId } from "./utils";
 
 const LISTING_SELECTOR =
   ".listupd .bs, .listupd .bsx, .utao .uta, .listupd .bixbox, .page-item-detail, article.mdxr-card, .mdxr-card, .item-thumb";
@@ -408,24 +408,65 @@ export function parseGenreOptions(
   html: string,
   _base: string
 ): { id: string; title: string }[] {
-  const $ = load(html);
   const seen = new Set<string>();
   const out: { id: string; title: string }[] = [];
 
-  $("a[href*='/manga-genre/'], a[href*='/genre/'], a[href*='/genres/']").each(
-    (_: number, element: any) => {
+  const add = (id: string, title: string): void => {
+    const key = id.toLowerCase();
+    const label = title.replace(/\s+/g, " ").trim();
+    if (!label || label.length > 30 || seen.has(key)) return;
+    seen.add(key);
+    out.push({ id: key, title: label });
+  };
+
+  /**
+   * These menus print the count inside the link (`Action2443`, or a `2443`
+   * element after the label). The slug is the real name, so it wins whenever the
+   * link text cannot be trusted to be just the name.
+   */
+  const cleanCountBadge = (text: string, href: string): string => {
+    const slug = (href.match(/(?:genres?|latest)\/([^/?#]+)/)?.[1] ?? "").replace(/[-_]/g, " ");
+    const label = text.replace(/\s+/g, " ").replace(/\d[\d.,kKmM\s]*$/, "").trim();
+    const fromSlug = titleCase(slug);
+    if (!label) return fromSlug;
+    // A label with no letters left (or one that is mostly digits) is a badge.
+    if (!/[A-Za-z]{2}/.test(label) || label.length < slug.length - 2) return fromSlug;
+    return label;
+  };
+
+  // 1. The theme's own genre links. This family spells the path four ways:
+  //    `/genre/action`, `/manga-genre/action`, `/webtoon-genre/action` and
+  //    `/genres/action`, so the match is on `genre/<slug>` anywhere in the href.
+  const $ = load(html);
+  $("a[href*='genre']").each((_: number, element: any) => {
     const node = $(element);
     const href = node.attr("href") ?? "";
-    const match = href.match(/\/(?:manga-genre|genres|genre)\/([^/]+)\/?/);
+    const match = href.match(/genres?\/([^/?#]+)\/?/);
     if (!match) return;
-    const title = node.text().replace(/\s+/g, " ").trim();
-    if (!title || title.length > 30) return;
-    const id = decodeURIComponent(match[1]).toLowerCase();
-    if (seen.has(id)) return;
-    seen.add(id);
-    out.push({ id, title });
-  }
-  );
+    add(decodeURIComponent(match[1]), cleanCountBadge(node.text(), href));
+  });
 
-  return out.sort((a, b) => a.title.localeCompare(b.title));
+  // 2. Next.js installs render no genre menu; they ship the genre objects in the
+  //    page payload instead — `{"name":"Action","slug":"action","color":"#…"}`.
+  const plain = html.replace(/\\+/g, "");
+  for (const match of plain.matchAll(/"name":"([^"]{2,30})","slug":"([a-z0-9-]{2,40})"/g)) {
+    add(match[2], match[1]);
+  }
+  //    …and their catalogue API tags every card with `{"genre":{"slug":"action"}}`.
+  for (const match of plain.matchAll(/"genre":\{"slug":"([a-z0-9-]{2,40})"/g)) {
+    add(match[1], titleCase(match[1]));
+  }
+
+  // 3. One install files its whole tag directory under `/latest/<tag>` — the
+  //    links sit in the title cards, not in a menu (`/latest/action`, …).
+  $("a[href*='/latest/']").each((_: number, element: any) => {
+    const node = $(element);
+    const href = node.attr("href") ?? "";
+    const match = href.match(/\/latest\/([a-z0-9_-]{2,40})\/?$/);
+    if (!match) return;
+    add(match[1].replace(/_/g, "-"), cleanCountBadge(node.text(), href));
+  });
+
+  const sorted = out.sort((a, b) => a.title.localeCompare(b.title));
+  return sorted;
 }

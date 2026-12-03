@@ -232,7 +232,7 @@ export class MadaraSource implements Delegate {
   }
 
   async getSearchFilters(): Promise<SearchFilter[]> {
-    const genres = this.config.genres ?? this.cachedGenres();
+    const genres = await this.cachedGenres();
     return [
       SearchFilter("genres", "Genres", SelectFilter(genres, false)),
       SearchFilter("type", "Type", PickerFilter(TYPES)),
@@ -456,20 +456,33 @@ export class MadaraSource implements Delegate {
   }
 
 
-  private genreCache?: LabeledOption[];
+  private genreRequest?: Promise<LabeledOption[]>;
 
-  /** The site's own genre directory, read the first time the UI needs it. */
-  private cachedGenres(): LabeledOption[] {
-    if (this.genreCache) return this.genreCache;
-    this.genreCache = MADARA_GENRES.map((id) => ({ id, title: titleCase(id) }));
-    // Refine in the background; the emulator resolves this on the next call.
-    void this.fetchHtml(`${this.config.baseUrl}/`)
-      .then((html) => {
-        const found = parseGenreOptions(html, this.config.baseUrl);
-        if (found.length >= 8) this.genreCache = found;
-      })
-      .catch(() => undefined);
-    return this.genreCache;
+  /**
+   * The site's own genre directory, read once and awaited.
+   *
+   * `MADARA_GENRES` is a *shared* fallback — every Madara site was previously
+   * served the identical list — so it only covers a site whose pages cannot be
+   * read at all. Awaited rather than filled in the background: the search screen
+   * is the only caller, and a background fill raced it.
+   */
+  private cachedGenres(): Promise<LabeledOption[]> {
+    if (this.config.genres?.length) return Promise.resolve(this.config.genres);
+    if (!this.genreRequest) {
+      this.genreRequest = (async () => {
+        // Madara's own search page lists every genre as a checkbox, so it is
+        // tried before giving up on the shared fallback.
+        const bases = [`${this.config.baseUrl}/`, `${this.config.baseUrl}/?s=&post_type=wp-manga`, `${this.config.baseUrl}/manga-genre/`];
+        for (const path of bases) {
+          const html = await this.fetchHtml(path).catch(() => "");
+          if (!html) continue;
+          const found = parseGenreOptions(html, this.config.baseUrl);
+          if (found.length >= 4) return found;
+        }
+        return MADARA_GENRES.map((id) => ({ id, title: titleCase(id) }));
+      })();
+    }
+    return this.genreRequest;
   }
 
   /** Ids are stored as `title/<slug>`; older entries may hold a full URL. */

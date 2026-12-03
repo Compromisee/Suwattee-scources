@@ -246,6 +246,10 @@
             <span class="mono">max</span>
             <input id="chapter-max" type="number" min="0" step="1" inputmode="numeric" placeholder="∞" />
           </label>
+          <label class="range range--only">
+            <input id="chapter-only" type="checkbox" />
+            <span class="mono">counted only</span>
+          </label>
           <span class="filters__range-note mono" id="chapter-note"></span>
           <span class="filters__fill" aria-hidden="true"></span>
           <button class="chip chip--toggle" id="adult-toggle" type="button" aria-pressed="false">18+ only</button>
@@ -254,6 +258,12 @@
         <div class="filters__tags">
           <div class="filters__tags-head">
             <span class="label">Tags &amp; genres</span>
+            <label class="filters__scope">
+              <span class="mono">listed by</span>
+              <select id="tag-scope" aria-label="Whose tags to list">
+                <option value="all">every source</option>
+              </select>
+            </label>
             <span class="filters__tagmode mono" id="tag-mode-note"></span>
             <button id="tag-mode" class="link mono" type="button">Match: all</button>
             <button id="clear-genres" class="link mono" type="button" hidden>Clear</button>
@@ -262,6 +272,7 @@
               <input id="tag-search" type="search" placeholder="Find a tag" autocomplete="off" />
             </label>
           </div>
+          <p class="filters__vocab mono" id="tag-vocab"></p>
           <div class="chips chips--tags" id="genre-chips"></div>
         </div>
       </section>

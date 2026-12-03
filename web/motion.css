@@ -1260,6 +1260,53 @@ body {
   color: var(--muted);
 }
 
+.range--only {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.range--only input {
+  accent-color: var(--ink);
+  margin: 0;
+}
+
+.filters__scope {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.filters__scope select {
+  font: inherit;
+  font-size: 11px;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 3px 8px;
+  max-width: 210px;
+  outline: none;
+}
+
+.filters__scope select:focus {
+  border-color: var(--line-strong);
+}
+
+.filters__vocab {
+  margin: 0 0 8px;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.filters__vocab:empty {
+  display: none;
+}
+
 .filters__find input {
   font: inherit;
   font-size: 11px;

@@ -397,17 +397,35 @@ export function parseGenreOptions(
   const seen = new Set<string>();
   const out: { id: string; title: string }[] = [];
 
+  const add = (id: string, title: string): void => {
+    const label = title.replace(/\s+/g, " ").trim();
+    if (!label || label.length > 30 || seen.has(id)) return;
+    seen.add(id);
+    out.push({ id, title: label });
+  };
+
+  // 1. The theme's own genre links (`/manga-genre/…`, `/genre/…`).
   $("a[href*='/genre/']").each((_: number, element: any) => {
     const node = $(element);
     const href = node.attr("href") ?? "";
-    const match = href.match(/\/genre\/([^/]+)\/?/);
+    const match = href.match(/\/(?:manga-)?genre\/([^/]+)\/?/);
     if (!match) return;
-    const title = node.text().replace(/\s+/g, " ").trim();
-    if (!title || title.length > 30) return;
-    const id = decodeURIComponent(match[1]).toLowerCase();
-    if (seen.has(id)) return;
-    seen.add(id);
-    out.push({ id, title });
+    add(decodeURIComponent(match[1]).toLowerCase(), node.text());
+  });
+
+  // 2. Madara's search form carries its whole genre list as checkboxes even when
+  //    the menu only shows a few, which is what the search screen should offer.
+  $("input[name='genre[]']").each((_: number, element: any) => {
+    const node = $(element);
+    const value = node.attr("value");
+    if (!value) return;
+    const label = node.parent().text().replace(/\s+/g, " ").trim();
+    add(value.toLowerCase(), label || value);
+  });
+  $("option[value^='genre'], li.genre a").each((_: number, element: any) => {
+    const node = $(element);
+    const text = node.text().replace(/\s+/g, " ").trim();
+    if (text.length > 1 && text.length < 30) add(text.toLowerCase().replace(/\s+/g, "-"), text);
   });
 
   return out.sort((a, b) => a.title.localeCompare(b.title));

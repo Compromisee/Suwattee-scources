@@ -11,6 +11,7 @@
  */
 
 import {
+  Chapter,
   ChapterUnavailableError,
   Content,
   ContentRating,
@@ -209,11 +210,33 @@ export function toContent(manga: ComixManga): Content {
 }
 
 /**
- * ComiX builds its chapter pages inside the reader with a signed session, so the
- * chapter list is not part of any static payload.
+ * ComiX builds its chapter pages inside the reader, behind a per-request token
+ * minted by its own obfuscated client script, so neither the list nor the pages
+ * are reachable from a source.
  */
 export function chaptersUnavailable(): never {
   throw new ChapterUnavailableError(
-    "ComiX only serves chapter lists to a signed-in reader session. Open the title on comix.to to read it there."
+    "ComiX serves chapter lists and pages only inside its own reader session. Open the title on comix.to with the app's WebView to read it there."
   );
+}
+
+/**
+ * The detail payload names the latest chapter even when the rows themselves are
+ * gated. One honest entry — "Latest: Chapter N" — is better than an empty tab:
+ * it tracks the site, and tapping it explains where the chapters live.
+ */
+export function latestChapterOnly(manga: ComixManga): Chapter[] | null {
+  const latest = Number(manga.latestChapter ?? 0);
+  if (!manga.hasChapters || !Number.isFinite(latest) || latest <= 0) return null;
+
+  return [
+    {
+      id: `latest-${latest}`,
+      index: 0,
+      number: latest,
+      title: `Latest: Chapter ${latest}`,
+      language: "en",
+      webUrl: `${BASE_URL}${manga.url ?? `/title/${manga.hid}`}`,
+    },
+  ];
 }

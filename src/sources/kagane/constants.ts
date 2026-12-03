@@ -8,11 +8,17 @@
  * invalidates a saved title.
  */
 
+/**
+ * Mirror order matters: the first host that answers wins. `kagane.si` no longer
+ * resolves (as of this build), `.cx` and `.net` 301 to `.moe`, and `.moe` is the
+ * canonical host named by the site's own Organization JSON-LD — it answers with a
+ * Cloudflare challenge, which the app resolves in-app (`cloudflareResolutionURL`).
+ */
 export const MIRRORS = [
-  "https://kagane.si",
   "https://kagane.cx",
-  "https://kagane.moe",
   "https://kagane.net",
+  "https://kagane.moe",
+  "https://kagane.si",
 ];
 
 /** The site's own mirror-status page, linked from every mirror. */

@@ -90,6 +90,12 @@ export interface MangaThemesiaConfig {
    * carries `first`/`latest` references, so this endpoint is the full list.
    */
   chapterApi?: boolean;
+  /**
+   * `true` when the title page paginates its chapter rows (`?page=2`, 100 rows a
+   * page) so the rest is only reachable by following those links. The newer
+   * Next.js builds do; the older themed builds render every row at once.
+   */
+  paginatedChapters?: boolean;
 }
 
 export const TYPES: LabeledOption[] = [
@@ -257,7 +263,7 @@ export class MangaThemesiaSource implements Delegate {
   }
 
   async getSearchFilters(): Promise<SearchFilter[]> {
-    const genres = this.config.genres ?? this.cachedGenres();
+    const genres = await this.cachedGenres();
     return [
       SearchFilter("genres", "Genres", SelectFilter(genres, false)),
       SearchFilter("type", "Type", PickerFilter(TYPES)),
@@ -322,11 +328,17 @@ export class MangaThemesiaSource implements Delegate {
     const html = await this.fetchHtml(this.seriesUrl(id));
     const language = this.config.language ?? "en";
 
-    // A Next.js site ships the full chapter list in its payload, and its visible
-    // rows are a 20-item page of that list with merged per-source entries, so the
-    // payload is the only honest source of "all chapters".
-    if (this.config.nextData) {
+    // A Next.js site ships its chapters in the page payload. Where the title
+    // paginates the rendered rows (`?page=2`, 100 at a time), the payload only
+    // describes the page that was fetched, so the pages are walked and merged.
+    if (this.config.nextData || this.config.paginatedChapters) {
       const fromData = chaptersFromNextData(html, language, this.config.baseUrl);
+      const walked = this.config.paginatedChapters
+        ? await this.paginatedChapters(id, html, language).catch(() => fromData)
+        : fromData;
+      // A paginated title's first page is only the first 100 rows: the walk is
+      // the complete answer whenever it found more than the page showed.
+      if (walked.length > fromData.length) return walked;
       if (fromData.length > 0) return fromData;
     }
 
@@ -450,6 +462,85 @@ export class MangaThemesiaSource implements Delegate {
       );
     }
     return pages.map((page) => ({ url: page }));
+  }
+
+  /**
+   * Chapters parsed straight from a page's rendered rows (`/chapter/<n>` anchors).
+   * Used where the payload does not describe the rows a page shows: Next.js
+   * installs that paginate the list render page 2's rows without describing them
+   * in their flight payload.
+   */
+  private chapterAnchors(html: string, base: string, language: string): Chapter[] {
+    const byNumber = new Map<number, Chapter>();
+    for (const match of html.matchAll(/(?:href="([^"]*\/chapter\/(\d+(?:\.\d+)?)[^"]*)")/g)) {
+      const number = Number(match[2]);
+      if (!Number.isFinite(number) || byNumber.has(number)) continue;
+      const url = match[1].startsWith("http")
+        ? match[1]
+        : `${base.replace(/\/+$/, "")}${match[1].startsWith("/") ? "" : "/"}${match[1]}`;
+      byNumber.set(number, {
+        id: url,
+        index: 0,
+        number,
+        title: `Chapter ${match[2]}`,
+        language,
+        webUrl: url,
+      });
+    }
+    return [...byNumber.values()].sort((a, b) => (a.number ?? 0) - (b.number ?? 0));
+  }
+
+  /**
+   * Walks `?page=1…N` on a title and merges the chapter rows each page renders.
+   *
+   * The first page also carries `chapterCount` in its payload, which says when to
+   * stop — the last page is often a single row that is *not* the first chapter,
+   * so "a page with no new numbers" is the stop signal, not the row count.
+   */
+  private async paginatedChapters(
+    id: string,
+    firstHtml: string,
+    language: string
+  ): Promise<Chapter[]> {
+    const seen = new Map<number, Chapter>();
+
+    const absorb = (html: string): void => {
+      // The payload first (it carries titles and dates), then the rendered rows,
+      // which is the only description of later pages on some installs.
+      const rows = [
+        ...chaptersFromNextData(html, language, this.config.baseUrl),
+        ...this.chapterAnchors(html, this.config.baseUrl, language),
+      ];
+      for (const chapter of rows) {
+        const number = chapter.number ?? -1;
+        if (number < 0 || seen.has(number)) continue;
+        seen.set(number, chapter);
+      }
+    };
+
+    absorb(firstHtml);
+
+    const total = Number(
+      /"chapterCount"\s*:\s*(\d+)/.exec(nextFlight(firstHtml))?.[1] ??
+        /chapterCount\\?":\s*(\d+)/.exec(firstHtml)?.[1] ??
+        0
+    );
+    const perPage = Math.max(seen.size, 1);
+    const maxPages = total > 0 ? Math.min(Math.ceil(total / perPage) + 1, 25) : 25;
+
+    const base = this.seriesUrl(id).replace(/\?.*$/, "");
+    for (let page = 2; page <= maxPages; page += 1) {
+      if (total > 0 && seen.size >= total) break;
+      const html = await this.fetchHtml(`${base}?page=${page}`).catch(() => "");
+      if (!html) break;
+      const before = seen.size;
+      absorb(html);
+      if (seen.size === before) break;
+    }
+
+    return [...seen.values()]
+      .sort((left, right) => (left.number ?? 0) - (right.number ?? 0))
+      .map((chapter, index) => ({ ...chapter, index }));
   }
 
   // ================================ Helpers ================================
@@ -587,19 +678,35 @@ export class MangaThemesiaSource implements Delegate {
     return this.genrePathCache;
   }
 
-  private genreCache?: LabeledOption[];
-
-  private cachedGenres(): LabeledOption[] {
-    if (this.genreCache) return this.genreCache;
-    this.genreCache = MADARA_GENRES.map((id) => ({ id, title: titleCase(id) }));
-    void this.fetchHtml(`${this.config.baseUrl}/`)
-      .then((html) => {
-        const found = parseGenreOptions(html, this.config.baseUrl);
-        if (found.length >= 8) this.genreCache = found;
-      })
-      .catch(() => undefined);
-    return this.genreCache;
+  /**
+   * The site's own genre vocabulary, read once and awaited.
+   *
+   * `MADARA_GENRES` is a *shared* fallback, and these sites were previously all
+   * served exactly it — the same 38 labels everywhere, whether or not the site
+   * uses them. It now only covers a site whose home page cannot be read at all.
+   * The read is awaited rather than kicked off in the background: the search
+   * screen is the only caller, and a background fill raced it, handing back the
+   * shared list the first time it was asked.
+   */
+  private cachedGenres(): Promise<LabeledOption[]> {
+    if (this.config.genres?.length) return Promise.resolve(this.config.genres);
+    if (!this.genreRequest) {
+      this.genreRequest = (async () => {
+        // The directory may hang off its own page rather than the home page.
+        const bases = [`${this.config.baseUrl}/`, `${this.config.baseUrl}/genres`, `${this.config.baseUrl}/genre`];
+        for (const path of bases) {
+          const html = await this.fetchHtml(path).catch(() => "");
+          if (!html) continue;
+          const found = parseGenreOptions(html, this.config.baseUrl);
+          if (found.length >= 4) return found;
+        }
+        return MADARA_GENRES.map((id) => ({ id, title: titleCase(id) }));
+      })();
+    }
+    return this.genreRequest;
   }
+
+  private genreRequest?: Promise<LabeledOption[]>;
 
   protected normaliseId(contentId: string): string {
     const trimmed = (contentId ?? "").trim();

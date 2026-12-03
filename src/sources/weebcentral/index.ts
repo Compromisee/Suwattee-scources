@@ -8,10 +8,13 @@
  * the reader and `/chapters/{id}/images?reading_style=long_strip` the page
  * list. Structure follows Mantton's Weeb Central runner (MIT).
  *
- * One caveat, recorded in the catalog too: the "Show All Chapters" endpoint
- * (`/series/…/full-chapter-list`) now answers `307 → /404` for non-browser
- * clients, so chapter lists fall back to the title page's own list, which the
- * site caps at its most recent entries.
+ * The home tab is a composed page rather than a list of sort feeds: a hero
+ * rail (the site's weekly Hot list, which it renders title-only so the covers
+ * are fetched from the title pages), a latest-updates rail, and a browse grid.
+ * `/series/{ulid}/full-chapter-list` returns the complete list (371 chapters
+ * for Blue Lock) but `/series/{ulid}/{Slug}/full-chapter-list` — the form the
+ * title pages link to — answers `307 → /404`, so getChapters calls the
+ * slug-less endpoint first and falls back to the title page.
  */
 import {
   Chapter,
@@ -22,8 +25,11 @@ import {
   ContentType,
   Delegate,
   HomePage,
+  Item,
   ItemListRequest,
+  ItemPageResponse,
   PagedItemList,
+  PageSectionStyle,
   PickerFilter,
   ReadingMode,
   SearchFilter,
@@ -42,6 +48,9 @@ import { info } from "./info";
 import { QueryBuilder } from "../../support/compat";
 
 const PAGE_SIZE = 24;
+
+/** Key of the composed home page; the sort feeds carry their own ids. */
+const HOME_KEY = "home";
 
 export default class WeebCentral implements Delegate {
   static info: SourceInfo = info;
@@ -72,14 +81,47 @@ export default class WeebCentral implements Delegate {
 
   // =============================== Home Page ===============================
 
+  /**
+   * Home is a composed page (a hero rail, a latest rail and a browse grid), then
+   * the sort feeds as their own tabs so nothing the site offers is lost.
+   */
   async getHomePage(): Promise<HomePage> {
     return {
-      feeds: SORT_OPTIONS.map((option) => ({
-        id: option.id,
-        title: option.title,
-        content: { list: { key: option.id } },
-      })),
+      feeds: [
+        { id: HOME_KEY, title: "Home", content: { page: HOME_KEY } },
+        ...SORT_OPTIONS.map((option) => ({
+          id: option.id,
+          title: option.title,
+          content: { list: { key: option.id } },
+        })),
+      ],
     };
+  }
+
+  async getItemPage(key: string): Promise<ItemPageResponse> {
+    if (key !== HOME_KEY) throw new Error(`Unknown page: ${key}`);
+    return {
+      sections: [
+        { id: "home-hot", title: "Hot This Week", style: PageSectionStyle.HIGHLIGHT },
+        { id: "home-latest", title: "Latest Updates", style: PageSectionStyle.DETAIL_HORIZONTAL },
+        { id: "home-browse", title: "Browse Everything", style: PageSectionStyle.GRID },
+      ],
+      isLastPage: true,
+    };
+  }
+
+  async getPageSectionItems(sectionKey: string, pageKey: string): Promise<Item[]> {
+    if (pageKey !== HOME_KEY) throw new Error(`Unsupported page key: ${pageKey}`);
+    switch (sectionKey) {
+      case "home-hot":
+        return this.hotSeries();
+      case "home-latest":
+        return (await this.latestUpdates(1)).items;
+      case "home-browse":
+        return (await this.search({ sort: "Popularity" }, 1)).items;
+      default:
+        throw new Error(`Unknown page section: ${sectionKey}`);
+    }
   }
 
   async getItemList(request: ItemListRequest, page: number): Promise<PagedItemList> {
@@ -148,13 +190,15 @@ export default class WeebCentral implements Delegate {
     const status = value("Status");
     const type = value("Type");
 
+    // The site carries both licensed shounen and adult titles, so the source is
+    // rated for the whole catalogue rather than per title.
     return {
       title,
       coverImage: cover,
       webUrl: `${BASE_URL}/series/${id}`,
       rating: ContentRating.MATURE,
       status: toStatus(status),
-      contentType: ContentType.MANGA,
+      contentType: toType(type),
       readingMode: ReadingMode.PAGED_MANGA,
       summary,
       genres,
@@ -168,12 +212,16 @@ export default class WeebCentral implements Delegate {
   async getChapters(contentId: string): Promise<Chapter[]> {
     const id = normaliseId(contentId);
 
-    // Prefer the full list when the site still serves it, then fall back to the
-    // chapter list embedded in the title page.
-    let $ = load(await this.fetch(`/series/${id}/full-chapter-list`, {
-      "HX-Request": "true",
-      Referer: `${BASE_URL}/series/${id}`,
-    }).catch(() => ""));
+    // The slug-less endpoint is the one that answers with the whole list; the
+    // `{ulid}/{Slug}` form linked from the title page 307s to /404. Fall back to
+    // the title page's own (recent-only) list if both are refused.
+    const ulid = id.split("/")[0];
+    let $ = load(
+      await this.fetch(`/series/${ulid}/full-chapter-list`, {
+        "HX-Request": "true",
+        Referer: `${BASE_URL}/series/${id}`,
+      }).catch(() => "")
+    );
     let anchors = $('a[href^="/chapters/"]').toArray();
 
     if (anchors.length === 0) {
@@ -227,6 +275,79 @@ export default class WeebCentral implements Delegate {
   }
 
   // ================================ Helpers ================================
+
+  /**
+   * The Hot list (`/hot-series`) is rendered title-only — ten anchors and no
+   * cover — so each entry's cover is lifted from its title page. Ten requests on
+   * a home load, so they run as one batch with a short timeout each.
+   */
+  private async hotSeries(): Promise<Item[]> {
+    const $ = load(
+      await this.fetch("/hot-series?sort=weekly_views", { "HX-Request": "true" }).catch(() => "")
+    );
+    const entries = $('a[href^="/series/"]')
+      .toArray()
+      .map((element) => {
+        const href = $(element).attr("href") ?? "";
+        const match = href.match(/\/series\/([^/]+)\/([^/?#]+)/);
+        if (!match) return undefined;
+        return {
+          id: `${match[1]}/${match[2]}`,
+          title: $(element).text().replace(/\s+/g, " ").trim(),
+        };
+      })
+      .filter(Boolean) as { id: string; title: string }[];
+
+    const covers = await Promise.all(
+      entries.map((entry) =>
+        this.coverOf(entry.id).catch(() => "")
+      )
+    );
+
+    return entries.map((entry, index) => ({
+      id: entry.id,
+      title: entry.title,
+      coverImage: covers[index] || undefined,
+      webUrl: `${BASE_URL}/series/${entry.id}`,
+      rating: ContentRating.MATURE,
+    }));
+  }
+
+  private async coverOf(id: string): Promise<string> {
+    const $ = load(await this.fetch(`/series/${id}`));
+    return $("img[alt$='cover']").first().attr("src") ?? $("picture img").first().attr("src") ?? "";
+  }
+
+  private latestUpdates(page: number): Promise<PagedItemList> {
+    return this.listing(`/latest-updates/${page}`, page);
+  }
+
+  /** Latest Updates cards carry their own chapter rows, so this reads `article`s. */
+  private async listing(path: string, page: number): Promise<PagedItemList> {
+    const $ = load(await this.fetch(path, { "HX-Request": "true" }));
+    const seen = new Set<string>();
+    const items: PagedItemList["items"] = [];
+    $("article").each((_, element) => {
+      const card = $(element);
+      const match = (card.find("a").first().attr("href") ?? "").match(/\/series\/([^/]+)\/([^/?#]+)/);
+      if (!match) return;
+      const id = `${match[1]}/${match[2]}`;
+      if (seen.has(id)) return;
+      seen.add(id);
+      const title =
+        card.find("div.text-lg, div[class*='text-ellipsis']").first().text().trim() ||
+        decodeURIComponent(match[2]).replace(/-/g, " ");
+      items.push({
+        id,
+        title,
+        coverImage:
+          card.find("source").first().attr("srcset") ?? card.find("img").first().attr("src") ?? "",
+        webUrl: `${BASE_URL}/series/${id}`,
+        rating: ContentRating.MATURE,
+      });
+    });
+    return { items, isLastPage: items.length < PAGE_SIZE };
+  }
 
   private async search(
     options: { text?: string; sort?: string; status?: string },
@@ -293,6 +414,20 @@ function parseNumber(label: string): number {
   const match = label.match(/([\d.]+)/);
   const value = Number(match?.[1]);
   return Number.isFinite(value) ? value : -1;
+}
+
+function toType(value: string): ContentType {
+  switch (value.toLowerCase()) {
+    case "manhwa":
+      return ContentType.MANHWA;
+    case "manhua":
+      return ContentType.MANHUA;
+    case "comic":
+    case "western":
+      return ContentType.COMIC;
+    default:
+      return ContentType.MANGA;
+  }
 }
 
 function toStatus(value: string): ContentStatus | undefined {

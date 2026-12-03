@@ -33,6 +33,8 @@ export interface ComixManga {
   poster?: ComixPoster;
   latestChapter?: number;
   finalChapter?: number;
+  /** Whether the title has any chapters at all (from the detail payload). */
+  hasChapters?: boolean;
   chapterUpdatedAtFormatted?: string;
   createdAtFormatted?: string;
   updatedAtFormatted?: string;
